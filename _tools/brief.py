@@ -83,9 +83,10 @@ def brief(root, workspace, n_decisions=8):
         ("Stages (status from disk)", stages(ws), "no stages yet"),
     ]
     out = [f"# Brief: {workspace}  (tags {', '.join(sorted(tags))})"]
-    agents = ws / "AGENTS.md"
+    agents = root / "AGENTS.md"  # setup is per repo: only the root AGENTS.md counts
     if (root / ".kit-lock").exists() and agents.exists():
-        pending = agents.read_text(encoding="utf-8").count("[[PENDING")
+        text = re.sub(r"`[^`]*`", "", agents.read_text(encoding="utf-8"))  # a rule that names the marker is not a gap
+        pending = text.count("[[PENDING:")
         if pending:
             out.append(f"\nSetup pending: AGENTS.md has {pending} [[PENDING]] line(s). Run skills/project-setup.md first.")
     for title, lines, empty in sections:
