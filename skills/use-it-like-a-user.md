@@ -26,4 +26,4 @@ Before delivering any output that a person will use, not only read: a Shopify li
 ## Common mistakes
 - Calling "the tests pass" proof that it works for the person.
 - Trying only the happy path. Try the long product name, the missing field, the phone screen.
-- Publishing or sending to try it. Trying it never crosses a one-way door (`AGENTS.md`).
+- Publishing or sending to try it. Trying it never crosses a one-way door (`METHOD.md`).

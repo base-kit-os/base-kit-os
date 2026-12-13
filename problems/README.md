@@ -28,5 +28,5 @@ What stops it: a missing fact (`[[PENDING: ...]]`), an access, a one-way door wa
 ## Rules
 - **Leave open problems alone** unless the owner asks or the task at hand solves one. They are not an agenda.
 - **Find them by search:** `python -I _tools/recall.py <words>` covers this folder too.
-- **When solved:** put what is worth keeping where it belongs (a check in `_tools/checks.py`, a line in `memory/learnings.md` or `memory/decisions.md`, a fix in a skill), then move the file to `problems/_archive/`. Never delete it (root `AGENTS.md`, hard rules).
+- **When solved:** put what is worth keeping where it belongs (a check in `_tools/checks.py`, a line in `memory/learnings.md` or `memory/decisions.md`, a fix in a skill), then move the file to `problems/_archive/`. Never delete it (`METHOD.md`, hard rules).
 - No secrets or sensitive personal data, as everywhere in the repo.

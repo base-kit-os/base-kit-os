@@ -34,4 +34,4 @@
 
 ## Human gate
 - [ ] Requires the owner's approval before moving to the next stage: Yes / No
-- One-way doors in this stage (see `AGENTS.md` → *One-way and two-way doors*): [none / e.g. publish to the store]
+- One-way doors in this stage (see `METHOD.md` → *One-way and two-way doors*, plus the project's own in `AGENTS.md`): [none / e.g. publish to the store]
