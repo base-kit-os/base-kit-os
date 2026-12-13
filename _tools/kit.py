@@ -17,14 +17,14 @@ install and update do the same safe thing; update is the name to use once a repo
     additive only: a kit skill missing from the project's skills/README.md index gets its row appended.
   - Nothing is ever deleted. Files dropped from the manifest are reported, not removed.
   - No git commands: review the changes with `git status` in the project and commit there.
-Writes `.kit-lock` in the project: kit version and the hash of every owned file it wrote.
+Writes `.kit-lock` in the project: kit version and the hash of every owned file it wrote. It holds no
+date, so running update twice with no kit change leaves the project unchanged.
 Exit 0 = done with no conflicts; 1 = conflicts to review; 2 = bad usage.
 Standard library only.
 """
 import hashlib
 import re
 import sys
-from datetime import date
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
@@ -146,7 +146,7 @@ def run(target, dry=False):
     for path in sorted(set(old_lock) - listed):
         report.append(f"dropped   {path} (no longer in the kit; left in place — remove by hand if unused)")
     if not dry:
-        lines = [f"# kit version {version} · {date.today().isoformat()} · from {SOURCE_NAME} · written by _tools/kit.py",
+        lines = [f"# kit version {version} · from {SOURCE_NAME} · written by _tools/kit.py",
                  "# Files below are refreshed from base-kit-os: do not edit them here."]
         lines += [f"{d}  {p}" for p, d in sorted(new_lock.items())]
         (target / LOCK).write_text("\n".join(lines) + "\n", encoding="utf-8")

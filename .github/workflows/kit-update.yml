@@ -1,0 +1,81 @@
+# Copyright 2026 Ricardo Diaz
+# SPDX-License-Identifier: Apache-2.0 (see LICENSE and NOTICE; in a project, _kit/LICENSE and _kit/NOTICE)
+# kit-update — keeps this repo's base-kit-os files current. Part of base-kit-os (kit/manifest.txt).
+# Every Monday (or by hand from the Actions tab) it fetches base-kit-os, runs kit.py update and
+# verify.py, and opens a pull request if anything changed. It never merges: the owner reviews.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+# To pin a version instead of main, set the repository variable BASE_KIT_REF (a tag or branch).
+name: kit-update
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: kit-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository != 'base-kit-os/base-kit-os'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      KIT_REPO: base-kit-os/base-kit-os
+      KIT_REF: ${{ vars.BASE_KIT_REF || 'main' }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch base-kit-os
+        run: git clone --depth 1 --branch "$KIT_REF" "https://github.com/$KIT_REPO" "$RUNNER_TEMP/kit"
+
+      - name: Update the kit (never deletes, never overwrites files edited here)
+        run: |
+          set +e
+          python3 -I "$RUNNER_TEMP/kit/_tools/kit.py" update . > "$RUNNER_TEMP/report.txt"
+          echo "KIT_CODE=$?" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/report.txt"
+
+      - name: Prove it (verify.py)
+        run: |
+          set +e
+          python3 -I _tools/verify.py > "$RUNNER_TEMP/verify.txt" 2>&1
+          echo "VERIFY_CODE=$?" >> "$GITHUB_ENV"
+          cat "$RUNNER_TEMP/verify.txt"
+
+      - name: Open or refresh a pull request
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "base-kit-os is already current."; exit 0
+          fi
+          version=$(grep -m1 '^version:' "$RUNNER_TEMP/kit/kit/manifest.txt" | cut -d: -f2 | tr -d ' ')
+          branch="kit-update/v$version"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add -A
+          git commit -q -m "Update base-kit-os to kit version $version"
+          git push --force-with-lease origin "$branch"
+          verdict="✓ verify.py passed"; [ "$VERIFY_CODE" = "0" ] || verdict="✗ verify.py FAILED — not done, see below"
+          conflicts="none"; [ "$KIT_CODE" = "0" ] || conflicts="yes — see CONFLICT lines; merge them by hand"
+          {
+            echo "Kit version **$version** from \`$KIT_REPO@$KIT_REF\`. What changed: https://github.com/$KIT_REPO/blob/main/CHANGELOG.md"
+            echo
+            echo "- Proof: $verdict"
+            echo "- Conflicts: $conflicts"
+            echo
+            echo "CI does not run on pull requests opened by this workflow, so the proof above is the check. Merging is the owner's call."
+            echo
+            echo '<details><summary>kit.py report</summary>'; echo; echo '```'; cat "$RUNNER_TEMP/report.txt"; echo '```'; echo '</details>'
+            echo '<details><summary>verify.py</summary>'; echo; echo '```'; cat "$RUNNER_TEMP/verify.txt"; echo '```'; echo '</details>'
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$branch" --title "Update base-kit-os to kit version $version" --body-file "$RUNNER_TEMP/body.md" \
+            || gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md" \
+            || { echo "::error::Could not open the pull request. Enable Settings > Actions > General > Allow GitHub Actions to create and approve pull requests."; exit 1; }

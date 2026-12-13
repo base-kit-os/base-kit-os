@@ -119,6 +119,20 @@ with tempfile.TemporaryDirectory() as tmp:
     code, report = kit.run(other)
     case("pre-existing file is a conflict", code == 1 and (other / "_tools" / "checks.py").read_text() == "# theirs\n", "\n".join(report))
 
+    # Idempotent: in a git repo, a second update with no kit change leaves nothing to commit
+    # (kit-update.yml relies on this to open a pull request only when something changed).
+    repo = Path(tmp, "gitproj")
+    repo.mkdir()
+    git = lambda *a: subprocess.run(["git", *a], cwd=repo, capture_output=True, text=True)
+    git("init", "-q")
+    kit.run(repo)
+    git("add", "-A")
+    git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "kit")
+    kit.run(repo)
+    case("second update leaves nothing to commit", git("status", "--porcelain").stdout.strip() == "", git("status", "--porcelain").stdout)
+    wf = (repo / ".github" / "workflows" / "kit-update.yml").read_text(encoding="utf-8")
+    case("kit-update workflow travels and skips base-kit-os itself", "github.repository != 'base-kit-os/base-kit-os'" in wf and "kit.py\" update ." in wf)
+
     code, report = kit.run(kit.BASE)
     case("refuses to install into base-kit-os itself", code == 2)
 

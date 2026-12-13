@@ -21,12 +21,13 @@ The maintainers of this repository on GitHub. Wherever `METHOD.md` says "the own
 | `docs/` | `kit-flow.svg` and its archify source | When the flow changes: redraw from the `.archify.json` |
 | `memory/`, `problems/` | This repo's decisions, learnings and unfinished work | Start with `python -I _tools/brief.py .`; record when finishing |
 | `_meta/checks.txt` | This repo's corrections as regex rules | When a correction can be a rule |
-| `.github/workflows/` | CI: runs `_tools/verify.py` on every pull request | When a PR shows ✗ |
+| `.github/workflows/` | CI (`base-checks.yml`) and the kit update every project runs (`kit-update.yml`, skipped in this repo) | When a PR shows ✗, or when changing how projects update |
+| `CHANGELOG.md` | What changed in each kit version | With every version bump |
 
 ## Rules for this repo
 - **Generic only.** No personal data, no real people, clients or businesses in any file: examples use neutral names (`shop`, `acme-app`). Only `NOTICE` and the copyright lines name the copyright holder.
 - **One home per file.** A kit file is edited here, never in a project. If a project needs something every project needs, it comes here.
 - **Prove every change** with `python -I _tools/verify.py` (the same command CI runs). A change to `kit.py` or the manifest needs a case in `_tools/test_kit.py`.
-- **Version.** Raise `version:` in `kit/manifest.txt` when projects should notice a change.
+- **Releasing.** `main` is what projects receive (their `kit-update.yml` fetches it weekly). A change projects should notice raises `version:` in `kit/manifest.txt` and adds an entry to `CHANGELOG.md`, in the same pull request. Tags are optional, for projects that pin `BASE_KIT_REF`.
 - **Attribution.** Keep `LICENSE` and `NOTICE`; credit any new third-party material in `NOTICE` with its license. New Python files start with the two copyright and SPDX lines.
 - **Merging to `main` is the owner's call** (one-way door).

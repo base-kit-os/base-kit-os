@@ -11,7 +11,7 @@
 ## Rules
 - Never edit a kit file inside a project (they are listed in the project's `.kit-lock`). Improve it here, then run `update` in each project.
 - `kit.py` never deletes and never runs git. A project copy that was edited, or a file that existed before the kit, is reported as `CONFLICT` and left alone.
-- Raise `version:` in `manifest.txt` when the kit changes in a way projects should notice.
+- Raise `version:` in `manifest.txt` and add a `CHANGELOG.md` entry when the kit changes in a way projects should notice. Projects pick it up through their `kit-update.yml` pull request.
 - Every change here is proven with `python -I _tools/verify.py`, the same command CI runs.
 
 ## Why a manifest and a script
