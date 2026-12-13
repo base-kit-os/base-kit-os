@@ -1,0 +1,29 @@
+# Copyright 2026 Ricardo Diaz
+# SPDX-License-Identifier: Apache-2.0 (see LICENSE and NOTICE; in a project, _kit/LICENSE and _kit/NOTICE)
+# base-checks — runs _tools/verify.py (all checks and tests) on every pull request and on main.
+# Part of base-kit-os (kit/manifest.txt): in a project, do not edit it; it is refreshed by kit.py update.
+# It only reads the repo: no secrets, no deploys, read-only token.
+name: base-checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: base-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Checks and tests (_tools/verify.py)
+        run: python3 -I _tools/verify.py

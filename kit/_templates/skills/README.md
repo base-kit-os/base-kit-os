@@ -1,0 +1,18 @@
+# skills/
+
+Reusable techniques in **plain markdown**, with no vendor-specific code. The ones listed below come with base-kit-os and are refreshed by `kit.py update`; add this repo's own skills to the index too.
+
+## How a skill is used
+A stage calls it in its `CONTEXT.md` ("Also read: `skills/X.md`"), or you ask for it directly ("apply `skills/X.md` to this file").
+
+## Index
+| Skill | What for |
+|---|---|
+| `verify-against-isa.md` | Check any result against its done criteria before delivering it |
+| `walk-test.md` | Check that this repo or a folder can be used cold, from the files alone |
+| `use-it-like-a-user.md` | Prove an output works by using it the way the real person would, and keep the evidence |
+| `independent-review.md` | Have a session that did not build the work judge it, so the builder does not grade itself |
+| `project-setup.md` | Configure this repo after the kit lands: fill `AGENTS.md`, draw the repo map, write the Claude Project instructions |
+
+## Keeping skills lean
+At most 80 lines each, born from real use, listed above (`python -I _tools/checks.py`, check `SKILL`). A procedure done the same way twice becomes a script in `_tools/` with a test.

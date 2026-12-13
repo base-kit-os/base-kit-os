@@ -1,0 +1,218 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How a project repo gets the method",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "kit-flow.html",
+    "legend": {
+      "entries": {
+        "backend": {
+          "label": "Step or script"
+        },
+        "database": {
+          "label": "Files in a repo"
+        },
+        "frontend": {
+          "label": "Claude Project on claude.ai"
+        },
+        "external": {
+          "label": "Owner"
+        }
+      }
+    }
+  },
+  "lanes": [
+    {
+      "id": "base",
+      "label": "base-kit-os repo"
+    },
+    {
+      "id": "project",
+      "label": "Project repo"
+    },
+    {
+      "id": "setup",
+      "label": "Setup outputs"
+    }
+  ],
+  "mainPath": [
+    "method",
+    "manifest",
+    "kitpy",
+    "repo",
+    "setup",
+    "sessions"
+  ],
+  "nodes": [
+    {
+      "id": "method",
+      "lane": "base",
+      "col": 0,
+      "type": "database",
+      "label": "METHOD.md",
+      "sublabel": "the method, written once",
+      "explanation": "The method lives once, in base-kit-os. kit.py copies it to every project and update refreshes it."
+    },
+    {
+      "id": "manifest",
+      "lane": "base",
+      "col": 1,
+      "type": "database",
+      "label": "kit/manifest.txt",
+      "sublabel": "owned \u00b7 seed"
+    },
+    {
+      "id": "kitpy",
+      "lane": "base",
+      "col": 2,
+      "type": "backend",
+      "label": "kit.py",
+      "sublabel": "install / update",
+      "tag": "never deletes"
+    },
+    {
+      "id": "repo",
+      "lane": "project",
+      "col": 3,
+      "type": "database",
+      "label": "Kit files",
+      "sublabel": "METHOD.md \u00b7 tools \u00b7 .kit-lock"
+    },
+    {
+      "id": "setup",
+      "lane": "project",
+      "col": 4,
+      "type": "backend",
+      "label": "project-setup skill",
+      "sublabel": "first session"
+    },
+    {
+      "id": "sessions",
+      "lane": "project",
+      "col": 5,
+      "type": "backend",
+      "label": "Work sessions",
+      "sublabel": "brief \u2192 cycle \u2192 PR",
+      "tag": "CI \u2713 before merge"
+    },
+    {
+      "id": "owner",
+      "lane": "setup",
+      "col": 3,
+      "type": "external",
+      "icon": "person",
+      "label": "Owner",
+      "sublabel": "answers 6 questions"
+    },
+    {
+      "id": "agents",
+      "lane": "setup",
+      "col": 4,
+      "type": "database",
+      "label": "AGENTS.md filled",
+      "sublabel": "goal \u00b7 folders \u00b7 doors"
+    },
+    {
+      "id": "map",
+      "lane": "setup",
+      "col": 5,
+      "type": "database",
+      "label": "_meta/repo-map",
+      "sublabel": "Mermaid + archify SVG"
+    },
+    {
+      "id": "instructions",
+      "lane": "setup",
+      "col": 2,
+      "type": "frontend",
+      "label": "Project instructions",
+      "sublabel": "pasted pointer block"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-method-manifest",
+      "from": "method",
+      "to": "manifest",
+      "label": "listed"
+    },
+    {
+      "id": "e-manifest-kit",
+      "from": "manifest",
+      "to": "kitpy",
+      "label": "reads"
+    },
+    {
+      "id": "e-kit-repo",
+      "from": "kitpy",
+      "to": "repo",
+      "label": "copies",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-repo-setup",
+      "from": "repo",
+      "to": "setup",
+      "label": "Setup pending"
+    },
+    {
+      "id": "e-setup-sessions",
+      "from": "setup",
+      "to": "sessions",
+      "label": "PR merged",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e-owner-setup",
+      "from": "owner",
+      "to": "setup",
+      "label": "answers",
+      "role": "branch",
+      "toSide": "bottom",
+      "fromSide": "right"
+    },
+    {
+      "id": "e-setup-agents",
+      "from": "setup",
+      "to": "agents",
+      "label": "fills",
+      "role": "branch"
+    },
+    {
+      "id": "e-agents-map",
+      "from": "agents",
+      "to": "map",
+      "label": "draws",
+      "role": "branch"
+    },
+    {
+      "id": "e-owner-instructions",
+      "from": "owner",
+      "to": "instructions",
+      "label": "pastes",
+      "role": "branch",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "One home per file",
+      "items": [
+        "The method and the tools are edited only in base-kit-os",
+        "kit.py update refreshes every project"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safe by design",
+      "items": [
+        "A kit file edited in a project is a CONFLICT, never overwritten",
+        "kit.py runs no git; merging stays the owner's call",
+        "CI runs verify.py on every PR; merge only on \u2713"
+      ]
+    }
+  ]
+}

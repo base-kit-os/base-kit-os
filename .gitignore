@@ -1,0 +1,30 @@
+# Secrets: never in the repository
+.env
+.env.*
+*.key
+secrets/
+credenciales*
+credentials*
+
+# Local tool config (disposable)
+.claude/settings.local.json
+.vscode/
+.idea/
+
+# Operating system
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Heavy binaries: keep them elsewhere or use Git LFS
+*.psd
+*.ai
+*.mp4
+*.mov
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Diagram skill working folders (archify)
+.archify/

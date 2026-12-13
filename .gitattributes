@@ -1,0 +1,7 @@
+# Normalize line endings (Windows/Linux/Mac) so models read files the same way
+* text=auto eol=lf
+*.md text eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.jpg binary
+*.pdf binary

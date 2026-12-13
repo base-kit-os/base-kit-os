@@ -1,0 +1,25 @@
+base-kit-os
+Copyright 2026 Ricardo Diaz
+
+base-kit-os (its method, tools, templates, skills and documentation) is the work of the
+copyright holder above and is licensed under the Apache License, Version 2.0 (see LICENSE;
+in a project repo, _kit/LICENSE). You may use, copy, modify and share it, including commercially, as long
+as you keep this NOTICE and the LICENSE, keep the copyright and attribution notices in
+the files, and mark the files you changed (Apache License 2.0, section 4).
+
+Third-party material included, under its own license (also kept when redistributing):
+- _tools/links.py: from icm-architect by Jake Van Clief, https://github.com/RinDig/icm-architect,
+  MIT License (_tools/LICENSE-icm-architect). Copied unchanged.
+- _tools/recall.py: adapted from mote by Sahil Lavingia, https://github.com/slavingia/mote,
+  MIT License (_tools/LICENSE-mote). Rewritten in pure Python with accent folding.
+- skills/walk-test.md: adapted from icm-architect by Jake Van Clief, MIT License.
+- problems/README.md (the problems/ format): adapted from mote by Sahil Lavingia, MIT License.
+
+Ideas and methods credited (no code copied):
+- Interpretable Context Methodology (ICM), Jake Van Clief and David McDermott:
+  folder structure as agent architecture.
+- The five guardrails and the "stop and say what you would do" protocol: from Nate Herk's
+  experiment "How to Stop Your Claude Agent From Going Rogue".
+- Index first, details on demand (_tools/brief.py): idea from claude-mem by Alex Newman,
+  https://github.com/thedotmack/claude-mem (Apache-2.0).
+- TELOS and ISA as concepts: from LifeOS (ourlifeos.ai), used as method only.

@@ -1,0 +1,4 @@
+# Corrections specific to this repo, as rules that need no code (check REPO-RULE in _tools/checks.py).
+# One rule per line:  ID | regex that must NOT appear in any .md | message
+# input/ folders and this _meta/ folder are skipped. Example:
+# LEGAL-NAME | \bAcme Inc\b | the company is written "ACME S.A.S."
