@@ -12,9 +12,10 @@ A kit that turns any git repo into a place where AI agents work under one method
 | `METHOD.md` | Principles, the work cycle, naming, hard rules, five safety rules and a table of one-way and two-way doors (what an agent may do alone, what the owner approves) |
 | `AGENTS.md` | The project's own map: who the owner is, what the project is, its folders and its one-way doors. Filled in during the first session |
 | `_guardrails/` | A hook for Claude Code that blocks secrets, risky deletes, force pushes and unknown network calls |
-| `_tools/` | `verify.py` (every check and test in one command), `brief.py` (where we are, in one screen), `checks.py`, `links.py`, `recall.py` |
-| `.github/workflows/` | CI that runs `verify.py` on every pull request (merge only on ✓), and a weekly kit update that opens a pull request when this repo improves |
+| `_tools/` | `verify.py` (every check and test in one command), `brief.py` (where we are, in one screen), `checks.py`, `links.py`, `recall.py`, `report.py` (the weekly report) |
+| `.github/workflows/` | CI that runs `verify.py` on every pull request (merge only on ✓), a weekly kit update that opens a pull request when this repo improves, and a weekly report pull request for the owner's main repo |
 | `memory/`, `problems/` | Decisions, learnings and unfinished work, in plain text, so the next session (any model) picks up from disk |
+| `reports/` | One report a week (`YYYY-Www.md`): facts from git and the repo, plus 2–3 questions the responsible person answers. The owner's main repo reads every project's report in its weekly review and sends priorities back (`reports/README.md`) |
 | `inbox/` | Ideas, tasks and follow-ups that come up and are not done now: agents notice them, classify them and ask before adding; a weekly review routes each one (`skills/weekly-review.md`) |
 | `skills/` | Method skills: setup, independent review, use it like a user, check against done criteria, walk test |
 | `_claude-project/`, `_meta/` | The text for a Claude Project's instructions, the repo map, the repo's own rules, and (in the owner's main repo) the list of linked projects that one weekly review covers |
@@ -79,9 +80,10 @@ Un kit que convierte cualquier repositorio git en un lugar donde los agentes de 
 | `METHOD.md` | Principios, el ciclo de trabajo, convenciones de nombres, reglas duras, cinco reglas de seguridad y una tabla de puertas de una y dos vías (qué puede hacer un agente solo y qué aprueba el dueño) |
 | `AGENTS.md` | El mapa propio del proyecto: quién es el dueño, qué es el proyecto, sus carpetas y sus puertas de una vía. Se llena en la primera sesión |
 | `_guardrails/` | Un hook para Claude Code que bloquea secretos, borrados riesgosos, force push y llamadas de red desconocidas |
-| `_tools/` | `verify.py` (todos los checks y tests en un comando), `brief.py` (dónde estamos, en una pantalla), `checks.py`, `links.py`, `recall.py` |
-| `.github/workflows/` | CI que corre `verify.py` en cada pull request (se fusiona solo con ✓) y una actualización semanal del kit que abre un pull request cuando este repo mejora |
+| `_tools/` | `verify.py` (todos los checks y tests en un comando), `brief.py` (dónde estamos, en una pantalla), `checks.py`, `links.py`, `recall.py`, `report.py` (el informe semanal) |
+| `.github/workflows/` | CI que corre `verify.py` en cada pull request (se fusiona solo con ✓) , una actualización semanal del kit que abre un pull request cuando este repo mejora y un pull request semanal con el informe para el repo principal del dueño |
 | `memory/`, `problems/` | Decisiones, aprendizajes y trabajo pendiente en texto plano, para que la siguiente sesión (con cualquier modelo) retome desde el disco |
+| `reports/` | Un informe por semana (`YYYY-Www.md`): hechos sacados de git y del repo, más 2–3 preguntas que responde la persona responsable. El repo principal del dueño lee el informe de cada proyecto en su revisión semanal y devuelve las prioridades (`reports/README.md`) |
 | `inbox/` | Ideas, tareas y seguimientos que surgen y no se hacen ahora: los agentes los detectan, los clasifican y preguntan antes de agregarlos; una revisión semanal da destino a cada uno (`skills/weekly-review.md`) |
 | `skills/` | Skills del método: configuración, revisión independiente, usarlo como el usuario, verificar contra los criterios de terminado, walk test |
 | `_claude-project/`, `_meta/` | El texto para las instrucciones de un Project de Claude, el mapa del repo, las reglas propias del repo y (en el repo principal del dueño) la lista de proyectos vinculados que cubre una sola revisión semanal |
