@@ -3,7 +3,7 @@
 Brings this project up to the latest base-kit-os, on demand, as one pull request the owner reviews. Same result as the weekly `kit-update.yml` run, but now, with CI on the pull request and the changes explained in plain words.
 
 ## When to use it
-The owner says "update the kit", "actualiza el kit", "trae lo nuevo del kit", or asks whether the kit is current. Do not use it in base-kit-os itself.
+The owner says "update the kit", "actualiza el kit", "trae lo nuevo del kit", or asks whether the kit is current. "In all my projects" (or "en todos") means every repo in their projects list (below). Do not use it in base-kit-os itself.
 
 ## Inputs
 - `.kit-lock` (first line: the kit version this project has)
@@ -22,6 +22,13 @@ The owner says "update the kit", "actualiza el kit", "trae lo nuevo del kit", or
 5. **Prove.** `python -I _tools/verify.py` passes. A failure caused by the update is fixed on this branch; never skip or edit a check to pass.
 6. **Deliver.** Commit (`Update base-kit-os to kit version N`), push, open the pull request with: old and new version, what changed in plain words (from the changelog), conflicts, and the owner's manual steps. Check: CI shows ✓ on the pull request.
 7. **Tell the owner,** in their language and without jargon: what is new, what they need to do (if anything), and the link. Merging is their call.
+
+## All projects at once
+The owner keeps the list of their kit projects in one private repo of theirs (their hub), in `_meta/kit-projects.md`: one line per repo, `- owner/repo — what it is`. Never in base-kit-os, which is public.
+1. Read the list. For each repo, do steps 1–7 above in a fresh clone of it (outside the hub).
+2. If you cannot push to a repo, start its workflow instead: `gh api -X POST repos/<owner>/<repo>/actions/workflows/kit-update.yml/dispatches -f ref=main`.
+3. Reply with one table: repo, old → new version, pull request link (or "already current"), conflicts, owner's steps.
+When the kit is installed in a new repo, add its line to the list on a branch of the hub, with a pull request.
 
 ## Without a shell
 If the agent cannot run commands (a chat with no code tools), point the owner to the repo's Actions tab: `kit-update` › Run workflow. It opens the same pull request. Its CI mark does not appear on bot pull requests; the proof is in the pull request text.
