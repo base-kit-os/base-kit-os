@@ -1,0 +1,42 @@
+# inbox/
+
+Where ideas, tasks and follow-ups land when they come up and are not done right away, so none is lost. Emptied once a week with `skills/weekly-review.md`.
+
+The method below is the same in every repo that uses base-kit-os. What is particular to this repo (its areas, the goal each one serves, where each is handled and when the review runs) lives only in `categories.md`, which the project owns.
+
+## Files
+| File | What goes in |
+|---|---|
+| `inbox.md` | Captured and not yet processed. Empty after each weekly review |
+| `someday.md` | Ideas kept for later: outside the owner's current focus, or serving no goal yet. Reviewed at the owner's periodic goals review (quarterly, if they keep a TELOS), not weekly |
+| `categories.md` | This repo's areas, and the day and time of the weekly review |
+
+## Format
+One line per item, newest at the bottom:
+
+`- YYYY-MM-DD [area] (type) What, in a few words — source`
+
+- `area`: an id from `categories.md`, or `?` when it is not clear yet.
+- `type`: `task` (something to do), `idea` (something to think about or try), `follow-up` (waiting on someone, or checking back).
+- `source` is optional: where it came from (a thread, a meeting, a pull request).
+
+Example: `- 2026-12-16 [shop] (follow-up) Ask the supplier for the new price list — call on Monday`
+
+`python -I _tools/checks.py` (check `INBOX`) verifies the line format and that the area exists in `categories.md`.
+
+## Capturing (any agent, any tool)
+1. **Notice.** While working or talking with the owner, watch for an idea, task, commitment or "I should…" that will not be done in the current task.
+2. **Ask first, once.** At the end of your reply, list what you noticed, already classified as `[area] (type)`, and ask "Add to the inbox?". Never add without a yes. One question per reply, not one per item.
+3. **On yes, append** the lines to `inbox.md` on the branch you are already working on; with no task branch, use a branch named `inbox-YYYY-Www` (one per week, with your tool's branch prefix if it needs one). Never commit straight to `main`.
+4. The owner may also add lines by hand, from any device.
+
+Not for the inbox: work that was asked, tried and got stuck (`problems/`), decisions (`memory/decisions.md`), and anything sensitive (health, minors, account numbers): keep those out of the repo, as everywhere.
+
+## Finding things
+- By area: `grep "\[shop\]" inbox/*.md`
+- By type: `grep "(idea)" inbox/*.md`
+- By words: `python -I _tools/recall.py <words>`
+- How many are waiting: `python -I _tools/brief.py .` shows the count and the oldest date.
+
+## Processing
+Only in the weekly review (`skills/weekly-review.md`): every line leaves `inbox.md` for one destination. Git keeps the history, so processed lines are removed, not archived.

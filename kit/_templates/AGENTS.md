@@ -19,6 +19,7 @@ In chat, answer in the language the owner writes in. Working files of this repo 
 | `METHOD.md` | The method and safety rules, from base-kit-os. Do not edit here | Always, before acting |
 | `memory/` | Decisions and learnings of this project | Start with `python -I _tools/brief.py .`; record when finishing |
 | `problems/` | Unfinished work, one file per problem | When a task ends with part undone |
+| `inbox/` | Ideas, tasks and follow-ups to do later; areas and review day in `categories.md` | When you notice something that will not be done now; in the weekly review |
 | `skills/` | Techniques in plain markdown | When a step calls for one |
 | `_tools/` | `brief.py`, `verify.py` (runs `checks.py`, `links.py` and every test), `recall.py` | When starting (brief) and proving a result (verify) |
 | `.github/workflows/` | CI: runs `verify.py` on every pull request; a red ✗ means not done | When a PR shows ✗ |

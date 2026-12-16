@@ -15,6 +15,7 @@ A kit that turns any git repo into a place where AI agents work under one method
 | `_tools/` | `verify.py` (every check and test in one command), `brief.py` (where we are, in one screen), `checks.py`, `links.py`, `recall.py` |
 | `.github/workflows/` | CI that runs `verify.py` on every pull request (merge only on ✓), and a weekly kit update that opens a pull request when this repo improves |
 | `memory/`, `problems/` | Decisions, learnings and unfinished work, in plain text, so the next session (any model) picks up from disk |
+| `inbox/` | Ideas, tasks and follow-ups that come up and are not done now: agents notice them, classify them and ask before adding; a weekly review routes each one (`skills/weekly-review.md`) |
 | `skills/` | Method skills: setup, independent review, use it like a user, check against done criteria, walk test |
 | `_claude-project/`, `_meta/` | The text for a Claude Project's instructions, the repo map, and the repo's own rules |
 
@@ -81,6 +82,7 @@ Un kit que convierte cualquier repositorio git en un lugar donde los agentes de 
 | `_tools/` | `verify.py` (todos los checks y tests en un comando), `brief.py` (dónde estamos, en una pantalla), `checks.py`, `links.py`, `recall.py` |
 | `.github/workflows/` | CI que corre `verify.py` en cada pull request (se fusiona solo con ✓) y una actualización semanal del kit que abre un pull request cuando este repo mejora |
 | `memory/`, `problems/` | Decisiones, aprendizajes y trabajo pendiente en texto plano, para que la siguiente sesión (con cualquier modelo) retome desde el disco |
+| `inbox/` | Ideas, tareas y seguimientos que surgen y no se hacen ahora: los agentes los detectan, los clasifican y preguntan antes de agregarlos; una revisión semanal da destino a cada uno (`skills/weekly-review.md`) |
 | `skills/` | Skills del método: configuración, revisión independiente, usarlo como el usuario, verificar contra los criterios de terminado, walk test |
 | `_claude-project/`, `_meta/` | El texto para las instrucciones de un Project de Claude, el mapa del repo y las reglas propias del repo |
 

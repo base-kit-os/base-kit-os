@@ -3,7 +3,7 @@
 """brief.py — the one-screen index an agent reads when it starts work in a workspace.
 
 Prints, for one workspace: a setup warning in a kit repo whose AGENTS.md still has [[PENDING]], its open problems, its recent decisions (and the last method decisions, tagged [base]), its
-learnings, and the status of each stage read from disk (latest output, check.md verdict).
+learnings, the status of each stage read from disk (latest output, check.md verdict) and how many inbox items wait.
 Nothing is stored twice: every line comes from files that already exist, so the brief can
 never drift from the repo. Read the details only where the brief points.
 
@@ -70,6 +70,17 @@ def stages(ws):
     return out
 
 
+def inbox_status(root):
+    """One line: how many items wait in inbox/inbox.md and the oldest date; [] if there is no inbox."""
+    p = root / "inbox" / "inbox.md"
+    if not p.exists():
+        return []
+    dates = [l[2:12] for l in p.read_text(encoding="utf-8").splitlines() if re.match(r"^- \d{4}-\d{2}-\d{2} ", l)]
+    if not dates:
+        return []
+    return [f"{len(dates)} item(s) waiting, oldest {min(dates)} · review with skills/weekly-review.md"]
+
+
 def brief(root, workspace, n_decisions=8):
     root, ws = Path(root), Path(root) / workspace
     parts = Path(workspace).parts
@@ -81,6 +92,7 @@ def brief(root, workspace, n_decisions=8):
         (f"Decisions [base] (last {BASE_DECISIONS})", entries(root / "memory" / "decisions.md", {"base"})[-BASE_DECISIONS:], "none"),
         ("Learnings", entries(root / "memory" / "learnings.md", tags), "none"),
         ("Stages (status from disk)", stages(ws), "no stages yet"),
+        ("Inbox", inbox_status(root), "empty"),
     ]
     out = [f"# Brief: {workspace}  (tags {', '.join(sorted(tags))})"]
     agents = root / "AGENTS.md"  # setup is per repo: only the root AGENTS.md counts

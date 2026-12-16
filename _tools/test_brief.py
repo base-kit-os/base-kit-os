@@ -23,6 +23,7 @@ FILES = {
     "shop/stages/01-brief/output/2026-12-09_mug_brief_v2.md": "x",
     "shop/stages/01-brief/output/check.md": "pass\n2026-12-09 · f.md · built by: a · checked by: b",
     "shop/stages/02-copy/output/.gitkeep": "",
+    "inbox/inbox.md": "# Inbox\n\n- 2026-12-15 [shop] (task) Call the supplier\n- 2026-12-12 [?] (idea) A bundle\n",
 }
 
 CASES = [
@@ -34,6 +35,7 @@ CASES = [
     ("other workspace problem hidden", "Map gap", False),
     ("latest output and verdict", "01-brief: 2 output(s), latest 2026-12-09_mug_brief_v2.md · pass", True),
     ("empty stage", "02-copy: empty", True),
+    ("inbox count and oldest date", "2 item(s) waiting, oldest 2026-12-12", True),
 ]
 
 with tempfile.TemporaryDirectory() as tmp:
@@ -70,6 +72,7 @@ CASES.append(("a rule naming the marker in code is not a gap", "Setup pending: A
 CASES.append(("a workspace brief reports the root's setup, not its own file", "Setup pending: AGENTS.md has 1 " in workspace, True))
 CASES.append(("dot uses the repo folder name as tag", "Use Postgres" in dot and "Not this" not in dot, True))
 CASES.append(("dot skips node_modules stages", "no stages yet" in dot, True))
+CASES.append(("no inbox folder shows empty", "## Inbox\n- empty" in dot, True))
 CASES.append(("decision limit", "Early shop rule" not in short and "Shop rule" in short, True))
 CASES.append(("base decisions do not crowd out the workspace's", "Early shop rule" in out and "Later base rule 3" in out, True))
 CASES.append(("base decisions capped at 3", "Later base rule 0" not in out, True))

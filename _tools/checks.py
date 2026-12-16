@@ -129,6 +129,32 @@ def problems():
                 yield p, 0, f'missing heading "## {h}"'
 
 
+INBOX_ENTRY = re.compile(r"^- \d{4}-\d{2}-\d{2} \[([a-z0-9?-]+)\] \((task|idea|follow-up)\) \S")
+INBOX_AREA = re.compile(r"^\|\s*`([a-z0-9-]+)`\s*\|")
+
+
+def inbox():
+    """inbox/inbox.md and inbox/someday.md: each "- " line is "- YYYY-MM-DD [area] (task|idea|follow-up) text",
+    with an area listed in inbox/categories.md, or "?" until the weekly review (see inbox/README.md)."""
+    folder = ROOT / "inbox"
+    cats = folder / "categories.md"
+    areas = {"?"}
+    if cats.exists():
+        areas |= {m.group(1) for l in cats.read_text(encoding="utf-8").splitlines() if (m := INBOX_AREA.match(l))}
+    for name in ("inbox.md", "someday.md"):
+        p = folder / name
+        if not p.exists():
+            continue
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if not line.startswith("- "):
+                continue
+            m = INBOX_ENTRY.match(line)
+            if not m:
+                yield p, n, "inbox line must be: - YYYY-MM-DD [area] (task|idea|follow-up) text"
+            elif m.group(1) not in areas:
+                yield p, n, f'area "{m.group(1)}" is not in inbox/categories.md'
+
+
 MEMORY_MAX_LINES = 300
 MEMORY_ENTRY = re.compile(r"^- \d{4}-\d{2}-\d{2} \[[a-z0-9-]+\] \S")
 
@@ -189,6 +215,7 @@ CHECKS = {
     "CHECK-MD": check_files,
     "SKILL": skills_lean,
     "PROBLEM": problems,
+    "INBOX": inbox,
     "MEMORY": memory_files,
     "REPO-RULE": repo_rules,
 }

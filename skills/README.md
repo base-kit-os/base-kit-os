@@ -13,6 +13,7 @@ A stage calls it in its `CONTEXT.md` ("Also read: `skills/X.md`"), or you ask fo
 | `use-it-like-a-user.md` | Prove an output works by using it the way the real person would, and keep the evidence |
 | `independent-review.md` | Have a session that did not build the work judge it, so the builder does not grade itself |
 | `project-setup.md` | Configure this repo after the kit lands: fill `AGENTS.md`, draw the repo map, write the Claude Project instructions |
+| `weekly-review.md` | Empty `inbox/inbox.md` once a week: route every line to one destination, checked against the owner's goals |
 
 ## Keeping skills lean
 At most 80 lines each, born from real use, listed above (`python -I _tools/checks.py`, check `SKILL`). A procedure done the same way twice becomes a script in `_tools/` with a test.
