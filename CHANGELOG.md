@@ -4,7 +4,7 @@ What changed in each kit version (`version:` in `kit/manifest.txt`). Projects re
 
 ## Version 4 — 2026-12-16
 - New skill `skills/kit-update.md`: say "update the kit" (or "actualiza el kit") and the agent brings in the latest base-kit-os now, instead of waiting for Monday: it runs `kit.py update` on a branch, settles or lists conflicts, does the changelog's manual steps, proves it with `verify.py` and opens one pull request explained in plain words. Without a shell it points to Actions › `kit-update` › Run workflow.
-- "Update the kit in all my projects": the owner keeps a private list, `_meta/kit-projects.md`, in one repo of theirs (never in base-kit-os, which is public); the skill updates every repo listed, and the installer adds each new project to that list.
+- "Update the kit in all my projects": the owner keeps a private list, `_meta/kit-projects.md`, in their main private repo (never in base-kit-os, which is public); the skill updates every repo listed, and the installer adds each new project to that list.
 - `METHOD.md` names the phrase, so every agent finds the skill. Nothing to do by hand in existing projects.
 
 ## Version 3 — 2026-12-16
