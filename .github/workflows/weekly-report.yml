@@ -1,0 +1,66 @@
+# Copyright 2026 Ricardo Diaz
+# SPDX-License-Identifier: Apache-2.0 (see LICENSE and NOTICE; in a project, _kit/LICENSE and _kit/NOTICE)
+# weekly-report — the project's weekly report for the owner's main repo. Part of base-kit-os (kit/manifest.txt).
+# Every Friday (or by hand from the Actions tab) it runs _tools/report.py, which writes reports/YYYY-Www.md
+# from git and the repo's files with 2–3 questions, and opens a pull request assigned to the responsible person.
+# They answer in the pull request; the main repo's weekly review reads it. It never merges. See reports/README.md.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" (same as kit-update).
+# Repository variables (optional): REPORT_ASSIGNEE (GitHub login; default the repo owner), REPORT_TZ (default UTC).
+# To change the day or hour, edit the cron line below (UTC). kit updates never overwrite an edited file; they report it.
+name: weekly-report
+
+on:
+  schedule:
+    - cron: "0 22 * * 5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.repository != 'base-kit-os/base-kit-os'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TZ: ${{ vars.REPORT_TZ || 'UTC' }}
+      ASSIGNEE: ${{ vars.REPORT_ASSIGNEE || github.repository_owner }}
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Write the report (_tools/report.py)
+        run: python3 -I _tools/report.py | tee "$RUNNER_TEMP/out.txt"
+
+      - name: Open a pull request for the responsible person
+        run: |
+          if [ -z "$(git status --porcelain reports/)" ]; then
+            echo "No new report (it already exists for this week)."; exit 0
+          fi
+          file=$(head -1 "$RUNNER_TEMP/out.txt")
+          week=$(basename "$file" .md)
+          branch="weekly-report/$week"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add reports/
+          git commit -q -m "Weekly report $week"
+          git push --force-with-lease origin "$branch"
+          {
+            echo "Weekly report **$week**, written from git and this repo's files. The owner's main repo reads it in its weekly review."
+            echo
+            echo "**@$ASSIGNEE, please answer the questions at the end of \`$file\`** (Files changed › ⋯ › Edit file, or reply in a comment). A short line each is enough. Merge it when answered, or leave it for the weekly review."
+            echo
+            sed -n '/^## Questions/,$p' "$file"
+          } > "$RUNNER_TEMP/body.md"
+          gh pr create --head "$branch" --title "Weekly report $week" --body-file "$RUNNER_TEMP/body.md" \
+            || { echo "::error::Could not open the pull request. Enable Settings > Actions > General > Allow GitHub Actions to create and approve pull requests."; exit 1; }
+          gh pr edit "$branch" --add-assignee "$ASSIGNEE" || echo "Could not assign $ASSIGNEE; the pull request is open anyway."

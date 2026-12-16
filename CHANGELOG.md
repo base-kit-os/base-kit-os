@@ -2,10 +2,21 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
-## Version 5 — 2026-12-16
+## Version 7 — 2026-12-16
 - New skill `skills/kit-update.md`: say "update the kit" (or "actualiza el kit") and the agent brings in the latest base-kit-os now, instead of waiting for Monday: it runs `kit.py update` on a branch, settles or lists conflicts, does the changelog's manual steps, proves it with `verify.py` and opens one pull request explained in plain words. Without a shell it points to Actions › `kit-update` › Run workflow.
 - In the owner's main repo, "update the kit in all my projects" does the same for every linked project in `_meta/projects.md`. The installer adds each new project to that table and writes its main repo.
 - `METHOD.md` and the Project instructions template name the phrase, so every agent finds the skill. Nothing to do by hand in existing projects; add the phrase to your Claude Project instructions if you keep them.
+
+## Version 6 — 2026-12-16
+- New: weekly project reports, so every project reports to the owner's main repo and the main repo sends priorities back. `reports/README.md` explains the cycle, the setup and how to operate it.
+- New `_tools/report.py` (with `test_report.py`): writes `reports/YYYY-Www.md` from facts (work merged, problems opened, open and closed, new decisions and learnings, inbox, kit version) and ends with 2–3 questions for the responsible person, built from those facts. Never overwrites a report.
+- New `.github/workflows/weekly-report.yml`: every Friday 22:00 UTC (or by hand) runs `report.py` and opens a pull request assigned to the responsible person, who answers in it. Optional variables `REPORT_ASSIGNEE` and `REPORT_TZ`. Needs the same Actions switch as `kit-update.yml`.
+- `skills/weekly-review.md`: reads every repo's report and answers, presents a projects view (moved, blocked, learnings, asks), proposes learnings for the main repo's memory and sends each project its priorities as inbox lines.
+- `skills/project-setup.md` and the seed `_meta/projects.md`: a `Responsible` column. Existing main repos: add the column by hand after this update.
+
+## Version 5 — 2026-12-16
+- `inbox/README.md` and `METHOD.md` (cycle step 7): capturing includes the pull request. On the owner's yes, the agent pushes the lines with a pull request in the same step (the task's, the week's `inbox-YYYY-Www`, or a new one) and gives its link, so no captured line waits on a branch nobody remembers.
+- `skills/weekly-review.md`: step 1 starts from the open pull requests that change `inbox/` in every repo (plus any inbox branch without one), and the output names them to close or merge.
 
 ## Version 4 — 2026-12-16
 - New seed `_meta/projects.md`: the owner's main repo (their hub) lists the linked projects; other repos name their main repo. One weekly review covers them all.
