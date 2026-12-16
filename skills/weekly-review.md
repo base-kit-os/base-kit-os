@@ -10,6 +10,7 @@ On the day and time in `inbox/categories.md` (a scheduled task can start it), or
 - The owner's goals and what they will not do now (their TELOS, if they keep one; otherwise the goal in `AGENTS.md`)
 - Open pull requests that change `inbox/` (in this repo and each linked project), and branches named `inbox-YYYY-Www` (any prefix) that have none
 - `_meta/projects.md`: in the main repo, the linked projects and who is responsible for each (clone each one listed with "yes")
+- The panel's saved answers and approvals, if the owner uses one (`reports/README.md`, "Panel"): apply them first
 - This week's `reports/YYYY-Www.md` of this repo and of each linked project: from its open "Weekly report" pull request (file and comments) or from `main`
 - The current kit version: the `version:` line of the kit manifest (kit/manifest.txt) on base-kit-os main
 

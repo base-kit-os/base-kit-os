@@ -29,6 +29,8 @@ owned  _tools/recall.py
 owned  _tools/test_recall.py
 owned  _tools/report.py
 owned  _tools/test_report.py
+owned  _tools/report_view.py
+owned  _tools/test_report_view.py
 owned  _tools/LICENSE-icm-architect
 owned  _tools/LICENSE-mote
 seed   _meta/checks.txt

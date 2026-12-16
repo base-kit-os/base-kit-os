@@ -26,6 +26,12 @@ The main repo writes its own report too, so its review sees every repo the same 
 - **A report already exists for the week** (on `main` or in its open pull request): it is never overwritten, so answers are safe. To write it again, close the pull request and delete its branch, or delete the file on a branch.
 - **Better questions:** they come from the facts. Keep `problems/` and `memory/` current and the report asks about what matters.
 
+## Panel
+`_tools/report_view.py` builds one page with every repo's report for the week (tab Reports) and every inbox (tab Inbox): status, what moved, blockers, a box under each question, **Approve report** and **Copy answers**. The repos stay the source of truth; the page is a view rebuilt each week.
+- **Any browser, any tool:** from the main repo, with each linked project cloned next to it on its report branch, run `python -I _tools/report_view.py . ../project-a=<report PR URL> --out reports/panel.html` and open the file (do not commit it). Answers typed there stay in that browser: **Copy answers** and paste them into the report's pull request.
+- **In Claude (optional):** publish that file as an Artifact in the owner's Claude Project and give it the `db` capability (`{"db": {}}`). The page then saves answers and approvals in documents `answers/<repo>_<week>` (`answers`: list in question order, `approved`: true or false). Keep the Artifact's link in the main repo's `_meta/projects.md`; republish the same Artifact each week.
+- **Applying what the owner wrote in the panel (agent):** read those documents; on each report's branch write each answer after its `Answer:`, and only where `approved` is true change `status: draft` to `status: final` (pressing Approve is the owner's yes for that report). Commit, push and give the owner the pull request links. Never merge, and never answer or approve for the owner.
+
 ## Draft and final
 Every report starts as `status: draft`. Only the owner makes it final, after reading it with the answers: an agent may change the line only on the owner's explicit yes for that report. A report can be corrected while it is a draft; once final and merged, a later fix goes in the next week's report.
 
