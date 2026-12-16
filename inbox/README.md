@@ -28,7 +28,8 @@ Example: `- 2026-12-16 [shop] (follow-up) Ask the supplier for the new price lis
 1. **Notice.** While working or talking with the owner, watch for an idea, task, commitment or "I should…" that will not be done in the current task.
 2. **Ask first, once.** At the end of your reply, list what you noticed, already classified as `[area] (type)`, and ask "Add to the inbox?". Never add without a yes. One question per reply, not one per item.
 3. **On yes, append** the lines to `inbox.md` on the branch you are already working on; with no task branch, use a branch named `inbox-YYYY-Www` (one per week, with your tool's branch prefix if it needs one). Never commit straight to `main`.
-4. The owner may also add lines by hand, from any device.
+4. **Capturing includes the pull request.** In the same step, push and make sure a pull request carries the lines: the task's own pull request, the week's open `inbox-YYYY-Www` pull request, or a new one. Give the owner its link in the same reply. Lines on a branch with no pull request are lost: the weekly review reads `main` and open pull requests, nothing else.
+5. The owner may also add lines by hand, from any device.
 
 Not for the inbox: work that was asked, tried and got stuck (`problems/`), decisions (`memory/decisions.md`), and anything sensitive (health, minors, account numbers): keep those out of the repo, as everywhere.
 

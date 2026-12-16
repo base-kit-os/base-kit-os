@@ -1,7 +1,7 @@
 # base-kit-os manifest: the files every project repo gets. Read by _tools/kit.py.
 # owned <path> [< source]  copied from this repo (from <source> if given); `update` refreshes it unless edited in the project
 # seed  <path>             copied once from kit/_templates/<path> if missing; then the project owns it
-version: 4
+version: 5
 
 owned  METHOD.md
 owned  _kit/LICENSE < LICENSE
