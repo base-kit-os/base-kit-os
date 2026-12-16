@@ -2,6 +2,13 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 3 — 2026-12-16
+- New: `inbox/` to capture ideas, tasks and follow-ups that come up and are not done right away. `inbox/README.md` (kit) holds the method: one-line format `- YYYY-MM-DD [area] (task|idea|follow-up) text`, search by area or type with grep or `recall.py`. Seeds the project owns: `inbox.md`, `someday.md` (ideas for later, reviewed with the owner's goals) and `categories.md` (the project's areas and its weekly review day).
+- `METHOD.md`, cycle step 7: agents list what they noticed, classified, and ask the owner before adding it to the inbox. Never straight to `main`.
+- New skill `skills/weekly-review.md`: route every inbox line to one destination, checked against the owner's goals, with one pull request a week.
+- New check `INBOX` in `checks.py` (format and known area). `brief.py` shows how many inbox items wait and the oldest date.
+- `skills/project-setup.md` fills `inbox/categories.md`. Existing projects: fill it by hand after this update.
+
 ## Version 2 — 2026-12-13
 - New: `.github/workflows/kit-update.yml`. Every Monday, or by hand, it fetches base-kit-os, runs `kit.py update` and `verify.py`, and opens a pull request when something changed. It never merges. Needs "Allow GitHub Actions to create and approve pull requests" in the repo settings. Pin a version with the repository variable `BASE_KIT_REF`.
 - `.kit-lock` no longer holds a date, so an update with no kit change leaves the project unchanged.
