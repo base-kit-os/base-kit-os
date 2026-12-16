@@ -25,6 +25,7 @@ In chat, answer in the language the owner writes in. Working files of this repo 
 | `.github/workflows/` | CI: runs `verify.py` on every pull request; a red ✗ means not done | When a PR shows ✗ |
 | `_meta/checks.txt` | This repo's corrections as regex rules | When a correction can be a rule |
 | `_meta/repo-map.md` | Map of this repo (Mermaid; `repo-map.svg` if drawn) | To orient yourself or explain the repo |
+| `_meta/projects.md` | In the owner's main repo: the linked projects one weekly review covers; elsewhere: which repo is the main one | In the weekly review; when adding a project |
 | `_claude-project/` | The text for the Claude Project instructions | When setting up or changing the Project on claude.ai |
 | `_guardrails/` | Safety hook | Only if a block stops you: report it, do not get around it |
 | [[PENDING: this project's own folders, e.g. `src/`, `stages/`]] | | |

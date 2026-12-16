@@ -60,6 +60,7 @@ with tempfile.TemporaryDirectory() as tmp:
     case("base-only files not copied", not (project / "_tools" / "kit.py").exists() and not (project / "_tools" / "checks_local.py").exists() and not (project / "telos").exists())
     lock = (project / ".kit-lock").read_text(encoding="utf-8")
     case("inbox installed: method owned, lists seeded", "inbox/README.md" in (project / ".kit-lock").read_text(encoding="utf-8") and (project / "inbox" / "categories.md").exists() and "`weekly-review.md`" in (project / "skills" / "README.md").read_text(encoding="utf-8"))
+    case("linked-projects list seeded", (project / "_meta" / "projects.md").exists() and "_meta/projects.md" not in (project / ".kit-lock").read_text(encoding="utf-8"))
     case("lock lists owned files, not seeds", "_tools/checks.py" in lock and "memory/decisions.md" not in lock)
 
     for script, args in (("checks.py", ()), ("links.py", ()), ("test_checks.py", ()), ("test_brief.py", ()), ("test_recall.py", ()), ("brief.py", (".",))):
