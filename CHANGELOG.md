@@ -2,6 +2,10 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 5 — 2026-12-16
+- `inbox/README.md` and `METHOD.md` (cycle step 7): capturing includes the pull request. On the owner's yes, the agent pushes the lines with a pull request in the same step (the task's, the week's `inbox-YYYY-Www`, or a new one) and gives its link, so no captured line waits on a branch nobody remembers.
+- `skills/weekly-review.md`: step 1 starts from the open pull requests that change `inbox/` in every repo (plus any inbox branch without one), and the output names them to close or merge.
+
 ## Version 4 — 2026-12-16
 - New seed `_meta/projects.md`: the owner's main repo (their hub) lists the linked projects; other repos name their main repo. One weekly review covers them all.
 - `skills/weekly-review.md`: in the main repo it gathers every linked project's inbox, lists the repos behind on the kit and starts their kit update, and opens one pull request per repo with changes.
