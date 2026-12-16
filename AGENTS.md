@@ -21,7 +21,7 @@ The maintainers of this repository on GitHub. Wherever `METHOD.md` says "the own
 | `docs/` | `kit-flow.svg` and its archify source | When the flow changes: redraw from the `.archify.json` |
 | `memory/`, `problems/` | This repo's decisions, learnings and unfinished work | Start with `python -I _tools/brief.py .`; record when finishing |
 | `_meta/checks.txt` | This repo's corrections as regex rules | When a correction can be a rule |
-| `.github/workflows/` | CI (`base-checks.yml`) and the kit update every project runs (`kit-update.yml`, skipped in this repo) | When a PR shows ✗, or when changing how projects update |
+| `.github/workflows/` | CI (`base-checks.yml`), and the kit update and weekly report every project runs (`kit-update.yml`, `weekly-report.yml`, both skipped in this repo) | When a PR shows ✗, or when changing how projects update |
 | `CHANGELOG.md` | What changed in each kit version | With every version bump |
 
 ## Rules for this repo

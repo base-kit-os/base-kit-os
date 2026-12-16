@@ -13,6 +13,8 @@ The scripts in the first table travel with base-kit-os (`kit/manifest.txt`) to e
 | `checks.py` | Generic deterministic checks: `[[PENDING]]` marker, file and output names, `check.md` format and builder ≠ checker, lean skills, `problems/` format, `memory/` entry format and size, and the repo's regex rules in `_meta/checks.txt` (check `REPO-RULE`). Also runs `checks_local.py` if the repo has one. Exit 1 if any fails. | `python -I _tools/checks.py` |
 | `test_checks.py` | Proves each generic check catches its error and lets the correct case pass | `python -I _tools/test_checks.py` |
 | `links.py` | Lists every relative markdown link, `@` import and backticked input path (under an `Inputs` heading) that does not resolve. Exit 1 if any. | `python -I _tools/links.py` |
+| `report.py` | Writes this week's `reports/YYYY-Www.md` for the owner's main repo: work merged, problems, new decisions and learnings, inbox, kit version, and 2–3 questions for the responsible person. Never overwrites. Run weekly by `.github/workflows/weekly-report.yml`; see `reports/README.md` | `python -I _tools/report.py [--print]` |
+| `test_report.py` | Proves report reads the week from git, asks from the facts and never overwrites | `python -I _tools/test_report.py` |
 | `recall.py` | Searches every `.md` (skips `_archive/` unless `--all`) and prints the lines around the best matches, each with its file head. Ignores accents. Use it before reading files. | `python -I _tools/recall.py <words>` |
 | `test_recall.py` | Proves recall returns fragments, folds accents and skips the archive | `python -I _tools/test_recall.py` |
 
@@ -26,6 +28,6 @@ The scripts in the first table travel with base-kit-os (`kit/manifest.txt`) to e
 | `test_kit.py` | Proves install, update, conflicts, license files and the installed repo passing its own checks | `python -I _tools/test_kit.py` |
 
 ## Sources
-`checks.py`, `brief.py`, `verify.py` and `kit.py` are original to base-kit-os. Source of `links.py`: icm-architect by Jake Van Clief, MIT license (`LICENSE-icm-architect`), copied unchanged from https://github.com/RinDig/icm-architect. Source of `recall.py`: mote by Sahil Lavingia, MIT license (`LICENSE-mote`), https://github.com/slavingia/mote — rewritten in pure Python (no grep, runs on Windows), with accent folding. Source of the idea behind `brief.py`: claude-mem by Alex Newman (Apache-2.0), https://github.com/thedotmack/claude-mem — only the idea (index first, details on demand); no code copied. Full credits in `NOTICE`.
+`checks.py`, `brief.py`, `report.py`, `verify.py` and `kit.py` are original to base-kit-os. Source of `links.py`: icm-architect by Jake Van Clief, MIT license (`LICENSE-icm-architect`), copied unchanged from https://github.com/RinDig/icm-architect. Source of `recall.py`: mote by Sahil Lavingia, MIT license (`LICENSE-mote`), https://github.com/slavingia/mote — rewritten in pure Python (no grep, runs on Windows), with accent folding. Source of the idea behind `brief.py`: claude-mem by Alex Newman (Apache-2.0), https://github.com/thedotmack/claude-mem — only the idea (index first, details on demand); no code copied. Full credits in `NOTICE`.
 
 Note on `links.py`: it checks input lists under an English `Inputs` heading; stage contracts list inputs in tables, so for those it only checks regular links.

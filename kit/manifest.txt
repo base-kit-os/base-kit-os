@@ -1,7 +1,7 @@
 # base-kit-os manifest: the files every project repo gets. Read by _tools/kit.py.
 # owned <path> [< source]  copied from this repo (from <source> if given); `update` refreshes it unless edited in the project
 # seed  <path>             copied once from kit/_templates/<path> if missing; then the project owns it
-version: 5
+version: 6
 
 owned  METHOD.md
 owned  _kit/LICENSE < LICENSE
@@ -19,6 +19,7 @@ owned  _tools/README.md
 owned  _tools/verify.py
 owned  .github/workflows/base-checks.yml
 owned  .github/workflows/kit-update.yml
+owned  .github/workflows/weekly-report.yml
 owned  _tools/brief.py
 owned  _tools/test_brief.py
 owned  _tools/checks.py
@@ -26,6 +27,8 @@ owned  _tools/test_checks.py
 owned  _tools/links.py
 owned  _tools/recall.py
 owned  _tools/test_recall.py
+owned  _tools/report.py
+owned  _tools/test_report.py
 owned  _tools/LICENSE-icm-architect
 owned  _tools/LICENSE-mote
 seed   _meta/checks.txt
@@ -35,6 +38,7 @@ seed   memory/learnings.md
 owned  problems/README.md
 owned  problems/_archive/.gitkeep
 owned  inbox/README.md
+owned  reports/README.md
 seed   inbox/inbox.md
 seed   inbox/someday.md
 seed   inbox/categories.md
