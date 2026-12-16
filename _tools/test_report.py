@@ -65,6 +65,12 @@ with tempfile.TemporaryDirectory() as tmp:
     git(root, "2026-12-14", "commit", "-q", "-m", "Gift cards")
     git(root, "2026-12-15", "checkout", "-q", "main")
     git(root, "2026-12-15", "merge", "-q", "--no-ff", "feature", "-m", "Merge pull request #7 from acme/feature\n\nAdd gift cards")
+    git(root, "2026-12-15", "checkout", "-q", "-b", "fix")
+    write(root, "notes.md", "fix\n")
+    git(root, "2026-12-15", "add", "-A")
+    git(root, "2026-12-15", "commit", "-q", "-m", "Fix the price note")
+    git(root, "2026-12-15", "checkout", "-q", "main")
+    git(root, "2026-12-15", "merge", "-q", "--no-ff", "fix", "-m", "Merge pull request #8 from acme/fix")
     write(root, "inbox/inbox.md", "# Inbox\n\n- 2026-12-10 [shop] (task) Call the supplier\n")
     git(root, "2026-12-16", "add", "-A")
     git(root, "2026-12-16", "commit", "-q", "-m", "Capture an inbox line")
@@ -74,6 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
     checks = [
         ("title names week and repo", "# Weekly report 2026-W51 — shop-os" in text),
         ("merged pull request by number and title", "- #7 Add gift cards" in text),
+        ("merge with no title uses the branch's last commit", "- #8 Fix the price note" in text),
         ("direct commit listed", "- Capture an inbox line" in text),
         ("work before the week left out", "Old work before the week" not in text),
         ("problem opened this week", "2026-12-14_shop_new-block.md — Courier API down" in text.split("## Problems opened")[1].split("##")[0]),

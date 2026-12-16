@@ -38,15 +38,16 @@ def git(root, *args):
 
 def merged(root, since):
     """Work that reached the current branch since `since`: one line per pull request or direct commit."""
-    out = git(root, "log", "--first-parent", f"--since={since.isoformat()} 00:00", "--format=%s%x1f%b%x1e") or ""
+    out = git(root, "log", "--first-parent", f"--since={since.isoformat()} 00:00", "--format=%H%x1f%s%x1f%b%x1e") or ""
     lines = []
     for rec in out.split("\x1e"):
         if not rec.strip():
             continue
-        subject, _, body = rec.strip().partition("\x1f")
+        sha, subject, body = (rec.strip().split("\x1f", 2) + ["", ""])[:3]
         m = MERGE.match(subject)
         if m:
-            title = next((l.strip() for l in body.splitlines() if l.strip()), subject)
+            # The pull request title is the merge body; if it is empty, use the branch's last commit.
+            title = next((l.strip() for l in body.splitlines() if l.strip()), "") or (git(root, "log", "-1", "--format=%s", f"{sha}^2") or subject).strip()
             lines.append(f"#{m.group(1)} {cut(title)}")
         else:
             lines.append(cut(subject))
