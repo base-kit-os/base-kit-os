@@ -48,12 +48,15 @@ jobs:
           file=$(head -1 "$RUNNER_TEMP/out.txt")
           week=$(basename "$file" .md)
           branch="weekly-report/$week"
+          if git ls-remote --exit-code --heads origin "$branch" > /dev/null; then
+            echo "The pull request for $week is still open (branch $branch): left as it is, so its answers are kept."; exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
           git add reports/
           git commit -q -m "Weekly report $week"
-          git push --force-with-lease origin "$branch"
+          git push origin "$branch"
           {
             echo "Weekly report **$week**, written from git and this repo's files. The owner's main repo reads it in its weekly review."
             echo

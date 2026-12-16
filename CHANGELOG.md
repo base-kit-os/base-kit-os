@@ -2,6 +2,9 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 7 — 2026-12-16
+- Fix: `weekly-report.yml` leaves a week's report pull request alone while its branch exists, so a later run (scheduled or by hand) never overwrites the answers in it; it no longer force-pushes.
+
 ## Version 6 — 2026-12-16
 - New: weekly project reports, so every project reports to the owner's main repo and the main repo sends priorities back. `reports/README.md` explains the cycle, the setup and how to operate it.
 - New `_tools/report.py` (with `test_report.py`): writes `reports/YYYY-Www.md` from facts (work merged, problems opened, open and closed, new decisions and learnings, inbox, kit version) and ends with 2–3 questions for the responsible person, built from those facts. Never overwrites a report.

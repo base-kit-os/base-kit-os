@@ -22,7 +22,7 @@ The main repo writes its own report too, so its review sees every repo the same 
 - **Run it now:** Actions › weekly-report › Run workflow, or `python -I _tools/report.py` on a branch (`--print` only shows it).
 - **Change the day or hour:** edit the `cron` line (UTC) in the workflow. A kit update never overwrites an edited file; it reports it.
 - **Pause it:** Actions › weekly-report › ⋯ › Disable workflow. Enable it the same way.
-- **A report already exists for the week:** it is never overwritten, so answers are safe. Delete it on a branch to write it again.
+- **A report already exists for the week** (on `main` or in its open pull request): it is never overwritten, so answers are safe. To write it again, close the pull request and delete its branch, or delete the file on a branch.
 - **Better questions:** they come from the facts. Keep `problems/` and `memory/` current and the report asks about what matters.
 
 ## Rules
