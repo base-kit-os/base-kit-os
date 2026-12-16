@@ -2,11 +2,12 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
-## Version 7 — 2026-12-16
+## Version 8 — 2026-12-16
 - New skill `skills/kit-update.md`: say "update the kit" (or "actualiza el kit") and the agent brings in the latest base-kit-os now, instead of waiting for Monday: it runs `kit.py update` on a branch, settles or lists conflicts, does the changelog's manual steps, proves it with `verify.py` and opens one pull request explained in plain words. Without a shell it points to Actions › `kit-update` › Run workflow.
 - In the owner's main repo, "update the kit in all my projects" does the same for every linked project in `_meta/projects.md`. The installer adds each new project to that table and writes its main repo.
 - `METHOD.md` and the Project instructions template name the phrase, so every agent finds the skill. Nothing to do by hand in existing projects; add the phrase to your Claude Project instructions if you keep them.
 
+## Version 7 — 2026-12-16
 - Fix: `weekly-report.yml` leaves a week's report pull request alone while its branch exists, so a later run (scheduled or by hand) never overwrites the answers in it; it no longer force-pushes.
 
 ## Version 6 — 2026-12-16
