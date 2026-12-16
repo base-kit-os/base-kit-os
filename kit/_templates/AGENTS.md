@@ -36,4 +36,4 @@ The table in `METHOD.md` applies. Add here the actions of this project that a pe
 - [[PENDING: rules specific to this project]]
 
 ## Kit
-This repo uses base-kit-os (version in `.kit-lock`). Files listed in `.kit-lock` are refreshed with `python -I _tools/kit.py update <this repo>`, run from a clone of base-kit-os: do not edit them here; propose the change upstream. The kit's license and authorship are in `_kit/LICENSE` and `_kit/NOTICE`: keep both when sharing or changing kit files. This file, `memory/` entries, `skills/README.md`, `_meta/` and `_claude-project/` belong to this project.
+This repo uses base-kit-os (version in `.kit-lock`). Files listed in `.kit-lock` are refreshed with `python -I _tools/kit.py update <this repo>`, run from a clone of base-kit-os (or say "update the kit": `skills/kit-update.md`): do not edit them here; propose the change upstream. The kit's license and authorship are in `_kit/LICENSE` and `_kit/NOTICE`: keep both when sharing or changing kit files. This file, `memory/` entries, `skills/README.md`, `_meta/` and `_claude-project/` belong to this project.

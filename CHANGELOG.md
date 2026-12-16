@@ -2,6 +2,10 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 4 — 2026-12-16
+- New skill `skills/kit-update.md`: say "update the kit" (or "actualiza el kit") and the agent brings in the latest base-kit-os now, instead of waiting for Monday: it runs `kit.py update` on a branch, settles or lists conflicts, does the changelog's manual steps, proves it with `verify.py` and opens one pull request explained in plain words. Without a shell it points to Actions › `kit-update` › Run workflow.
+- `METHOD.md` names the phrase, so every agent finds the skill. Nothing to do by hand in existing projects.
+
 ## Version 3 — 2026-12-16
 - New: `inbox/` to capture ideas, tasks and follow-ups that come up and are not done right away. `inbox/README.md` (kit) holds the method: one-line format `- YYYY-MM-DD [area] (task|idea|follow-up) text`, search by area or type with grep or `recall.py`. Seeds the project owns: `inbox.md`, `someday.md` (ideas for later, reviewed with the owner's goals) and `categories.md` (the project's areas and its weekly review day).
 - `METHOD.md`, cycle step 7: agents list what they noticed, classified, and ask the owner before adding it to the inbox. Never straight to `main`.

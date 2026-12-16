@@ -50,6 +50,7 @@ The setup skill asks the owner six questions in one message (who owns it and wha
 ## Keeping it current
 This repo is the source of truth: improvements land here, listed in [`CHANGELOG.md`](CHANGELOG.md).
 - **Automatic:** every project gets `.github/workflows/kit-update.yml`. Each Monday (or from the Actions tab) it fetches this repo, runs `kit.py update` and `verify.py`, and opens a pull request if anything changed. You review and merge. Turn on *Settings › Actions › General › Allow GitHub Actions to create and approve pull requests* once. To stay on a fixed version, set the repository variable `BASE_KIT_REF` to a tag or branch.
+- **By asking:** tell your agent "update the kit". It follows `skills/kit-update.md` and opens the same pull request right away, with CI and a plain-words summary.
 - **By hand:** `python -I _tools/kit.py update ../my-project` from a clone of this repo.
 
 Either way, kit files edited inside a project are never overwritten (they are reported as conflicts), and files the project owns (`AGENTS.md`, `memory/`, `_meta/`…) are never touched.
@@ -117,6 +118,7 @@ La skill de configuración le hace al dueño seis preguntas en un solo mensaje (
 ## Mantenerlo al día
 Este repo es la fuente de la verdad: las mejoras llegan aquí y quedan en [`CHANGELOG.md`](CHANGELOG.md).
 - **Automático:** cada proyecto recibe `.github/workflows/kit-update.yml`. Cada lunes (o a mano desde la pestaña Actions) trae este repo, corre `kit.py update` y `verify.py`, y abre un pull request si algo cambió. Tú lo revisas y lo fusionas. Activa una sola vez *Settings › Actions › General › Allow GitHub Actions to create and approve pull requests*. Para quedarte en una versión fija, define la variable del repositorio `BASE_KIT_REF` con un tag o una rama.
+- **Pidiéndolo:** dile a tu agente "actualiza el kit". Sigue `skills/kit-update.md` y abre el mismo pull request en el momento, con CI y un resumen en palabras simples.
 - **A mano:** `python -I _tools/kit.py update ../mi-proyecto` desde un clon de este repo.
 
 En ambos casos, los archivos del kit editados dentro de un proyecto nunca se sobrescriben (se reportan como conflicto), y los archivos del proyecto (`AGENTS.md`, `memory/`, `_meta/`…) nunca se tocan.
