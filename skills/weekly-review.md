@@ -1,6 +1,6 @@
 # Weekly review
 
-Empty `inbox/inbox.md`: every line goes to one destination, checked against the owner's goals.
+Empty `inbox/inbox.md`: every line goes to one destination, checked against the owner's goals. Run from the owner's main repo, it also covers every linked project in `_meta/projects.md`.
 
 ## When to use it
 On the day and time in `inbox/categories.md` (a scheduled task can start it), or when the owner asks to "review the inbox".
@@ -9,9 +9,12 @@ On the day and time in `inbox/categories.md` (a scheduled task can start it), or
 - `inbox/inbox.md`, `inbox/categories.md`
 - The owner's goals and what they will not do now (their TELOS, if they keep one; otherwise the goal in `AGENTS.md`)
 - Open branches named `inbox-YYYY-Www` (any prefix), if any
+- `_meta/projects.md`: in the main repo, the linked projects (clone each one listed with "yes")
+- The current kit version: the `version:` line of the kit manifest (kit/manifest.txt) on base-kit-os main
 
 ## Steps
-1. **Gather.** Bring the lines from any open inbox branch into the review branch. Check: `inbox.md` holds every captured line once.
+1. **Gather.** Bring the lines from any open inbox branch into the review branch, here and in each linked project. Check: every captured line appears once, under its repo.
+   **Kit version.** For this repo and each linked project, compare the version in its `.kit-lock` with the current kit version. Check: every repo behind is listed.
 2. **Route.** For each line propose one destination and the goal it serves:
    | Destination | When |
    |---|---|
@@ -22,11 +25,11 @@ On the day and time in `inbox/categories.md` (a scheduled task can start it), or
    | decision | propose the line for `memory/decisions.md` |
    Check: every line has a destination and a goal, or says "no goal".
 3. **Classify.** Replace `[?]` with a real area. If no area fits, propose a new row for `categories.md`.
-4. **Present.** One table (line, area, destination, goal) and the top 3 to act on this week, chosen by goal priority. Check: the owner said yes, or changed it.
-5. **Apply.** Remove processed lines from `inbox.md` and write them to their destinations, on one branch with one pull request. Run `python -I _tools/verify.py`. Check: CI green and `inbox.md` has no entries left.
+4. **Present.** One table per repo (line, area, destination, goal), the repos behind on the kit, and the top 3 to act on this week across all repos, chosen by goal priority. Check: the owner said yes, or changed it.
+5. **Apply.** In each repo with changes, remove processed lines from `inbox.md` and write them to their destinations, on one branch with one pull request. For a repo behind on the kit, start its update (Actions › kit-update › Run workflow, or `kit.py update` from a base-kit-os clone) so it gets its own pull request. Run `python -I _tools/verify.py` in each. Check: CI green and no `inbox.md` has entries left.
 
 ## Output
-One pull request per week ("Weekly review YYYY-Www") that the owner merges, and the top 3 in the reply.
+One pull request per repo with changes ("Weekly review YYYY-Www"), kit update pull requests for repos behind, and the top 3 in the reply. The owner merges.
 
 ## Common mistakes
 - Doing the tasks during the review: the review only routes them.

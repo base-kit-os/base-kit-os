@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 4 — 2026-12-16
+- New seed `_meta/projects.md`: the owner's main repo (their hub) lists the linked projects; other repos name their main repo. One weekly review covers them all.
+- `skills/weekly-review.md`: in the main repo it gathers every linked project's inbox, lists the repos behind on the kit and starts their kit update, and opens one pull request per repo with changes.
+- `skills/project-setup.md` fills `_meta/projects.md`. Existing projects: fill it by hand after this update.
+
 ## Version 3 — 2026-12-16
 - New: `inbox/` to capture ideas, tasks and follow-ups that come up and are not done right away. `inbox/README.md` (kit) holds the method: one-line format `- YYYY-MM-DD [area] (task|idea|follow-up) text`, search by area or type with grep or `recall.py`. Seeds the project owns: `inbox.md`, `someday.md` (ideas for later, reviewed with the owner's goals) and `categories.md` (the project's areas and its weekly review day).
 - `METHOD.md`, cycle step 7: agents list what they noticed, classified, and ask the owner before adding it to the inbox. Never straight to `main`.

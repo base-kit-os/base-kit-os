@@ -22,6 +22,7 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
    6. Name of the Claude Project on claude.ai, and any rule specific to this project.
    Unanswered items stay `[[PENDING: ...]]`; never invent them.
 3. **Fill `AGENTS.md`.** Replace each `[[PENDING` with the answer; add one folder-map row per project folder. Keep the `## Kit` section as it is. Remove the "First session" line only when no `[[PENDING` is left.
+   Fill `_meta/projects.md`: if this is the owner's main repo, list the linked projects; otherwise name the main repo, and say in `inbox/categories.md` that the weekly review runs there.
    Fill `inbox/categories.md` too: one area per project folder or line of work, the goal each serves, where it is handled, and the weekly review day and time the owner wants.
 4. **Draw the map.** Edit the Mermaid block in `_meta/repo-map.md` so it shows this repo: the project folders and how work moves through them (stages, or code → tests → deploy), next to the kit parts. It is the map's only home: plain text, rendered by GitHub, readable by any model.
    - If the agent has a diagram skill (in Claude: **archify**), render that block as a native `workflow` (or `architecture` for a code repo), export a static SVG to `_meta/repo-map.svg`, and add an image line pointing to `repo-map.svg` under the Mermaid block. Its working folder `.archify/` stays out of git (`.gitignore`). Redraw the SVG whenever the block changes.
