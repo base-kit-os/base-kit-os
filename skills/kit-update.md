@@ -24,11 +24,11 @@ The owner says "update the kit", "actualiza el kit", "trae lo nuevo del kit", or
 7. **Tell the owner,** in their language and without jargon: what is new, what they need to do (if anything), and the link. Merging is their call.
 
 ## All projects at once
-The owner keeps the list of their kit projects in one private repo of theirs (their hub), in `_meta/kit-projects.md`: one line per repo, `- owner/repo — what it is`. Never in base-kit-os, which is public.
-1. Read the list. For each repo, do steps 1–7 above in a fresh clone of it (outside the hub).
+The owner keeps the list of their kit projects in their main repo (the private one where they run their own work, like a personal OS), in `_meta/kit-projects.md`: one line per repo, `- owner/repo — what it is`. Never in base-kit-os, which is public.
+1. Read the list. For each repo, do steps 1–7 above in a fresh clone of it (outside the main repo).
 2. If you cannot push to a repo, start its workflow instead: `gh api -X POST repos/<owner>/<repo>/actions/workflows/kit-update.yml/dispatches -f ref=main`.
 3. Reply with one table: repo, old → new version, pull request link (or "already current"), conflicts, owner's steps.
-When the kit is installed in a new repo, add its line to the list on a branch of the hub, with a pull request.
+When the kit is installed in a new repo, add its line to the list on a branch of the main repo, with a pull request.
 
 ## Without a shell
 If the agent cannot run commands (a chat with no code tools), point the owner to the repo's Actions tab: `kit-update` › Run workflow. It opens the same pull request. Its CI mark does not appear on bot pull requests; the proof is in the pull request text.

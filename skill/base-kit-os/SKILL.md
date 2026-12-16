@@ -19,7 +19,7 @@ Installs the base-kit-os method in a target repo, then configures it with the ow
 5. **Set up.** In the target, follow `skills/project-setup.md`: ask the owner its questions in one message, fill `AGENTS.md`, draw `_meta/repo-map.md` (export an SVG if a diagram tool is available) and fill `_claude-project/INSTRUCTIONS.md`.
 6. **Prove.** In the target: `python -I _tools/verify.py` must end with `all passed`.
 7. **Deliver.** Commit on the branch, push, open a pull request. Never merge: merging is the owner's call. Report the PR link, the CI mark (✓ or ✗) and the instructions block from `_claude-project/INSTRUCTIONS.md`, ready to paste.
-8. **Register.** If the owner keeps a list of their kit projects (`_meta/kit-projects.md` in a private repo of theirs; ask which one), add `- owner/repo — what it is` there on a branch with a pull request, so "update the kit in all my projects" reaches it. Never list it in base-kit-os.
+8. **Register.** If the owner keeps a list of their kit projects (`_meta/kit-projects.md` in their main private repo, the one where they run their own work; ask which one), add `- owner/repo — what it is` there on a branch with a pull request, so "update the kit in all my projects" reaches it. Never list it in base-kit-os.
 
 ## Rules
 - Never delete or overwrite anything that already exists in the target; `kit.py` reports conflicts instead, and so do you.
