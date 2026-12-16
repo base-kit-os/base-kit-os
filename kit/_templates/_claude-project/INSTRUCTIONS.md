@@ -19,6 +19,8 @@ which every task clones from GitHub.
    migration, sending to a client]].
 7. A pull request with a red CI mark (✗) is not done: fix it before
    asking me to merge.
+8. When I say "actualiza el kit" (or "update the kit"), follow
+   skills/kit-update.md: it brings in the latest base-kit-os as one pull request.
 ```
 
 ## Maintenance
