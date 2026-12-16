@@ -70,7 +70,16 @@ with tempfile.TemporaryDirectory() as tmp:
     case("reads inbox lines only", shop["inbox"] == [{"date": "2026-12-16", "area": "shop", "type": "task", "text": "Call the supplier"}])
     case("repo without report", data["repos"][0]["report"] is None and data["repos"][0]["inbox"] == [])
     case("data cannot close its script tag", "<script>x</script>" not in raw and "\\u003cscript>" in raw)
-    case("page escapes values when drawn", "esc(i)" in page and "esc(q.q)" in page)
+    case("page escapes values when drawn", "esc(i)" in page and "esc(tq(q.q))" in page)
+    notes = Path(tmp, "notes.json")
+    notes.write_text(json.dumps({"shop-os": {"summary": "Semana de <b>tarjetas</b>.", "points": ["Tarjetas de regalo"]}}), encoding="utf-8")
+    es = Path(tmp, "es.html")
+    r = subprocess.run([sys.executable, "-I", str(SCRIPT), str(a), "--lang", "es", "--notes", str(notes), "--out", str(es)], capture_output=True, text=True)
+    page_es = es.read_text(encoding="utf-8") if es.exists() else ""
+    data_es = json.loads(page_es.split('<script id="data" type="application/json">')[1].split("</script>")[0]) if page_es else {}
+    case("Spanish page and default title", r.returncode == 0 and '<html lang="es">' in page_es and "<title>Panel semanal</title>" in page_es, r.stdout + r.stderr)
+    case("Spanish words and headings", data_es.get("t", {}).get("approve") == "Aprobar informe" and data_es["t"]["sections"]["Merged"] == "Lo que se fusionó")
+    case("notes carried and escaped in the data", data_es.get("notes", {}).get("shop-os", {}).get("points") == ["Tarjetas de regalo"] and "<b>" not in page_es.split('type="application/json">')[1].split("</script>")[0])
     r = subprocess.run([sys.executable, "-I", str(SCRIPT), str(Path(tmp, "missing"))], capture_output=True, text=True)
     case("missing folder: exit 2", r.returncode == 2, r.stdout)
 
