@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 11 — 2026-12-17
+- New skill `skills/extract-practices.md`: reads a project's past work (its chats, threads and memory where the tool keeps them, plus `memory/` and merged pull requests) and proposes what was repeated twice or more, or worked once with a real result, as a **skill** (fixed steps an agent runs) or a **method** (a way of working or a decision rule). Each item has its steps, times used, the owner's corrections and the goal it serves; what already exists or is on the owner's "will not do" list is dropped, and improvements to existing files are listed apart. It delivers `_candidates/<project>.md` in the owner's main repo as a pull request, never merged. Ask "extract practices" (or "extrae flujos y metodologías").
+- The weekly report's `Suggested from the project's chats:` line is now filled by running that skill over the week: the line gets one phrase per item and the candidates pull request link. The repeated-work question and the person's answer stay as they were.
+- `skills/weekly-review.md` reads `_candidates/` with the answers and routes each candidate (write it, idea, or drop), removing the routed ones from the file. Nothing to do by hand in existing projects.
+
 ## Version 10 — 2026-12-17
 - Weekly report: in a week with merged work, `report.py` also asks, last, which piece of work was done the same way as before, so repeated work is named while it is fresh. The limit goes from three questions to four, so this one never displaces another.
 - Under that question the report leaves a line `Suggested from the project's chats:`. An agent with access to the project's past conversations fills it on request ("suggest repeated work for this week's report"); the script cannot read chats and a tool without chat history leaves it empty. The answer stays the responsible person's (`reports/README.md`, "Repeated work").
