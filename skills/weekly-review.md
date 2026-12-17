@@ -17,7 +17,7 @@ On the day and time in `inbox/categories.md` (a scheduled task can start it), or
 ## Steps
 1. **Gather.** List the open pull requests that change `inbox/`, here and in each linked project, and bring their new lines into the review branch; do the same for any `inbox-YYYY-Www` branch with no pull request. Name each of those pull requests in step 4, to close or merge after the review. Check: every captured line appears once, under its repo, and no inbox pull request or branch was left out.
    **Kit version.** For this repo and each linked project, compare the version in its `.kit-lock` with the current kit version. Check: every repo behind is listed.
-   **Reports.** Read each repo's report for the week and the responsible person's answers. Note per repo: what moved, what is blocked and since when, learnings, repeated work named in the answers, and what it asks of the main repo. A repo with no report, no answers or a report still `status: draft` is listed as such; never fill an answer in or make a report final. Check: every linked repo has a line.
+   **Reports.** Read each repo's report for the week and the responsible person's answers. Note per repo: what moved, what is blocked and since when, learnings, repeated work named in the answers, and what it asks of the main repo. A repo with no report, no answers or a report still `status: draft` is listed as such; never fill an answer in or make a report final; a `Suggested from the project's chats:` line is an agent's suggestion, not an answer. Check: every linked repo has a line.
 2. **Route.** For each line propose one destination and the goal it serves:
    | Destination | When |
    |---|---|

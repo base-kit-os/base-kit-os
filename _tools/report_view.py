@@ -31,7 +31,7 @@ REPORT = re.compile(r"^\d{4}-W\d{2}\.md$")
 STRINGS = {
     "en": {"lang": "en", "waiting1": "question waiting for an answer", "waitingN": "questions waiting for an answer",
            "reports": "Reports", "inbox": "Inbox", "final": "final", "draft": "draft", "approved": "approved", "none": "no report",
-           "inInbox": "in inbox", "noReport": "No report yet in reports/.", "questions": "Questions", "noQuestions": "No questions.",
+           "inInbox": "in inbox", "noReport": "No report yet in reports/.", "questions": "Questions", "hint": "Suggested from the project's chats", "noQuestions": "No questions.",
            "approve": "Approve report", "approvedBtn": "Approved", "copy": "Copy answers", "pr": "Pull request", "more": "more",
            "details": "Details from the repo", "summary": "Summary", "empty": "Every inbox is empty.",
            "cols": ["Repo", "Date", "Area", "Type", "What"], "saved": "Saved", "notSaved": "Not saved: ",
@@ -42,7 +42,7 @@ STRINGS = {
            "sections": {}, "questionsMap": [], "types": {}},
     "es": {"lang": "es", "waiting1": "pregunta esperando respuesta", "waitingN": "preguntas esperando respuesta",
            "reports": "Informes", "inbox": "Inbox", "final": "definitivo", "draft": "borrador", "approved": "aprobado", "none": "sin informe",
-           "inInbox": "en el inbox", "noReport": "Todavía no hay informe en reports/.", "questions": "Preguntas", "noQuestions": "Sin preguntas.",
+           "inInbox": "en el inbox", "noReport": "Todavía no hay informe en reports/.", "questions": "Preguntas", "hint": "Sugerido a partir de los chats del proyecto", "noQuestions": "Sin preguntas.",
            "approve": "Aprobar informe", "approvedBtn": "Aprobado", "copy": "Copiar respuestas", "pr": "Pull request", "more": "más",
            "details": "Detalle del repo", "summary": "Resumen", "empty": "Todos los inbox están vacíos.",
            "cols": ["Repo", "Fecha", "Área", "Tipo", "Qué"], "saved": "Guardado", "notSaved": "No se guardó: ",
@@ -66,7 +66,7 @@ QUESTION = re.compile(r"^(\d+)\. (.+)$")
 
 
 def parse_report(text):
-    """Report markdown -> {title, status, sections: [{name, items}], questions: [{q, a}]}."""
+    """Report markdown -> {title, status, sections: [{name, items}], questions: [{q, a, hint if suggested}]}."""
     out = {"title": "", "status": "none", "sections": [], "questions": []}
     section = None
     for line in text.splitlines():
@@ -83,6 +83,9 @@ def parse_report(text):
             m = QUESTION.match(s)
             if m:
                 out["questions"].append({"q": m.group(2), "a": ""})
+            elif s.startswith("Suggested from the project's chats:") and out["questions"]:
+                if s.split(":", 1)[1].strip():
+                    out["questions"][-1]["hint"] = s.split(":", 1)[1].strip()
             elif s.startswith("Answer:") and out["questions"]:
                 out["questions"][-1]["a"] = s.split(":", 1)[1].strip()
         elif section and s.startswith("- ") and out["sections"]:
@@ -215,7 +218,7 @@ function card(r){
  let secs=p.sections.map(s=>`<h3>${esc(ts(s.name))}</h3><ul>${li(s.items.slice(0,5))}</ul>${s.items.length>5?`<details><summary>${s.items.length-5} ${esc(T.more)}</summary><ul>${li(s.items.slice(5))}</ul></details>`:''}`).join('');
  const nt=N[r.repo];
  if(nt&&(nt.summary||(nt.points||[]).length))secs=`<h3>${esc(T.summary)}</h3>${nt.summary?`<p class="lead">${esc(nt.summary)}</p>`:''}${(nt.points||[]).length?`<ul>${li(nt.points)}</ul>`:''}<details><summary>${esc(T.details)}</summary>${secs}</details>`;
- const qs=p.questions.map((q,i)=>`<div class="q"><label for="a-${esc(k)}-${i}"><b>${i+1}.</b> ${esc(tq(q.q))}</label><textarea id="a-${esc(k)}-${i}" data-k="${esc(k)}" data-i="${i}">${esc(st.answers[i])}</textarea></div>`).join('');
+ const qs=p.questions.map((q,i)=>`<div class="q"><label for="a-${esc(k)}-${i}"><b>${i+1}.</b> ${esc(tq(q.q))}</label>${q.hint?`<p class="mute">${esc(T.hint)}: ${esc(q.hint)}</p>`:''}<textarea id="a-${esc(k)}-${i}" data-k="${esc(k)}" data-i="${i}">${esc(st.answers[i])}</textarea></div>`).join('');
  const pr=url(p.pr);
  return `<article class="card"><div class="head"><h2>${esc(r.repo)} · ${esc(p.week)}</h2><span class="tag ${st.approved?'final':'draft'}" id="s-${esc(k)}">${esc(st.approved?T.approved:T.draft)}</span></div>
  ${secs}<h3>${esc(T.questions)}</h3>${qs||`<p class="mute">${esc(T.noQuestions)}</p>`}

@@ -91,8 +91,10 @@ with tempfile.TemporaryDirectory() as tmp:
         ("learnings read", "Photos need 2000 px" in text),
         ("inbox and kit version", "Inbox: 1 waiting, oldest 2026-12-10" in text and "Kit version: 6" in text),
         ("first question is about the oldest blocker", "1. `2026-12-01_shop_old-block.md` is still open (17 days)" in text),
-        ("three questions with answer lines", text.count("   Answer:") == 3),
-        ("a blocker week keeps its three questions: repeated work not asked", "the same way as before" not in text),
+        ("four questions with answer lines", text.count("   Answer:") == 4),
+        ("repeated work asked last, with an empty line for suggestions from the project's chats",
+         "4. Which piece of work did you do the same way as before this week?" in text
+         and text.count("   Suggested from the project's chats: \n   Answer:") == 1),
     ]
     for name, good in checks:
         case(name, code == 0 and good, text)
@@ -131,6 +133,8 @@ with tempfile.TemporaryDirectory() as tmp:
     patterns = [a for a, _ in mods["report_view"].STRINGS["es"]["questionsMap"]]
     missing = [q for q in asked if not any(re.search(a, q) for a in patterns)]
     case("every question report.py asks has its Spanish text in report_view.py", not missing, str(missing))
+    busiest = mods["report"].questions(["w"], ["2026-12-14_a.md — A"], ["2026-12-01_b.md — B (17 days)"])
+    case("at most four questions, repeated work among them", len(busiest) == 4 and busiest[-1].startswith(mods["report"].REPEATED), str(busiest))
 
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)

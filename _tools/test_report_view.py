@@ -41,13 +41,24 @@ Answer under each question.
 
 2. What do you need from the main repo?
    Answer:
+
+3. Which piece of work did you do the same way as before this week?
+   Suggested from the project's chats: weekly price update (3 chats)
+   Answer:
+
+4. Anything else?
+   Suggested from the project's chats:
+   Answer:
 """
 
 p = parse_report(REPORT)
 case("title and status", p["title"].startswith("Weekly report 2026-W51") and p["status"] == "draft", p)
 case("sections and items", p["sections"][0] == {"name": "Merged", "items": ["#7 Add gift cards"]}, p["sections"])
 case("questions with answers", p["questions"] == [{"q": "What did you learn?", "a": "Photos need 2000 px"},
-                                                  {"q": "What do you need from the main repo?", "a": ""}], p["questions"])
+                                                  {"q": "What do you need from the main repo?", "a": ""},
+                                                  {"q": "Which piece of work did you do the same way as before this week?", "a": "",
+                                                   "hint": "weekly price update (3 chats)"},
+                                                  {"q": "Anything else?", "a": ""}], p["questions"])
 
 with tempfile.TemporaryDirectory() as tmp:
     a, b = Path(tmp, "shop-os"), Path(tmp, "hub")
