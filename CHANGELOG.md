@@ -2,6 +2,10 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 9 — 2026-12-16
+- Weekly reports start as `status: draft`; the owner reviews each one with its answers before it becomes `status: final`. New check `REPORT` in `checks.py` fails on a draft (and on a badly named report), so a draft report pull request shows ✗ until the owner approves it. `report.py`, `weekly-report.yml`, `reports/README.md` ("Draft and final") and `skills/weekly-review.md` follow. Reports written before version 9 have no status line and pass.
+- New `_tools/report_view.py` (with `test_report_view.py`): one HTML panel with every repo's latest report and inbox (tabs Reports and Inbox), a box per question, Approve and Copy answers, in English or Spanish (`--lang`), with an optional summary per repo written by the agent from the report (`--notes`). Opens in any browser; published as a Claude Artifact with `db`, it keeps answers and approvals, and an agent copies them into the reports (`reports/README.md`, "Panel").
+
 ## Version 8 — 2026-12-16
 - New skill `skills/kit-update.md`: say "update the kit" (or "actualiza el kit") and the agent brings in the latest base-kit-os now, instead of waiting for Monday: it runs `kit.py update` on a branch, settles or lists conflicts, does the changelog's manual steps, proves it with `verify.py` and opens one pull request explained in plain words. Without a shell it points to Actions › `kit-update` › Run workflow.
 - In the owner's main repo, "update the kit in all my projects" does the same for every linked project in `_meta/projects.md`. The installer adds each new project to that table and writes its main repo.

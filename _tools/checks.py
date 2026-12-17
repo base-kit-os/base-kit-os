@@ -155,6 +155,23 @@ def inbox():
                 yield p, n, f'area "{m.group(1)}" is not in inbox/categories.md'
 
 
+REPORT_NAME = re.compile(r"^\d{4}-W\d{2}\.md$")
+
+
+def reports():
+    """reports/YYYY-Www.md: a weekly report is final only after the owner reviewed it. While it says
+    "status: draft" this check fails, so its pull request shows ✗ until the owner approves it (reports/README.md)."""
+    for p in sorted((ROOT / "reports").glob("*.md")):
+        if p.name == "README.md":
+            continue
+        if not REPORT_NAME.match(p.name):
+            yield p, 0, "report name must be YYYY-Www.md (ISO week)"
+            continue
+        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+            if line.strip() == "status: draft":
+                yield p, n, "draft report: the owner reviews it, then it becomes \"status: final\" (see reports/README.md)"
+
+
 MEMORY_MAX_LINES = 300
 MEMORY_ENTRY = re.compile(r"^- \d{4}-\d{2}-\d{2} \[[a-z0-9-]+\] \S")
 
@@ -216,6 +233,7 @@ CHECKS = {
     "SKILL": skills_lean,
     "PROBLEM": problems,
     "INBOX": inbox,
+    "REPORT": reports,
     "MEMORY": memory_files,
     "REPO-RULE": repo_rules,
 }

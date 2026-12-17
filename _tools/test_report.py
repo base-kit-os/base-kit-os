@@ -79,6 +79,7 @@ with tempfile.TemporaryDirectory() as tmp:
     old_block = text.split("## Problems still open")[1].split("##")[0]
     checks = [
         ("title names week and repo", "# Weekly report 2026-W51 — shop-os" in text),
+        ("starts as a draft", "\nstatus: draft\n" in text),
         ("merged pull request by number and title", "- #7 Add gift cards" in text),
         ("merge with no title uses the branch's last commit", "- #8 Fix the price note" in text),
         ("direct commit listed", "- Capture an inbox line" in text),

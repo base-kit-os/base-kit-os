@@ -6,7 +6,8 @@ Writes reports/YYYY-Www.md from facts already in the repo, for the last 7 days:
 work merged into the current branch (git log, first parent), problems opened, still open and closed,
 new decisions and learnings in memory/, what waits in the inbox and the kit version.
 It ends with 2 or 3 questions for the person responsible, built from those facts, so they answer
-instead of writing from scratch. The main repo's weekly review (skills/weekly-review.md) reads them.
+instead of writing from scratch. It starts as "status: draft": the owner reviews it with the answers and
+sets "status: final" (check REPORT in checks.py fails until then). The main repo's weekly review (skills/weekly-review.md) reads them.
 
 Run from the repo root:  python -I _tools/report.py [--today YYYY-MM-DD] [--print]
   --today  the day the week ends (default: today); the week is the ISO week of that day
@@ -132,7 +133,10 @@ def build(root, today):
 
     lines = [f"# Weekly report {label} — {root.name}", "",
              f"Week {since.isoformat()} to {today.isoformat()}. Written by `_tools/report.py` from git and the repo's files; "
-             "the answers at the end are the responsible person's. Read by the main repo's weekly review.", ""]
+             "the answers at the end are the responsible person's. Read by the main repo's weekly review.", "",
+             "status: draft", "",
+             "_Draft until the owner reviews it with the answers and changes the line above to `status: final`; "
+             "until then the `REPORT` check fails and the pull request shows ✗._", ""]
     lines += section("Merged", work, "nothing merged")
     lines += section("Problems opened", opened)
     lines += section("Problems still open (blockers)", still)

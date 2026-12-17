@@ -60,7 +60,7 @@ jobs:
           {
             echo "Weekly report **$week**, written from git and this repo's files. The owner's main repo reads it in its weekly review."
             echo
-            echo "**@$ASSIGNEE, please answer the questions at the end of \`$file\`** (Files changed › ⋯ › Edit file, or reply in a comment). A short line each is enough. Merge it when answered, or leave it for the weekly review."
+            echo "**@$ASSIGNEE, please answer the questions at the end of \`$file\`** (Files changed › ⋯ › Edit file, or reply in a comment). A short line each is enough. It is a **draft** (✗) until the owner reads it with the answers and changes \`status: draft\` to \`status: final\`; then merge it."
             echo
             sed -n '/^## Questions/,$p' "$file"
           } > "$RUNNER_TEMP/body.md"

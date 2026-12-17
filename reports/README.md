@@ -7,6 +7,7 @@ The weekly report this repo sends to the owner's **main repo** (their hub), so p
 |---|---|---|
 | Friday, end of day (the `cron` line in `.github/workflows/weekly-report.yml`) | `_tools/report.py` writes `reports/YYYY-Www.md` from facts: work merged, problems opened, still open and closed, new decisions and learnings, inbox, kit version. It ends with 2–3 questions built from those facts. The workflow opens a pull request "Weekly report YYYY-Www" assigned to the responsible person | automatic, no agent needed |
 | Before the weekly review | The responsible person answers under each question: edit the file in the pull request, or reply in a comment. A line each | the person in the `Responsible` column of the main repo's `_meta/projects.md` |
+| Before it is final | The owner reads the whole report with the answers and, when it is right, changes `status: draft` to `status: final` (or tells an agent to). Until then the `REPORT` check fails and the pull request shows ✗, so a draft never lands on `main` by mistake. Then the owner merges it | the owner |
 | Weekly review (day in `inbox/categories.md`) | In the main repo, `skills/weekly-review.md` reads every linked project's report and answers, shows one view of progress, blockers and learnings, proposes which learnings go to the main repo's `memory/`, and sends each project its priorities for the week as lines in its `inbox/inbox.md` | an agent, with the owner's yes |
 
 The main repo writes its own report too, so its review sees every repo the same way.
@@ -24,6 +25,16 @@ The main repo writes its own report too, so its review sees every repo the same 
 - **Pause it:** Actions › weekly-report › ⋯ › Disable workflow. Enable it the same way.
 - **A report already exists for the week** (on `main` or in its open pull request): it is never overwritten, so answers are safe. To write it again, close the pull request and delete its branch, or delete the file on a branch.
 - **Better questions:** they come from the facts. Keep `problems/` and `memory/` current and the report asks about what matters.
+
+## Panel
+`_tools/report_view.py` builds one page with every repo's report for the week (tab Reports) and every inbox (tab Inbox): status, what moved, blockers, a box under each question, **Approve report** and **Copy answers**. The repos stay the source of truth; the page is a view rebuilt each week.
+- **Any browser, any tool:** from the main repo, with each linked project cloned next to it on its report branch, run `python -I _tools/report_view.py . ../project-a=<report PR URL> --out reports/panel.html` and open the file (do not commit it). Answers typed there stay in that browser: **Copy answers** and paste them into the report's pull request.
+- **Language and summary:** `--lang es` shows the page in Spanish (`en` is the default); use the owner's language. Before building it, an agent may write `notes.json` (`{"<repo>": {"summary": "...", "points": ["..."]}}`): per repo, two or three plain sentences on what the week meant and 3 to 5 points, in the owner's language, written only from that repo's report and inbox (no invented facts or figures). Pass it with `--notes notes.json` (do not commit it): the page shows it first as the summary and folds the raw sections under the repo detail.
+- **In Claude (optional):** publish that file as an Artifact in the owner's Claude Project and give it the `db` capability (`{"db": {}}`). The page then saves answers and approvals in documents `answers/<repo>_<week>` (`answers`: list in question order, `approved`: true or false). Keep the Artifact's link in the main repo's `_meta/projects.md`; republish the same Artifact each week.
+- **Applying what the owner wrote in the panel (agent):** read those documents; on each report's branch write each answer after its `Answer:`, and only where `approved` is true change `status: draft` to `status: final` (pressing Approve is the owner's yes for that report). Commit, push and give the owner the pull request links. Never merge, and never answer or approve for the owner.
+
+## Draft and final
+Every report starts as `status: draft`. Only the owner makes it final, after reading it with the answers: an agent may change the line only on the owner's explicit yes for that report. A report can be corrected while it is a draft; once final and merged, a later fix goes in the next week's report.
 
 ## Rules
 - The report holds facts and the responsible person's answers, never secrets or sensitive personal details.

@@ -10,13 +10,14 @@ On the day and time in `inbox/categories.md` (a scheduled task can start it), or
 - The owner's goals and what they will not do now (their TELOS, if they keep one; otherwise the goal in `AGENTS.md`)
 - Open pull requests that change `inbox/` (in this repo and each linked project), and branches named `inbox-YYYY-Www` (any prefix) that have none
 - `_meta/projects.md`: in the main repo, the linked projects and who is responsible for each (clone each one listed with "yes")
+- The panel's saved answers and approvals, if the owner uses one (`reports/README.md`, "Panel"): apply them first
 - This week's `reports/YYYY-Www.md` of this repo and of each linked project: from its open "Weekly report" pull request (file and comments) or from `main`
 - The current kit version: the `version:` line of the kit manifest (kit/manifest.txt) on base-kit-os main
 
 ## Steps
 1. **Gather.** List the open pull requests that change `inbox/`, here and in each linked project, and bring their new lines into the review branch; do the same for any `inbox-YYYY-Www` branch with no pull request. Name each of those pull requests in step 4, to close or merge after the review. Check: every captured line appears once, under its repo, and no inbox pull request or branch was left out.
    **Kit version.** For this repo and each linked project, compare the version in its `.kit-lock` with the current kit version. Check: every repo behind is listed.
-   **Reports.** Read each repo's report for the week and the responsible person's answers. Note per repo: what moved, what is blocked and since when, learnings, and what it asks of the main repo. A repo with no report or no answers is listed as such; never fill an answer in. Check: every linked repo has a line.
+   **Reports.** Read each repo's report for the week and the responsible person's answers. Note per repo: what moved, what is blocked and since when, learnings, and what it asks of the main repo. A repo with no report, no answers or a report still `status: draft` is listed as such; never fill an answer in or make a report final. Check: every linked repo has a line.
 2. **Route.** For each line propose one destination and the goal it serves:
    | Destination | When |
    |---|---|
