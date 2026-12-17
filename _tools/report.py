@@ -5,7 +5,7 @@
 Writes reports/YYYY-Www.md from facts already in the repo, for the last 7 days:
 work merged into the current branch (git log, first parent), problems opened, still open and closed,
 new decisions and learnings in memory/, what waits in the inbox and the kit version.
-It ends with 2 or 3 questions for the person responsible, built from those facts, so they answer
+It ends with 2 to 4 questions for the person responsible, built from those facts, so they answer
 instead of writing from scratch. It starts as "status: draft": the owner reviews it with the answers and
 sets "status: final" (check REPORT in checks.py fails until then). The main repo's weekly review (skills/weekly-review.md) reads them.
 
@@ -106,6 +106,9 @@ def kit_version(root):
     return m.group(1) if m else "unknown"
 
 
+REPEATED = "Which piece of work did you do the same way as before this week?"
+
+
 def questions(work, opened, still):
     qs = []
     if still:
@@ -116,7 +119,9 @@ def questions(work, opened, still):
         qs.append("Nothing was merged this week: what got in the way?")
     qs.append("What did you learn this week that the main repo should know? One line each.")
     qs.append("What do you need from the main repo next week: a decision, a priority, help?")
-    return qs[:3]
+    if work:  # repeated work shows only in a week with work
+        qs.append("Which piece of work did you do the same way as before this week? Name it: done twice, it can become a skill or a script.")
+    return qs[:4]
 
 
 def build(root, today):
@@ -147,7 +152,10 @@ def build(root, today):
     lines += ["## Questions for the responsible person",
               "Answer under each question (edit this file in the pull request, or reply in a comment). A short line is enough.", ""]
     for i, q in enumerate(questions(work, opened, still), 1):
-        lines += [f"{i}. {q}", "   Answer: ", ""]
+        lines += [f"{i}. {q}"]
+        if q.startswith(REPEATED):  # an agent that can search the project's past chats fills this line; the answer stays the person's
+            lines += ["   Suggested from the project's chats: "]
+        lines += ["   Answer: ", ""]
     return label, "\n".join(lines).rstrip() + "\n"
 
 

@@ -91,7 +91,10 @@ with tempfile.TemporaryDirectory() as tmp:
         ("learnings read", "Photos need 2000 px" in text),
         ("inbox and kit version", "Inbox: 1 waiting, oldest 2026-12-10" in text and "Kit version: 6" in text),
         ("first question is about the oldest blocker", "1. `2026-12-01_shop_old-block.md` is still open (17 days)" in text),
-        ("three questions with answer lines", text.count("   Answer:") == 3),
+        ("four questions with answer lines", text.count("   Answer:") == 4),
+        ("repeated work asked last, with an empty line for suggestions from the project's chats",
+         "4. Which piece of work did you do the same way as before this week?" in text
+         and text.count("   Suggested from the project's chats: \n   Answer:") == 1),
     ]
     for name, good in checks:
         case(name, code == 0 and good, text)
@@ -105,6 +108,33 @@ with tempfile.TemporaryDirectory() as tmp:
 
     code, text = report(root, "--today", "2027-01-20", "--print")
     case("quiet week asks what got in the way", "nothing merged" in text and "Nothing was merged this week" in text, text)
+    case("quiet week does not ask about repeated work", "the same way as before" not in text, text)
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp, "shop-os")
+    root.mkdir()
+    git(root, "2026-12-15", "init", "-q", "-b", "main")
+    write(root, "notes.md", "listing\n")
+    git(root, "2026-12-15", "add", "-A")
+    git(root, "2026-12-15", "commit", "-q", "-m", "Write a listing")
+    code, text = report(root, "--today", "2026-12-18", "--print")
+    case("a week with work and no problems asks last which work was repeated",
+         code == 0 and "3. Which piece of work did you do the same way as before this week?" in text and text.count("   Answer:") == 3, text)
+
+    import importlib.util
+    import re
+    mods = {}
+    for name in ("report", "report_view"):
+        spec = importlib.util.spec_from_file_location(name, SCRIPT.with_name(f"{name}.py"))
+        mods[name] = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mods[name])
+    asked = (mods["report"].questions(["w"], [], []) + mods["report"].questions([], ["2026-12-14_a.md — A"], [])
+             + mods["report"].questions(["w"], [], ["2026-12-01_b.md — B (17 days)"]))
+    patterns = [a for a, _ in mods["report_view"].STRINGS["es"]["questionsMap"]]
+    missing = [q for q in asked if not any(re.search(a, q) for a in patterns)]
+    case("every question report.py asks has its Spanish text in report_view.py", not missing, str(missing))
+    busiest = mods["report"].questions(["w"], ["2026-12-14_a.md — A"], ["2026-12-01_b.md — B (17 days)"])
+    case("at most four questions, repeated work among them", len(busiest) == 4 and busiest[-1].startswith(mods["report"].REPEATED), str(busiest))
 
 print(f"\n{sum(results)}/{len(results)} passed")
 sys.exit(0 if all(results) else 1)
