@@ -1,7 +1,7 @@
 # base-kit-os manifest: the files every project repo gets. Read by _tools/kit.py.
 # owned <path> [< source]  copied from this repo (from <source> if given); `update` refreshes it unless edited in the project
 # seed  <path>             copied once from kit/_templates/<path> if missing; then the project owns it
-version: 11
+version: 12
 
 owned  METHOD.md
 owned  _kit/LICENSE < LICENSE
@@ -53,8 +53,10 @@ owned  skills/project-setup.md
 owned  skills/weekly-review.md
 owned  skills/kit-update.md
 owned  skills/extract-practices.md
+owned  skills/task-menu.md
 seed   _meta/repo-map.md
 seed   _meta/projects.md
+seed   _meta/tasks.md
 seed   _claude-project/INSTRUCTIONS.md
 owned  _templates/isa.md
 owned  _templates/stage-CONTEXT.md

@@ -17,7 +17,7 @@ A kit that turns any git repo into a place where AI agents work under one method
 | `memory/`, `problems/` | Decisions, learnings and unfinished work, in plain text, so the next session (any model) picks up from disk |
 | `reports/` | One report a week (`YYYY-Www.md`): facts from git and the repo, plus 2–4 questions the responsible person answers. The owner's main repo reads every project's report in its weekly review and sends priorities back (`reports/README.md`) |
 | `inbox/` | Ideas, tasks and follow-ups that come up and are not done now: agents notice them, classify them and ask before adding; a weekly review routes each one (`skills/weekly-review.md`) |
-| `skills/` | Method skills: setup, independent review, use it like a user, check against done criteria, walk test, extract practices (skills and methods worth keeping from a project's past work) |
+| `skills/` | Method skills: setup, independent review, use it like a user, check against done criteria, walk test, extract practices (skills and methods worth keeping from a project's past work), task menu (say "menu" and tap a frequent task instead of typing it) |
 | `_claude-project/`, `_meta/` | The text for a Claude Project's instructions, the repo map, the repo's own rules, and (in the owner's main repo) the list of linked projects that one weekly review covers |
 
 The kit never touches your code and never imposes folders beyond these.
@@ -86,7 +86,7 @@ Un kit que convierte cualquier repositorio git en un lugar donde los agentes de 
 | `memory/`, `problems/` | Decisiones, aprendizajes y trabajo pendiente en texto plano, para que la siguiente sesión (con cualquier modelo) retome desde el disco |
 | `reports/` | Un informe por semana (`YYYY-Www.md`): hechos sacados de git y del repo, más 2–4 preguntas que responde la persona responsable. El repo principal del dueño lee el informe de cada proyecto en su revisión semanal y devuelve las prioridades (`reports/README.md`) |
 | `inbox/` | Ideas, tareas y seguimientos que surgen y no se hacen ahora: los agentes los detectan, los clasifican y preguntan antes de agregarlos; una revisión semanal da destino a cada uno (`skills/weekly-review.md`) |
-| `skills/` | Skills del método: configuración, revisión independiente, usarlo como el usuario, verificar contra los criterios de terminado, walk test, extraer prácticas (skills y metodologías que vale la pena guardar del trabajo de un proyecto) |
+| `skills/` | Skills del método: configuración, revisión independiente, usarlo como el usuario, verificar contra los criterios de terminado, walk test, extraer prácticas (skills y metodologías que vale la pena guardar del trabajo de un proyecto), menú de tareas (di "menú" y toca una tarea frecuente en vez de escribirla) |
 | `_claude-project/`, `_meta/` | El texto para las instrucciones de un Project de Claude, el mapa del repo, las reglas propias del repo y (en el repo principal del dueño) la lista de proyectos vinculados que cubre una sola revisión semanal |
 
 El kit nunca toca tu código ni impone carpetas aparte de estas.
