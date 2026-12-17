@@ -2,6 +2,12 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 12 — 2026-12-17
+- New skill `skills/task-menu.md`: say "menu" (or "menú") and the agent shows the owner's frequent tasks as options to tap (a choice tool where the agent has one, like the tappable options in the Claude app; a numbered list otherwise), first the group, then the task, and runs the one picked as if it had been typed. One-way doors still wait for the owner's yes.
+- The kit's own tasks come built in and update with the kit: where are we, prove it, capture an idea, review my work, weekly review, answer the report, extract practices, update the kit, use it like a user, check against ISA, walk test, set up this repo.
+- New seed `_meta/tasks.md`: each repo lists its own tasks there (group, label, what to do). When the owner types a task by hand that will come back, the agent offers the row, added with a pull request.
+- `METHOD.md` and the Project instructions template name the phrase. Existing projects get the skill, the index row and an empty `_meta/tasks.md` with the update; add line 9 of `_claude-project/INSTRUCTIONS.md` to your Claude Project instructions if you keep them.
+
 ## Version 11 — 2026-12-17
 - New skill `skills/extract-practices.md`: reads a project's past work (its chats, threads and memory where the tool keeps them, plus `memory/` and merged pull requests) and proposes what was repeated twice or more, or worked once with a real result, as a **skill** (fixed steps an agent runs) or a **method** (a way of working or a decision rule). Each item has its steps, times used, the owner's corrections and the goal it serves; what already exists or is on the owner's "will not do" list is dropped, and improvements to existing files are listed apart. It delivers `_candidates/<project>.md` in the owner's main repo as a pull request, never merged. Ask "extract practices" (or "extrae flujos y metodologías").
 - The weekly report's `Suggested from the project's chats:` line is now filled by running that skill over the week: the line gets one phrase per item and the candidates pull request link. The repeated-work question and the person's answer stay as they were.
