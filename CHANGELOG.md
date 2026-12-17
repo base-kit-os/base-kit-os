@@ -2,6 +2,10 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 10 — 2026-12-17
+- Weekly report: in a week with merged work and fewer than three other questions, `report.py` also asks which piece of work was done the same way as before, so repeated work is named while it is fresh. It is asked last and the limit stays at three, so no earlier question is displaced. `report_view.py` shows it in Spanish with `--lang es`.
+- `skills/weekly-review.md`: the review notes those answers per repo and presents them as skill or script candidates, routed like inbox lines (`reports/README.md`, "Repeated work"). Nothing to do by hand in existing projects.
+
 ## Version 9 — 2026-12-16
 - Weekly reports start as `status: draft`; the owner reviews each one with its answers before it becomes `status: final`. New check `REPORT` in `checks.py` fails on a draft (and on a badly named report), so a draft report pull request shows ✗ until the owner approves it. `report.py`, `weekly-report.yml`, `reports/README.md` ("Draft and final") and `skills/weekly-review.md` follow. Reports written before version 9 have no status line and pass.
 - New `_tools/report_view.py` (with `test_report_view.py`): one HTML panel with every repo's latest report and inbox (tabs Reports and Inbox), a box per question, Approve and Copy answers, in English or Spanish (`--lang`), with an optional summary per repo written by the agent from the report (`--notes`). Opens in any browser; published as a Claude Artifact with `db`, it keeps answers and approvals, and an agent copies them into the reports (`reports/README.md`, "Panel").

@@ -55,6 +55,7 @@ STRINGS = {
            "questionsMap": [
                ["^What did you learn this week that the main repo should know\\? One line each\\.$", "¿Qué aprendiste esta semana que el OS deba saber? Una línea por aprendizaje."],
                ["^What do you need from the main repo next week: a decision, a priority, help\\?$", "¿Qué necesitas del OS la próxima semana: una decisión, una prioridad, ayuda?"],
+               ["^Which piece of work did you do the same way as before this week\\? Name it: done twice, it can become a skill or a script\\.$", "¿Qué trabajo hiciste esta semana igual que una vez anterior? Nómbralo: hecho dos veces, puede volverse una skill o un script."],
                ["^Nothing was merged this week: what got in the way\\?$", "No se fusionó nada esta semana: ¿qué lo frenó?"],
                ["^`(.+)` is still open \\((.+) days\\): what would unblock it, or should it be dropped\\?$", "`$1` sigue abierto ($2 días): ¿qué lo desbloquearía, o lo descartamos?"],
                ["^`(.+)` was opened this week: what does it need from the main repo\\?$", "`$1` se abrió esta semana: ¿qué necesita del OS?"]],

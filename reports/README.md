@@ -25,6 +25,7 @@ The main repo writes its own report too, so its review sees every repo the same 
 - **Pause it:** Actions › weekly-report › ⋯ › Disable workflow. Enable it the same way.
 - **A report already exists for the week** (on `main` or in its open pull request): it is never overwritten, so answers are safe. To write it again, close the pull request and delete its branch, or delete the file on a branch.
 - **Better questions:** they come from the facts. Keep `problems/` and `memory/` current and the report asks about what matters.
+- **Repeated work:** in a week with merged work and no open problem, the third question asks which work was done the same way as before. The weekly review lists the answers as skill or script candidates (`skills/README.md`: a skill is born from real use; done the same way twice, it becomes a script).
 
 ## Panel
 `_tools/report_view.py` builds one page with every repo's report for the week (tab Reports) and every inbox (tab Inbox): status, what moved, blockers, a box under each question, **Approve report** and **Copy answers**. The repos stay the source of truth; the page is a view rebuilt each week.

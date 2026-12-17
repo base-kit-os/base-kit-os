@@ -116,6 +116,8 @@ def questions(work, opened, still):
         qs.append("Nothing was merged this week: what got in the way?")
     qs.append("What did you learn this week that the main repo should know? One line each.")
     qs.append("What do you need from the main repo next week: a decision, a priority, help?")
+    if work:  # repeated work shows only in a week with work; asked last, so it never displaces a question above
+        qs.append("Which piece of work did you do the same way as before this week? Name it: done twice, it can become a skill or a script.")
     return qs[:3]
 
 
