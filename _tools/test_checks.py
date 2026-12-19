@@ -45,6 +45,18 @@ CASES = [
     ("memory summary exempt", {"memory/_summary-2026.md": "- old entries summarized freely\n" * 400}, None),
     ("repo rule hit", {"_meta/checks.txt": "LEGAL | \\bAcme Inc\\b | the company is \"ACME S.A.S.\"", "notes.md": "Acme Inc said"}, "REPO-RULE"),
     ("repo rule skips input", {"_meta/checks.txt": "LEGAL | \\bAcme Inc\\b | the company is \"ACME S.A.S.\"", "input/notes.md": "Acme Inc said"}, None),
+    ("tree personal OS ok", {"_meta/projects.md": "Reports to: none\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `me/blog` | Blog | G1 | Me | yes | active |\n| `acme/acme-os` | Client OS: Acme | G2 | Me | no | inactive |\n"}, None),
+    ("tree client OS ok", {"_meta/projects.md": "Reports to: `me/base` (personal OS)\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `acme/ads` | Ads | G2 | Me | yes | active |\n"}, None),
+    ("tree pending setup ok", {"_meta/projects.md": "Reports to: [[PENDING: owner/repo]]\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n"}, None),
+    ("tree no status column ok", {"_meta/projects.md": "Reports to: none\n\n| Repo | What it is |\n|---|---|\n| `me/blog` | Blog |\n"}, None),
+    ("tree missing reports to", {"_meta/projects.md": "| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `me/blog` | Blog | G1 | Me | yes | active |\n"}, "TREE"),
+    ("tree old main repo line", {"_meta/projects.md": "Main repo: none\n"}, "TREE"),
+    ("tree bad status", {"_meta/projects.md": "Reports to: none\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `me/blog` | Blog | G1 | Me | yes | paused |\n"}, "TREE"),
+    ("tree repo twice", {"_meta/projects.md": "Reports to: none\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `me/blog` | Blog | G1 | Me | yes | active |\n| `me/blog` | Blog | G1 | Me | yes | active |\n"}, "TREE"),
+    ("tree missing cell", {"_meta/projects.md": "Reports to: none\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `me/blog` | Blog | G1 | Me | yes |\n"}, "TREE"),
+    ("tree client project in personal OS", {"_meta/projects.md": "Reports to: none\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `acme/acme-os` | Client OS: Acme | G2 | Me | no | active |\n| `acme/ads` | Ads | G2 | Me | yes | active |\n"}, "TREE"),
+    ("tree client OS below a client OS", {"_meta/projects.md": "Reports to: me/base\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `acme/sub-os` | Client OS: Sub | G2 | Me | no | active |\n"}, "TREE"),
+    ("tree lists the repo above", {"_meta/projects.md": "Reports to: me/base\n\n| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n| `me/base` | Base | G1 | Me | no | active |\n"}, "TREE"),
 ]
 
 
