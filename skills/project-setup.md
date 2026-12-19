@@ -14,6 +14,7 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
 ## Steps
 1. **State.** Run `python -I _tools/brief.py .` and count the `[[PENDING` lines in `AGENTS.md`. List the repo's top-level folders that are not part of the kit (the kit files are in `.kit-lock`).
 2. **Interview, once.** Ask the owner in one message, with a proposed answer for each where the repo shows one (use a multiple-choice tool if the agent has it):
+   0. **Where does this repo sit in the reporting tree** (project → its OS → personal OS; `reports/README.md`, "Levels")? One of: the owner's **personal OS** (top, reports to none); a **client OS** (one per client, reports to the personal OS); a **project** of the owner's own (reports to the personal OS); a **client's project** (reports to that client's OS, never to the personal OS). For the last two kinds, which repo is its OS? Propose it from the repo's owner or name (a repo under a client's GitHub account, or named after a client, is likely that client's).
    1. Who owns it (name, role, city), and what is the project, in one or two sentences?
    2. Which of the owner's goals does it serve? If they keep a TELOS you can read, offer its G list; otherwise ask.
    3. Working language of the files, and language for chat?
@@ -22,7 +23,10 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
    6. Name of the Claude Project on claude.ai, and any rule specific to this project.
    Unanswered items stay `[[PENDING: ...]]`; never invent them.
 3. **Fill `AGENTS.md`.** Replace each `[[PENDING` with the answer; add one folder-map row per project folder. Keep the `## Kit` section as it is. Remove the "First session" line only when no `[[PENDING` is left.
-   Fill `_meta/projects.md` (reporting is a tree: personal OS → client OS → project). Ask which repo this one reports to: a client's project reports to that client's OS, never to the owner's personal OS; a client OS and the owner's own projects report to the personal OS; the personal OS writes `none`. Write it in the "Reports to:" line. If this repo has projects below it (a personal OS or a client OS), list only those direct ones with the person responsible for each. If it reports up, say in `inbox/categories.md` that its inbox is reviewed in that repo's review, and give the owner the row to add to that repo's table.
+   **Place it in the tree** (answer 0). In `_meta/projects.md` write the "Reports to:" line (`none` for the personal OS) and replace the explanation above the table with one sentence on this repo's level. Then by level:
+   - **Project or client's project:** leave the table empty. In `inbox/categories.md`, the review line says its inbox is reviewed in the review of the repo it reports to, with that review's day and time. **Register it above:** in the repo it reports to, add its row to `_meta/projects.md` (and the repo to that OS's `AGENTS.md` row for `_meta/projects.md`, if it names its projects), on a branch with its own pull request. If the client has no OS yet, do not point the project at the personal OS for now: stop and propose setting up the client OS first (this skill, level "client OS"), and leave "Reports to:" `[[PENDING: the client's OS]]`.
+   - **Client OS:** reports to the personal OS; its table lists only that client's projects (move them out of the personal OS's table, if they were there, in the same round of pull requests). Its weekly review must run **before** the personal OS's (an earlier hour on the same day, or the day before), so its projects summary is ready: write that in `inbox/categories.md` and, where the owner runs reviews as scheduled tasks, offer to create one for it. Register it above as one row, "Client OS: <client>", with "Inbox reviewed here: no (its own review)".
+   - **Personal OS:** `Reports to: none`; its table lists the owner's own projects and one row per client OS, never a client's projects.
    Weekly report: tell the owner the one GitHub switch and the optional variables in `reports/README.md` ("Set up"), and offer to run the workflow once to see the first report.
    Fill `inbox/categories.md` too: one area per project folder or line of work, the goal each serves, where it is handled, and the weekly review day and time the owner wants.
 4. **Draw the map.** Edit the Mermaid block in `_meta/repo-map.md` so it shows this repo: the project folders and how work moves through them (stages, or code → tests → deploy), next to the kit parts. It is the map's only home: plain text, rendered by GitHub, readable by any model.
@@ -36,7 +40,9 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
 Filled `AGENTS.md`, `_meta/repo-map.md` (plus `repo-map.svg` when a diagram skill ran), filled `_claude-project/INSTRUCTIONS.md`, the paste-ready block in the reply, one decision line and a PR.
 
 ## Common mistakes
-- Asking the six questions one at a time, or guessing the answers instead of marking them `[[PENDING`.
+- Asking the questions one at a time, or guessing the answers instead of marking them `[[PENDING`.
+- Pointing a client's project at the personal OS because the client OS does not exist yet: set the client OS up first.
+- Filling "Reports to:" here but not adding the row in the repo above: its review would never see this repo.
 - Putting the method in the Project instructions. They only point to the repo; the method is `METHOD.md`.
 - Editing kit files (listed in `.kit-lock`) while setting up. Only `AGENTS.md`, `_meta/`, `_claude-project/`, `memory/` and `skills/README.md` belong to the project.
 - Drawing the map only as an image. The Mermaid block is the source; the SVG is a view of it.

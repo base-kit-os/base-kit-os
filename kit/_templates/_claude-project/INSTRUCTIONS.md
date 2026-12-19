@@ -21,6 +21,8 @@ which every task clones from GitHub.
    asking me to merge.
 8. When I say "actualiza el kit" (or "update the kit"), follow
    skills/kit-update.md: it brings in the latest base-kit-os as one pull request.
+   "Actualiza el kit en todos mis proyectos" (only in an OS) does it for this
+   repo and every repo in _meta/projects.md, level by level.
 9. When I say "menú" (or "menu"), follow skills/task-menu.md: show my
    frequent tasks as options to tap, then do the one I pick.
 ```

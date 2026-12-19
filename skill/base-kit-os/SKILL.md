@@ -12,6 +12,7 @@ Installs the base-kit-os method in a target repo, then configures it with the ow
 - Who the owner is (the person who answers the setup questions and approves merges).
 
 ## Steps
+0. **Place it.** Before installing, ask the owner where the target sits in the reporting tree (project → its OS → personal OS): their personal OS, a client OS, one of their own projects, or a client's project, and which repo it reports to. A client's project reports to that client's OS; if that OS does not exist yet, propose installing the kit there first.
 1. **Clone.** Shallow-clone base-kit-os next to the target: `git clone --depth 1 https://github.com/base-kit-os/base-kit-os`. Clone the target too if it is remote.
 2. **Branch.** In the target: `git checkout -b base-kit-os`.
 3. **Dry run.** From the base-kit-os folder: `python -I _tools/kit.py install <target> --dry-run`. If any line says `CONFLICT`, show those lines to the owner and stop until they decide.
@@ -19,7 +20,7 @@ Installs the base-kit-os method in a target repo, then configures it with the ow
 5. **Set up.** In the target, follow `skills/project-setup.md`: ask the owner its questions in one message, fill `AGENTS.md`, draw `_meta/repo-map.md` (export an SVG if a diagram tool is available) and fill `_claude-project/INSTRUCTIONS.md`.
 6. **Prove.** In the target: `python -I _tools/verify.py` must end with `all passed`.
 7. **Deliver.** Commit on the branch, push, open a pull request. Never merge: merging is the owner's call. Report the PR link, the CI mark (✓ or ✗) and the instructions block from `_claude-project/INSTRUCTIONS.md`, ready to paste.
-8. **Register.** Reporting is a tree: project → its OS → the owner's personal OS. Ask the owner which repo the new one reports to: for a client's project, that client's OS (never the personal OS); for a client OS or one of the owner's own projects, the personal OS. In the new repo, write it in the "Reports to:" line of `_meta/projects.md`; in that repo, add a row for the new repo to its `_meta/projects.md` table, on a branch with a pull request. Then its weekly review and "update the kit in all my projects" reach it, and the levels above see it only through that repo's summary. Never list projects in base-kit-os.
+8. **Register.** With the answer from step 0, follow "Place it in the tree" in `skills/project-setup.md`: the "Reports to:" line in the new repo, its row in the `_meta/projects.md` of the repo it reports to (a pull request there), and, for a client OS, a weekly review that runs before the personal OS's. Then its weekly review and "update the kit in all my projects" reach it, and the levels above see it only through that repo's summary. Never list projects in base-kit-os.
 
 ## Rules
 - Never delete or overwrite anything that already exists in the target; `kit.py` reports conflicts instead, and so do you.
