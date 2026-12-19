@@ -141,7 +141,7 @@ with tempfile.TemporaryDirectory() as tmp:
     write(root, "_meta/projects.md", "# Linked projects\n\nReports to: `owner/personal-os`\n\n" + table)
     code, text = report(root, "--today", "2026-12-18", "--print")
     case("a client OS gets one projects summary to fill, not one section per project",
-         code == 0 and text.count("## Projects summary") == 1 and "Covers 2 linked projects" in text
+         code == 0 and text.count("## Projects summary") == 1 and "Covers 2 linked projects." in text
          and mods["report"].SUMMARY_PENDING in text and "acme/shop-web" not in text, text)
     write(root, "_meta/projects.md", "# Linked projects\n\nMain repo: `owner/personal-os`\n\n| Repo | What it is |\n|---|---|\n")
     code, text = report(root, "--today", "2026-12-18", "--print")

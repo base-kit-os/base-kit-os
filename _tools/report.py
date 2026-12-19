@@ -175,7 +175,7 @@ def build(root, today):
     up, below = linked(root)
     if up and below:  # a client OS: the repo above reads one summary, never each project's detail
         lines += ["## Projects summary",
-                  f"Covers {len(below)} linked projects. 3 to 5 lines in all, not one per project: what moved, what is blocked, "
+                  f"Covers {len(below)} linked project{'' if len(below) == 1 else 's'}. 3 to 5 lines in all, not one per project: what moved, what is blocked, "
                   "what this OS needs from the one above.", "", f"- {SUMMARY_PENDING}", ""]
     lines += ["## Questions for the responsible person",
               "Answer under each question (edit this file in the pull request, or reply in a comment). A short line is enough.", ""]
