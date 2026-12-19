@@ -13,12 +13,12 @@ A kit that turns any git repo into a place where AI agents work under one method
 | `AGENTS.md` | The project's own map: who the owner is, what the project is, its folders and its one-way doors. Filled in during the first session |
 | `_guardrails/` | A hook for Claude Code that blocks secrets, risky deletes, force pushes and unknown network calls |
 | `_tools/` | `verify.py` (every check and test in one command), `brief.py` (where we are, in one screen), `checks.py`, `links.py`, `recall.py`, `report.py` (the weekly report) |
-| `.github/workflows/` | CI that runs `verify.py` on every pull request (merge only on ✓), a weekly kit update that opens a pull request when this repo improves, and a weekly report pull request for the owner's main repo |
+| `.github/workflows/` | CI that runs `verify.py` on every pull request (merge only on ✓), a weekly kit update that opens a pull request when this repo improves, and a weekly report pull request for the OS this repo reports to |
 | `memory/`, `problems/` | Decisions, learnings and unfinished work, in plain text, so the next session (any model) picks up from disk |
-| `reports/` | One report a week (`YYYY-Www.md`): facts from git and the repo, plus 2–4 questions the responsible person answers. The owner's main repo reads every project's report in its weekly review and sends priorities back (`reports/README.md`) |
+| `reports/` | One report a week (`YYYY-Www.md`): facts from git and the repo, plus 2–4 questions the responsible person answers. Reporting is a tree: a project reports to its OS (a client's project to that client's OS), and a client OS sends the owner's personal OS one summary of its projects. Each OS reads the reports below it in its weekly review and sends priorities back (`reports/README.md`) |
 | `inbox/` | Ideas, tasks and follow-ups that come up and are not done now: agents notice them, classify them and ask before adding; a weekly review routes each one (`skills/weekly-review.md`) |
 | `skills/` | Method skills: setup, independent review, use it like a user, check against done criteria, walk test, extract practices (skills and methods worth keeping from a project's past work), task menu (say "menu" and tap a frequent task instead of typing it) |
-| `_claude-project/`, `_meta/` | The text for a Claude Project's instructions, the repo map, the repo's own rules, and (in the owner's main repo) the list of linked projects that one weekly review covers |
+| `_claude-project/`, `_meta/` | The text for a Claude Project's instructions, the repo map, the repo's own rules, which repo this one reports to and, in an OS, the repos directly below it that its weekly review covers |
 
 The kit never touches your code and never imposes folders beyond these.
 
@@ -51,7 +51,7 @@ The setup skill asks the owner six questions in one message (who owns it and wha
 ## Keeping it current
 This repo is the source of truth: improvements land here, listed in [`CHANGELOG.md`](CHANGELOG.md).
 - **Automatic:** every project gets `.github/workflows/kit-update.yml`. Each Monday (or from the Actions tab) it fetches this repo, runs `kit.py update` and `verify.py`, and opens a pull request if anything changed. You review and merge. Turn on *Settings › Actions › General › Allow GitHub Actions to create and approve pull requests* once. To stay on a fixed version, set the repository variable `BASE_KIT_REF` to a tag or branch.
-- **By asking:** tell your agent "update the kit". It follows `skills/kit-update.md` and opens the same pull request right away, with CI and a plain-words summary. In your main repo, "update the kit in all my projects" does it for every project in `_meta/projects.md`.
+- **By asking:** tell your agent "update the kit". It follows `skills/kit-update.md` and opens the same pull request right away, with CI and a plain-words summary. In an OS, "update the kit in all my projects" does it for every repo in `_meta/projects.md`, and each client OS passes it on to its own projects.
 - **By hand:** `python -I _tools/kit.py update ../my-project` from a clone of this repo.
 
 Either way, kit files edited inside a project are never overwritten (they are reported as conflicts), and files the project owns (`AGENTS.md`, `memory/`, `_meta/`…) are never touched.
@@ -82,12 +82,12 @@ Un kit que convierte cualquier repositorio git en un lugar donde los agentes de 
 | `AGENTS.md` | El mapa propio del proyecto: quién es el dueño, qué es el proyecto, sus carpetas y sus puertas de una vía. Se llena en la primera sesión |
 | `_guardrails/` | Un hook para Claude Code que bloquea secretos, borrados riesgosos, force push y llamadas de red desconocidas |
 | `_tools/` | `verify.py` (todos los checks y tests en un comando), `brief.py` (dónde estamos, en una pantalla), `checks.py`, `links.py`, `recall.py`, `report.py` (el informe semanal) |
-| `.github/workflows/` | CI que corre `verify.py` en cada pull request (se fusiona solo con ✓) , una actualización semanal del kit que abre un pull request cuando este repo mejora y un pull request semanal con el informe para el repo principal del dueño |
+| `.github/workflows/` | CI que corre `verify.py` en cada pull request (se fusiona solo con ✓) , una actualización semanal del kit que abre un pull request cuando este repo mejora y un pull request semanal con el informe para el OS al que reporta este repo |
 | `memory/`, `problems/` | Decisiones, aprendizajes y trabajo pendiente en texto plano, para que la siguiente sesión (con cualquier modelo) retome desde el disco |
-| `reports/` | Un informe por semana (`YYYY-Www.md`): hechos sacados de git y del repo, más 2–4 preguntas que responde la persona responsable. El repo principal del dueño lee el informe de cada proyecto en su revisión semanal y devuelve las prioridades (`reports/README.md`) |
+| `reports/` | Un informe por semana (`YYYY-Www.md`): hechos sacados de git y del repo, más 2–4 preguntas que responde la persona responsable. Los informes forman un árbol: un proyecto reporta a su OS (el proyecto de un cliente, al OS de ese cliente) y el OS de cada cliente envía al OS personal del dueño un solo resumen de sus proyectos. Cada OS lee los informes de abajo en su revisión semanal y devuelve las prioridades (`reports/README.md`) |
 | `inbox/` | Ideas, tareas y seguimientos que surgen y no se hacen ahora: los agentes los detectan, los clasifican y preguntan antes de agregarlos; una revisión semanal da destino a cada uno (`skills/weekly-review.md`) |
 | `skills/` | Skills del método: configuración, revisión independiente, usarlo como el usuario, verificar contra los criterios de terminado, walk test, extraer prácticas (skills y metodologías que vale la pena guardar del trabajo de un proyecto), menú de tareas (di "menú" y toca una tarea frecuente en vez de escribirla) |
-| `_claude-project/`, `_meta/` | El texto para las instrucciones de un Project de Claude, el mapa del repo, las reglas propias del repo y (en el repo principal del dueño) la lista de proyectos vinculados que cubre una sola revisión semanal |
+| `_claude-project/`, `_meta/` | El texto para las instrucciones de un Project de Claude, el mapa del repo, las reglas propias del repo a qué repo reporta este y, en un OS, los repos directamente debajo que cubre su revisión semanal |
 
 El kit nunca toca tu código ni impone carpetas aparte de estas.
 
@@ -120,7 +120,7 @@ La skill de configuración le hace al dueño seis preguntas en un solo mensaje (
 ## Mantenerlo al día
 Este repo es la fuente de la verdad: las mejoras llegan aquí y quedan en [`CHANGELOG.md`](CHANGELOG.md).
 - **Automático:** cada proyecto recibe `.github/workflows/kit-update.yml`. Cada lunes (o a mano desde la pestaña Actions) trae este repo, corre `kit.py update` y `verify.py`, y abre un pull request si algo cambió. Tú lo revisas y lo fusionas. Activa una sola vez *Settings › Actions › General › Allow GitHub Actions to create and approve pull requests*. Para quedarte en una versión fija, define la variable del repositorio `BASE_KIT_REF` con un tag o una rama.
-- **Pidiéndolo:** dile a tu agente "actualiza el kit". Sigue `skills/kit-update.md` y abre el mismo pull request en el momento, con CI y un resumen en palabras simples. En tu repo principal, "actualiza el kit en todos mis proyectos" lo hace con cada proyecto de `_meta/projects.md`.
+- **Pidiéndolo:** dile a tu agente "actualiza el kit". Sigue `skills/kit-update.md` y abre el mismo pull request en el momento, con CI y un resumen en palabras simples. En un OS, "actualiza el kit en todos mis proyectos" lo hace con cada repo de `_meta/projects.md`, y el OS de cada cliente lo pasa a sus propios proyectos.
 - **A mano:** `python -I _tools/kit.py update ../mi-proyecto` desde un clon de este repo.
 
 En ambos casos, los archivos del kit editados dentro de un proyecto nunca se sobrescriben (se reportan como conflicto), y los archivos del proyecto (`AGENTS.md`, `memory/`, `_meta/`…) nunca se tocan.

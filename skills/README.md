@@ -15,7 +15,7 @@ A stage calls it in its `CONTEXT.md` ("Also read: `skills/X.md`"), or you ask fo
 | `project-setup.md` | Configure this repo after the kit lands: fill `AGENTS.md`, draw the repo map, write the Claude Project instructions |
 | `weekly-review.md` | Empty `inbox/inbox.md` once a week: route every line to one destination, checked against the owner's goals |
 | `kit-update.md` | When the owner says "update the kit": bring in the latest base-kit-os as one pull request, explained in plain words |
-| `extract-practices.md` | Find in a project's past work what was repeated or worked once with a real result, and propose it as a skill or a method in the main repo's `_candidates/` |
+| `extract-practices.md` | Find in a project's past work what was repeated or worked once with a real result, and propose it as a skill or a method in the `_candidates/` of the OS it reports to |
 | `task-menu.md` | When the owner says "menu" (or "menú"): show the kit's tasks and this repo's (`_meta/tasks.md`) as options to tap, then run the one picked |
 
 ## Keeping skills lean

@@ -134,6 +134,18 @@ with tempfile.TemporaryDirectory() as tmp:
     missing = [q for q in asked if not any(re.search(a, q) for a in patterns)]
     case("every question report.py asks has its Spanish text in report_view.py", not missing, str(missing))
     busiest = mods["report"].questions(["w"], ["2026-12-14_a.md — A"], ["2026-12-01_b.md — B (17 days)"])
+    table = "| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here |\n|---|---|---|---|---|\n| `acme/shop-web` | Store site | G1 | Ana | yes |\n| `acme/shop-ads` | Ads | G1 | Ana | yes |\n"
+    write(root, "_meta/projects.md", "# Linked projects\n\nReports to: none\n\n" + table)
+    code, text = report(root, "--today", "2026-12-18", "--print")
+    case("the personal OS (reports to none) gets no projects summary", code == 0 and "## Projects summary" not in text, text)
+    write(root, "_meta/projects.md", "# Linked projects\n\nReports to: `owner/personal-os`\n\n" + table)
+    code, text = report(root, "--today", "2026-12-18", "--print")
+    case("a client OS gets one projects summary to fill, not one section per project",
+         code == 0 and text.count("## Projects summary") == 1 and "Covers 2 linked projects." in text
+         and mods["report"].SUMMARY_PENDING in text and "acme/shop-web" not in text, text)
+    write(root, "_meta/projects.md", "# Linked projects\n\nMain repo: `owner/personal-os`\n\n| Repo | What it is |\n|---|---|\n")
+    code, text = report(root, "--today", "2026-12-18", "--print")
+    case("a project (empty table, old Main repo line) gets no projects summary", code == 0 and "## Projects summary" not in text, text)
     case("at most four questions, repeated work among them", len(busiest) == 4 and busiest[-1].startswith(mods["report"].REPEATED), str(busiest))
 
 print(f"\n{sum(results)}/{len(results)} passed")

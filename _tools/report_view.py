@@ -11,7 +11,7 @@ page offers "Copy answers" (paste them into the report's pull request). Publishe
 `db` capability, the page saves answers and approvals there, and an agent copies them into the report on its
 branch (and sets "status: final" only for approved reports) — steps in reports/README.md.
 
-Run from the main repo's root:
+Run from the root of the OS that reviews the reports (the repos listed in its _meta/projects.md):
   python -I _tools/report_view.py . ../project-a ../project-b=https://github.com/o/r/pull/9 [--out panel.html] [--title T]
                                   [--lang en|es] [--notes notes.json]
   PATH=URL links that repo's report to its pull request. Default output: reports/panel.html (do not commit it).
@@ -51,8 +51,11 @@ STRINGS = {
            "modeLocal": "El repositorio es la fuente de verdad: esta página es una vista. Lo que escribas aquí queda en este navegador hasta que lo copies al pull request del informe.",
            "modeDb": "Tus respuestas y aprobaciones quedan guardadas aquí. Pídele a Claude que pase las respuestas del panel (o espera la tarea semanal): las escribe en cada informe, en su pull request, y marca como definitivos los que aprobaste.",
            "sections": {"Merged": "Lo que se fusionó", "Problems opened": "Problemas nuevos", "Problems still open (blockers)": "Bloqueos abiertos",
-                        "Problems closed": "Problemas cerrados", "Decisions": "Decisiones", "Learnings": "Aprendizajes", "State": "Estado"},
+                        "Problems closed": "Problemas cerrados", "Decisions": "Decisiones", "Learnings": "Aprendizajes", "State": "Estado", "Projects summary": "Resumen de proyectos"},
            "questionsMap": [
+               ["^What did you learn this week that the OS should know\\? One line each\\.$", "¿Qué aprendiste esta semana que el OS deba saber? Una línea por aprendizaje."],
+               ["^What do you need from the OS next week: a decision, a priority, help\\?$", "¿Qué necesitas del OS la próxima semana: una decisión, una prioridad, ayuda?"],
+               ["^`(.+)` was opened this week: what does it need from the OS\\?$", "`$1` se abrió esta semana: ¿qué necesita del OS?"],
                ["^What did you learn this week that the main repo should know\\? One line each\\.$", "¿Qué aprendiste esta semana que el OS deba saber? Una línea por aprendizaje."],
                ["^What do you need from the main repo next week: a decision, a priority, help\\?$", "¿Qué necesitas del OS la próxima semana: una decisión, una prioridad, ayuda?"],
                ["^Which piece of work did you do the same way as before this week\\? Name it: done twice, it can become a skill or a script\\.$", "¿Qué trabajo hiciste esta semana igual que una vez anterior? Nómbralo: hecho dos veces, puede volverse una skill o un script."],

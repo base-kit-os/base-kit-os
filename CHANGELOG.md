@@ -2,6 +2,15 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 13 — 2026-12-19
+- Reporting is now a tree of three levels: **project → its OS → the owner's personal OS**. A client's projects report to that client's OS, never to the personal OS, and each client OS sends the personal OS one summary a week. So people or agents working on a client's projects only need that client's OS, and the personal OS's review reads one summary per client instead of every project.
+- `_meta/projects.md` (seed): the "Main repo:" line becomes "Reports to:" (`none` in the personal OS). Each OS lists only the repos directly below it: the personal OS lists the owner's own projects and the OS of each client; a client OS lists its projects. Scripts and skills still read an old "Main repo:" line.
+- `report.py`: a repo that reports up and lists projects below it (a client OS) gets a `## Projects summary` section with a placeholder. Its own weekly review fills it with 3 to 5 lines for all its projects (no per-project detail). The `REPORT` check fails on a final report that still holds the placeholder. Questions now say "the OS" instead of "the main repo"; `report_view.py` translates both.
+- `skills/weekly-review.md`: covers only the repos directly below; reads a client OS's summary, never its projects; in a client OS, a new step 6 writes the projects summary; priorities flow down one level at a time.
+- `skills/kit-update.md`: "update the kit in all my projects" cascades: each client OS in the table runs it for its own projects.
+- `skills/project-setup.md`, the installer skill, `skills/extract-practices.md`, `reports/README.md` (new "Levels" section), `inbox/categories.md` (seed) and `AGENTS.md` (seed) follow.
+- **Existing projects, by hand:** in `_meta/projects.md`, rename "Main repo:" to "Reports to:" (the personal OS writes `none`). Move each client's projects out of the personal OS's table into that client's OS, point their "Reports to:" line there, and give the client OS's review an earlier day or hour than the personal OS's in `inbox/categories.md`.
+
 ## Version 12 — 2026-12-17
 - New skill `skills/task-menu.md`: say "menu" (or "menú") and the agent shows the owner's frequent tasks as options to tap (a choice tool where the agent has one, like the tappable options in the Claude app; a numbered list otherwise), first the group, then the task, and runs the one picked as if it had been typed. One-way doors still wait for the owner's yes.
 - The kit's own tasks come built in and update with the kit: where are we, prove it, capture an idea, review my work, weekly review, answer the report, extract practices, update the kit, use it like a user, check against ISA, walk test, set up this repo.
