@@ -21,9 +21,9 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
    4. What do the project's own folders hold (propose from step 1)? Does it have a pipeline that deserves `stages/`?
    5. Which actions here are one-way doors (deploy, migration, sending to a client, money)?
    6. Name of the Claude Project on claude.ai, and any rule specific to this project.
-   Unanswered items stay `[[PENDING: ...]]`; never invent them.
-3. **Fill `AGENTS.md`.** Replace each `[[PENDING` with the answer; add one folder-map row per project folder. Keep the `## Kit` section as it is. Remove the "First session" line only when no `[[PENDING` is left.
-   **Place it in the tree** (answer 0). In `_meta/projects.md` write the "Reports to:" line (`none` for the personal OS) and replace the explanation above the table with one sentence on this repo's level. Then by level:
+   Write the answers in `_meta/setup.md`, one `key: value` per line (its header names the keys). Unanswered items stay empty there and `[[PENDING: ...]]` in the files; never invent them.
+3. **Fill `AGENTS.md`, by script.** Run `python -I _tools/setup.py --dry-run`, then `python -I _tools/setup.py`: it checks the answers and writes them into `AGENTS.md` (folder rows, rules, one-way doors), `_claude-project/INSTRUCTIONS.md` and the "Reports to:" line, never over text already written, and drops the "First session" line when nothing is pending. If it says an answer is invalid, fix `_meta/setup.md`, not the files. Edit by hand only what the script does not cover.
+   **Place it in the tree** (answer 0). In `_meta/projects.md` (the script already wrote "Reports to:") replace the explanation above the table with one sentence on this repo's level. Then by level:
    - **Project or client's project:** leave the table empty. In `inbox/categories.md`, the review line says its inbox is reviewed in the review of the repo it reports to, with that review's day and time. **Register it above:** in the repo it reports to, add its row to `_meta/projects.md` (`Status`: `active`) (and the repo to that OS's `AGENTS.md` row for `_meta/projects.md`, if it names its projects), on a branch with its own pull request. If the client has no OS yet, do not point the project at the personal OS for now: stop and propose setting up the client OS first (this skill, level "client OS"), and leave "Reports to:" `[[PENDING: the client's OS]]`.
    - **Client OS:** reports to the personal OS; its table lists only that client's projects (move them out of the personal OS's table, if they were there, in the same round of pull requests). Its weekly review must run **before** the personal OS's (an earlier hour on the same day, or the day before), so its projects summary is ready: write that in `inbox/categories.md` and, where the owner runs reviews as scheduled tasks, offer to create one for it. Register it above as one row, "Client OS: <client>", with "Inbox reviewed here: no (its own review)".
    - **Personal OS:** `Reports to: none`; its table lists the owner's own projects and one row per client OS, never a client's projects.
@@ -32,12 +32,12 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
 4. **Draw the map.** Edit the Mermaid block in `_meta/repo-map.md` so it shows this repo: the project folders and how work moves through them (stages, or code → tests → deploy), next to the kit parts. It is the map's only home: plain text, rendered by GitHub, readable by any model.
    - If the agent has a diagram skill (in Claude: **archify**), render that block as a native `workflow` (or `architecture` for a code repo), export a static SVG to `_meta/repo-map.svg`, and add an image line pointing to `repo-map.svg` under the Mermaid block. Its working folder `.archify/` stays out of git (`.gitignore`). Redraw the SVG whenever the block changes.
    - Without one, the Mermaid block is enough.
-5. **Project instructions.** Fill `_claude-project/INSTRUCTIONS.md` (project name, repo, language, the one-way doors from step 2). Then show the owner the block inside its code fence, ready to paste into the Project instructions on claude.ai, and remind them to connect the repo to the Project.
+5. **Project instructions.** `setup.py` filled `_claude-project/INSTRUCTIONS.md` in step 3. Show the owner the block inside its code fence, ready to paste into the Project instructions on claude.ai, and remind them to connect the repo to the Project.
 6. **Prove.** `python -I _tools/verify.py` passes (its check `TREE` validates `_meta/projects.md`; in an OS, `python -I _tools/cascade.py` also confirms each repo below names this one in "Reports to:") and `python -I _tools/brief.py .` no longer says `Setup pending`. After the push, the PR shows the CI mark (✓); a ✗ means not done.
 7. **Record.** Add `- YYYY-MM-DD [<repo tag>] Project set up with base-kit-os (version N) — serves <G>` to `memory/decisions.md`, commit on a branch and open a PR. Merging is the owner's call.
 
 ## Output
-Filled `AGENTS.md`, `_meta/repo-map.md` (plus `repo-map.svg` when a diagram skill ran), filled `_claude-project/INSTRUCTIONS.md`, the paste-ready block in the reply, one decision line and a PR.
+`_meta/setup.md` with the answers, filled `AGENTS.md`, `_meta/repo-map.md` (plus `repo-map.svg` when a diagram skill ran), filled `_claude-project/INSTRUCTIONS.md`, the paste-ready block in the reply, one decision line and a PR.
 
 ## Common mistakes
 - Asking the questions one at a time, or guessing the answers instead of marking them `[[PENDING`.

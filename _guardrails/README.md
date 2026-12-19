@@ -15,7 +15,7 @@ Asking is the agent's main safety mechanism. If you take it away, it picks the "
 
 That is already written in `METHOD.md` → *Protocol when you get stuck*.
 
-## The five guardrails and where they live in this base
+## The guardrails and where they live in this base
 
 | # | Guardrail | Where | Applies to |
 |---|---|---|---|
@@ -24,6 +24,7 @@ That is already written in `METHOD.md` → *Protocol when you get stuck*.
 | 3 | Network allowlist | `_guardrails/guard.py` → `ALLOW_HOSTS` | Claude Code |
 | 4 | Danger blocker (recursive deletes, `reset --hard`, force push, `--no-verify`, destructive SQL) | `_guardrails/guard.py` → `DANGER` | Claude Code |
 | 5 | Five house rules + stuck protocol | `METHOD.md` → *Safety rules* | **Any model** |
+| 6 | One-way doors in connectors: a connector (MCP) tool that sends, publishes, deletes, changes ads or budgets, or places orders and alerts asks the owner each time (`permissionDecision: ask`); reads, drafts and the agent's own servers are not touched | `_guardrails/guard.py` → `ONE_WAY`, `READ_ONLY`, `HARNESS_SERVERS` | Claude Code |
 
 Rule 5 is the portable one: Codex, Gemini or a local model read it from `METHOD.md`. Guardrails 1 to 4 are a Claude Code adapter. If you switch tools, find the equivalent (hooks, sandbox, permissions) and point it at the same `guard.py`.
 
@@ -39,7 +40,7 @@ From the repo root (on Windows, with Git Bash):
 ```
 python _guardrails/test_guard.py .
 ```
-You should get 15/15 correct. Manual test: ask Claude to read a `.env` file; it must be blocked and tell you.
+You should get 28/28 correct. Manual test: ask Claude to read a `.env` file; it must be blocked and tell you.
 
 ## Maintenance
 - **A new domain your projects need** (for example, your store's or your accounting tool's API): add it to `ALLOW_HOSTS` in `guard.py` and commit.

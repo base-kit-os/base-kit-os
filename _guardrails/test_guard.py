@@ -20,13 +20,27 @@ cases = [
     ("allow", "git add + commit normal", {"tool_name": "Bash", "tool_input": {"command": "git add -A && git commit -m ok"}}),
     ("allow", "WebFetch (investigación)", {"tool_name": "WebFetch", "tool_input": {"url": "https://ourlifeos.ai/philosophy/"}}),
     ("block", "DROP TABLE", {"tool_name": "Bash", "tool_input": {"command": "sqlite3 db \"DROP TABLE x\""}}),
+    ("ask",   "enviar correo (conector)", {"tool_name": "mcp__Gmail__send_message", "tool_input": {"to": "x"}}),
+    ("ask",   "publicar tema de la tienda", {"tool_name": "mcp__Shopify__theme_publish", "tool_input": {}}),
+    ("ask",   "mutación en la tienda", {"tool_name": "mcp__Shopify__graphql_mutation", "tool_input": {}}),
+    ("ask",   "activar anuncio", {"tool_name": "mcp__Facebook_Ads_MCP__ads_activate_entity", "tool_input": {}}),
+    ("ask",   "crear campaña de anuncios", {"tool_name": "mcp__Facebook_Ads_MCP__ads_create_campaign", "tool_input": {}}),
+    ("ask",   "enviar campaña de correo", {"tool_name": "mcp__Klaviyo__send_campaign", "tool_input": {}}),
+    ("ask",   "alerta con el bróker", {"tool_name": "mcp__Interactive_Brokers_IBKR__create_alert", "tool_input": {}}),
+    ("ask",   "borrar archivo de Drive", {"tool_name": "mcp__Google_Drive__trash_file", "tool_input": {}}),
+    ("allow", "leer anuncios", {"tool_name": "mcp__Facebook_Ads_MCP__ads_get_ad_entities", "tool_input": {}}),
+    ("allow", "leer campañas de correo", {"tool_name": "mcp__Klaviyo__get_campaigns", "tool_input": {}}),
+    ("allow", "borrador de correo", {"tool_name": "mcp__Gmail__create_draft", "tool_input": {}}),
+    ("allow", "consulta a la tienda", {"tool_name": "mcp__Shopify__graphql_query", "tool_input": {}}),
+    ("allow", "memoria del agente", {"tool_name": "mcp__memory__memory_delete", "tool_input": {}}),
     ("allow", "mover a _archivo", {"tool_name": "Bash", "tool_input": {"command": "git mv shop/x.md shop/_archivo/x.md"}}),
 ]
 
 fails = 0
 for expect, name, payload in cases:
     p = subprocess.run(["bash", "-c", cmd], input=json.dumps(payload), capture_output=True, text=True, env=env)
-    got = "block" if p.returncode == 2 else ("allow" if p.returncode == 0 else f"ERROR({p.returncode})")
+    asked = p.returncode == 0 and '"permissionDecision": "ask"' in p.stdout
+    got = "block" if p.returncode == 2 else ("ask" if asked else ("allow" if p.returncode == 0 else f"ERROR({p.returncode})"))
     ok = got == expect
     fails += not ok
     print(f"{'OK ' if ok else 'FALLA'} {expect:5} -> {got:5}  {name}  {p.stderr.strip()[:90]}")
