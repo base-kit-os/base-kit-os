@@ -6,6 +6,9 @@ adaptado para Windows (rutas con \\, PowerShell y CMD).
   2. Bloqueo de secretos  — ninguna herramienta puede leer, editar ni imprimir .env ni archivos de credenciales.
   3. Lista de red permitida — los comandos solo pueden llegar a registros de paquetes y a GitHub.
   4. Bloqueador de peligro — sin rm -rf, hard resets, force push, hooks saltados ni tablas borradas.
+  5. Puertas de una vía — una herramienta de un conector (MCP) que envía, publica, borra, cambia anuncios
+     o presupuestos, o pone órdenes y alertas: Claude Code le pide el sí al dueño cada vez
+     (permissionDecision "ask"). No la prohíbe: el dueño la aprueba o no.
 
 Código de salida 2 = bloquea la llamada y le dice a Claude por qué.
 Para permitir un dominio de confianza, agrégalo a ALLOW_HOSTS.
@@ -53,6 +56,21 @@ DANGER = [
     (r"\bshutil\.rmtree\b|\bos\.remove\b|\bunlink\(", "borrar archivos desde un script"),
 ]
 
+# 5. Puertas de una vía: herramientas de conectores (mcp__<servidor>__<herramienta>) que llegan a gente o
+# a sistemas fuera del repo (tabla de puertas de METHOD.md). Las de solo lectura no se tocan.
+ONE_WAY = [
+    (r"(^|_)(send|forward|reply)(_|$)", "envía un mensaje o una campaña"),
+    (r"(^|_)(publish|unpublish|deploy)(_|$)|theme_(publish|commit)", "publica o cambia algo en vivo"),
+    (r"(^|_)(delete|trash|remove|suppress|merge)(_|$)", "borra o cambia datos fuera del repo"),
+    (r"(^|_)schedule(_|$)", "programa un envío o una publicación"),
+    (r"^ads_(create|update|activate|duplicate|boost)|(^|_)(activate|pause|boost)_|budget", "lanza, pausa o cambia anuncios o presupuesto"),
+    (r"(^|_)(place|cancel|modify)_order|order_instructions|(^|_)(create|update|delete)_alert|alert_status", "orden o alerta con el bróker"),
+    (r"(^|_)mutation(_|$)", "escribe en la tienda"),
+]
+READ_ONLY = {"get", "list", "search", "query", "read", "describe", "find", "show", "preview", "estimate", "fetch"}
+# Servidores de la propia herramienta del agente (memoria, mensajes del hilo, sesiones): no son puertas.
+HARNESS_SERVERS = {"memory", "hearthbot", "claude-code-remote"}
+
 URL = re.compile(r"https?://[^\s'\"<>)]+", re.I)
 
 SHELL_TOOLS = ("Bash", "PowerShell")
@@ -65,6 +83,29 @@ def block(rule, why):
         file=sys.stderr,
     )
     sys.exit(2)
+
+
+def ask_owner(rule, why):
+    print(json.dumps({"hookSpecificOutput": {
+        "hookEventName": "PreToolUse",
+        "permissionDecision": "ask",
+        "permissionDecisionReason": f"Puerta de una vía ({rule}): {why}. Solo con el sí explícito del dueño, cada vez.",
+    }}))
+    sys.exit(0)
+
+
+def one_way(tool):
+    """Por qué una herramienta MCP es una puerta de una vía, o None."""
+    parts = tool.split("__")
+    if len(parts) < 3 or parts[0] != "mcp" or parts[1] in HARNESS_SERVERS:
+        return None
+    name = parts[-1].lower()
+    if READ_ONLY & set(name.split("_")[:2]):
+        return None
+    for pat, why in ONE_WAY:
+        if re.search(pat, name):
+            return why
+    return None
 
 
 def main():
@@ -104,6 +145,11 @@ def main():
         for pat, why in DANGER:
             if re.search(pat, cmd, re.I):
                 block("bloqueador de peligro", why)
+
+    # 5. Puertas de una vía (conectores)
+    why = one_way(tool)
+    if why:
+        ask_owner(tool.split("__")[1], why)
 
     sys.exit(0)
 

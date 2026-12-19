@@ -95,7 +95,7 @@ ROUTES = [
     {"id": "setup", "label": "Set up this repo",
      "keywords": ["set up this repo", "setup", "configura*", "set up", "primera sesion", "first session",
                   "llenar agents", "fill agents"],
-     "skill": "skills/project-setup.md", "first": ["python -I _tools/tree.py"],
+     "skill": "skills/project-setup.md", "first": ["python -I _tools/tree.py", "python -I _tools/setup.py --check"],
      "doors": ["Merging the setup pull request is the owner's call."],
      "done": "`AGENTS.md` filled with no invented answers, the repo placed in the tree, `verify.py` green, a pull request open."},
     {"id": "register", "label": "Add a project",
