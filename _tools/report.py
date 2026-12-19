@@ -1,13 +1,15 @@
 # Copyright 2026 Ricardo Diaz
 # SPDX-License-Identifier: Apache-2.0 (see LICENSE and NOTICE; in a project, _kit/LICENSE and _kit/NOTICE)
-"""report.py — the weekly report a project sends to the owner's main repo (see reports/README.md).
+"""report.py — the weekly report a repo sends to the repo it reports to (see reports/README.md).
 
 Writes reports/YYYY-Www.md from facts already in the repo, for the last 7 days:
 work merged into the current branch (git log, first parent), problems opened, still open and closed,
 new decisions and learnings in memory/, what waits in the inbox and the kit version.
 It ends with 2 to 4 questions for the person responsible, built from those facts, so they answer
 instead of writing from scratch. It starts as "status: draft": the owner reviews it with the answers and
-sets "status: final" (check REPORT in checks.py fails until then). The main repo's weekly review (skills/weekly-review.md) reads them.
+sets "status: final" (check REPORT in checks.py fails until then). The weekly review of the repo above (skills/weekly-review.md) reads them.
+A repo that reports up and has linked projects of its own (a client OS, see _meta/projects.md) gets a "Projects summary"
+section: its own weekly review fills it, so the repo above reads one summary instead of every project.
 
 Run from the repo root:  python -I _tools/report.py [--today YYYY-MM-DD] [--print]
   --today  the day the week ends (default: today); the week is the ISO week of that day
@@ -106,6 +108,27 @@ def kit_version(root):
     return m.group(1) if m else "unknown"
 
 
+SUMMARY_PENDING = "[[PENDING: projects summary, written by this repo's weekly review]]"
+ROW = re.compile(r"^\|\s*`?([^`|\s]+/[^`|\s]+)`?\s*\|")
+
+
+def linked(root):
+    """From _meta/projects.md: (the repo this one reports to, or None at the top; the linked repos below it)."""
+    p = root / "_meta" / "projects.md"
+    if not p.exists():
+        return None, []
+    up, rows = None, []
+    for line in p.read_text(encoding="utf-8").splitlines():
+        if line.startswith(("Reports to:", "Main repo:")):
+            value = line.split(":", 1)[1].strip()
+            top = not value or value.lower().startswith(("none", "this repo", "[[pending"))
+            up = None if top else value
+        m = ROW.match(line)
+        if m:
+            rows.append(m.group(1))
+    return up, rows
+
+
 REPEATED = "Which piece of work did you do the same way as before this week?"
 
 
@@ -114,11 +137,11 @@ def questions(work, opened, still):
     if still:
         qs.append(f"`{still[0].split(' — ')[0]}` is still open ({still[0].rsplit('(', 1)[1].rstrip(')')}): what would unblock it, or should it be dropped?")
     elif opened:
-        qs.append(f"`{opened[0].split(' — ')[0]}` was opened this week: what does it need from the main repo?")
+        qs.append(f"`{opened[0].split(' — ')[0]}` was opened this week: what does it need from the OS?")
     if not work:
         qs.append("Nothing was merged this week: what got in the way?")
-    qs.append("What did you learn this week that the main repo should know? One line each.")
-    qs.append("What do you need from the main repo next week: a decision, a priority, help?")
+    qs.append("What did you learn this week that the OS should know? One line each.")
+    qs.append("What do you need from the OS next week: a decision, a priority, help?")
     if work:  # repeated work shows only in a week with work
         qs.append("Which piece of work did you do the same way as before this week? Name it: done twice, it can become a skill or a script.")
     return qs[:4]
@@ -138,7 +161,7 @@ def build(root, today):
 
     lines = [f"# Weekly report {label} — {root.name}", "",
              f"Week {since.isoformat()} to {today.isoformat()}. Written by `_tools/report.py` from git and the repo's files; "
-             "the answers at the end are the responsible person's. Read by the main repo's weekly review.", "",
+             "the answers at the end are the responsible person's. Read by the weekly review of the OS this repo reports to.", "",
              "status: draft", "",
              "_Draft until the owner reviews it with the answers and changes the line above to `status: final`; "
              "until then the `REPORT` check fails and the pull request shows ✗._", ""]
@@ -149,6 +172,11 @@ def build(root, today):
     lines += section("Decisions", decisions)
     lines += section("Learnings", learnings)
     lines += ["## State", f"- Inbox: {inbox(root)}", f"- Kit version: {kit_version(root)}", ""]
+    up, below = linked(root)
+    if up and below:  # a client OS: the repo above reads one summary, never each project's detail
+        lines += ["## Projects summary",
+                  f"Covers {len(below)} linked projects. 3 to 5 lines in all, not one per project: what moved, what is blocked, "
+                  "what this OS needs from the one above.", "", f"- {SUMMARY_PENDING}", ""]
     lines += ["## Questions for the responsible person",
               "Answer under each question (edit this file in the pull request, or reply in a comment). A short line is enough.", ""]
     for i, q in enumerate(questions(work, opened, still), 1):

@@ -24,11 +24,12 @@ The owner says "update the kit", "actualiza el kit", "trae lo nuevo del kit", or
 7. **Tell the owner,** in their language and without jargon: what is new, what they need to do (if anything), and the link. Merging is their call.
 
 ## All projects at once
-In the owner's main repo (their hub, like a personal OS), "in all my projects" means this repo plus every linked project in `_meta/projects.md`. Project names live only there, never in base-kit-os, which is public.
-1. For each repo, do steps 1–7 above in a fresh clone of it (outside the main repo).
-2. If you cannot push to a repo, start its workflow instead: `gh api -X POST repos/<owner>/<repo>/actions/workflows/kit-update.yml/dispatches -f ref=main`.
-3. Reply with one table: repo, old → new version, pull request link (or "already current"), conflicts, owner's steps.
-In a repo that is not the main one, name the main repo (its "Main repo:" line in `_meta/projects.md`) and update only this one.
+In an OS (a repo whose `_meta/projects.md` lists repos below it), "in all my projects" means this repo plus every repo in that table. Project names live only there, never in base-kit-os, which is public. The update cascades like the reports: personal OS → client OS → client projects.
+1. For each repo, do steps 1–7 above in a fresh clone of it (outside this repo).
+2. **Cascade.** If that repo is itself an OS (its own `_meta/projects.md` lists repos), do "All projects at once" there too, with its table. Never copy a client's project list up into this repo.
+3. If you cannot push to a repo, or cannot reach a client OS's projects, start its workflow instead: `gh api -X POST repos/<owner>/<repo>/actions/workflows/kit-update.yml/dispatches -f ref=main`. A repo you cannot reach at all goes in the table as "not reached", for whoever runs that client OS.
+4. Reply with one table: repo (under its OS), old → new version, pull request link (or "already current"), conflicts, owner's steps.
+In a project with nothing below it, name the repo it reports to (its "Reports to:" line in `_meta/projects.md`) and update only this one.
 
 ## Without a shell
 If the agent cannot run commands (a chat with no code tools), point the owner to the repo's Actions tab: `kit-update` › Run workflow. It opens the same pull request. Its CI mark does not appear on bot pull requests; the proof is in the pull request text.

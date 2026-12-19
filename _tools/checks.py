@@ -160,16 +160,22 @@ REPORT_NAME = re.compile(r"^\d{4}-W\d{2}\.md$")
 
 def reports():
     """reports/YYYY-Www.md: a weekly report is final only after the owner reviewed it. While it says
-    "status: draft" this check fails, so its pull request shows ✗ until the owner approves it (reports/README.md)."""
+    "status: draft" this check fails, so its pull request shows ✗ until the owner approves it (reports/README.md).
+    A client OS report must not go final while its projects summary is still the placeholder."""
     for p in sorted((ROOT / "reports").glob("*.md")):
         if p.name == "README.md":
             continue
         if not REPORT_NAME.match(p.name):
             yield p, 0, "report name must be YYYY-Www.md (ISO week)"
             continue
-        for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        lines = p.read_text(encoding="utf-8").splitlines()
+        for n, line in enumerate(lines, 1):
             if line.strip() == "status: draft":
                 yield p, n, "draft report: the owner reviews it, then it becomes \"status: final\" (see reports/README.md)"
+        if "status: final" in (l.strip() for l in lines):
+            for n, line in enumerate(lines, 1):
+                if "[[PENDING: projects summary" in line:
+                    yield p, n, "projects summary still pending: this repo's weekly review writes it before the report is final"
 
 
 MEMORY_MAX_LINES = 300

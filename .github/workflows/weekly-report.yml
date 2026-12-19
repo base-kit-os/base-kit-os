@@ -1,9 +1,9 @@
 # Copyright 2026 Ricardo Diaz
 # SPDX-License-Identifier: Apache-2.0 (see LICENSE and NOTICE; in a project, _kit/LICENSE and _kit/NOTICE)
-# weekly-report — the project's weekly report for the owner's main repo. Part of base-kit-os (kit/manifest.txt).
+# weekly-report — this repo's weekly report for the repo it reports to (_meta/projects.md). Part of base-kit-os (kit/manifest.txt).
 # Every Friday (or by hand from the Actions tab) it runs _tools/report.py, which writes reports/YYYY-Www.md
 # from git and the repo's files with 2–3 questions, and opens a pull request assigned to the responsible person.
-# They answer in the pull request; the main repo's weekly review reads it. It never merges. See reports/README.md.
+# They answer in the pull request; the weekly review of the repo above reads it. It never merges. See reports/README.md.
 # Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests" (same as kit-update).
 # Repository variables (optional): REPORT_ASSIGNEE (GitHub login; default the repo owner), REPORT_TZ (default UTC).
 # To change the day or hour, edit the cron line below (UTC). kit updates never overwrite an edited file; they report it.
@@ -58,7 +58,7 @@ jobs:
           git commit -q -m "Weekly report $week"
           git push origin "$branch"
           {
-            echo "Weekly report **$week**, written from git and this repo's files. The owner's main repo reads it in its weekly review."
+            echo "Weekly report **$week**, written from git and this repo's files. The OS this repo reports to reads it in its weekly review."
             echo
             echo "**@$ASSIGNEE, please answer the questions at the end of \`$file\`** (Files changed › ⋯ › Edit file, or reply in a comment). A short line each is enough. It is a **draft** (✗) until the owner reads it with the answers and changes \`status: draft\` to \`status: final\`; then merge it."
             echo

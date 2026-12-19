@@ -35,6 +35,8 @@ CASES = [
     ("report without status ok", {"reports/2026-W50.md": "# Weekly report\n"}, None),
     ("report still draft", {"reports/2026-W51.md": "# Weekly report\n\nstatus: draft\n"}, "REPORT"),
     ("report bad name", {"reports/week-51.md": "x"}, "REPORT"),
+    ("report final with projects summary pending", {"reports/2026-W51.md": "# Weekly report\n\nstatus: final\n\n## Projects summary\n- [[PENDING: projects summary, written by this repo's weekly review]]\n"}, "REPORT"),
+    ("report draft may keep projects summary pending", {"reports/2026-W50.md": "# Weekly report\n\n## Projects summary\n- [[PENDING: projects summary, written by this repo's weekly review]]\n"}, None),
     ("skill too long", {"skills/README.md": "| `a.md` | x |", "skills/a.md": "line\n" * 81}, "SKILL"),
     ("skill not indexed", {"skills/README.md": "| `b.md` | x |", "skills/a.md": "# A"}, "SKILL"),
     ("memory ok", {"memory/decisions.md": "# Decisions\n\nFormat: `- YYYY-MM-DD [workspace] Decision`\n\n- 2026-12-13 [base] Adopt brief.py — reason"}, None),
