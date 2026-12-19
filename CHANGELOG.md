@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 17 — 2026-12-19
+- `_tools/ask.py` (new): the agent passes the owner's request in plain words and gets back, the same for every model, the workflow to follow: the skill to read, the first calls, the one-way doors and when it is done. The same idea as an MCP's entry tool, with no server: routes are data in the script (every kit task, plus "update the kit in all my projects", "add a project" and "install the kit") and each repo's own rows in `_meta/tasks.md` (a project row with a kit task's label replaces it). Words in English or Spanish, accents and case ignored; a tie or no match lists the options instead of guessing. `--json` gives the same answer to other tools. In base-kit-os, `python -I _tools/kit.py ask "<request>"` runs it.
+- `METHOD.md`: for any request that is not a stage task, run `ask.py` first. `skills/task-menu.md`: a typed request goes through `ask.py` before the menu.
+- Existing projects: nothing by hand.
+
 ## Version 16 — 2026-12-19
 - More of the tree is checked and walked by code, so every model gets the same answer:
 - `_tools/tree.py` (new): the one reader of `_meta/projects.md` ("Reports to:", rows, `Status`, Client OS rows). `report.py` now uses it.

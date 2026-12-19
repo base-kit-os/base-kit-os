@@ -9,6 +9,7 @@ only home of each file; projects get copies that `update` refreshes.
 Run from the root of a base-kit-os clone:
   python -I _tools/kit.py install <project-folder> [--dry-run]
   python -I _tools/kit.py update  <project-folder> [--dry-run]
+  python -I _tools/kit.py ask "<request>"      the workflow and first calls for a request (_tools/ask.py)
 install and update do the same safe thing; update is the name to use once a repo has the kit.
   - owned files: written if missing; refreshed only if the project copy is unchanged since the
     last kit run (its hash matches .kit-lock). A copy edited in the project, or a file that
@@ -23,6 +24,7 @@ Exit 0 = done with no conflicts; 1 = conflicts to review; 2 = bad usage.
 Standard library only.
 """
 import hashlib
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -155,10 +157,15 @@ def run(target, dry=False):
 
 
 def main(argv):
+    if argv[:1] == ["ask"]:
+        spec = importlib.util.spec_from_file_location("ask", Path(__file__).with_name("ask.py"))
+        ask = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(ask)
+        return ask.main(argv[1:], root=BASE)
     args = [a for a in argv if a != "--dry-run"]
     if len(args) != 2 or args[0] not in ("install", "update"):
         print(__doc__.strip().splitlines()[0])
-        print("usage: python -I _tools/kit.py install|update <project-folder> [--dry-run]")
+        print('usage: python -I _tools/kit.py install|update <project-folder> [--dry-run]  |  ask "<request>"')
         return 2
     code, report = run(args[1], dry="--dry-run" in argv)
     print("\n".join(report))
