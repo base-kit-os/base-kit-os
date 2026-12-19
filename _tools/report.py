@@ -18,6 +18,7 @@ Never overwrites a report that exists (its answers may be in it). Standard libra
 Exit 0 (written, printed or already there), 2 if this is not a git repo.
 """
 import datetime as dt
+import importlib.util
 import re
 import subprocess
 import sys
@@ -109,24 +110,22 @@ def kit_version(root):
 
 
 SUMMARY_PENDING = "[[PENDING: projects summary, written by this repo's weekly review]]"
-ROW = re.compile(r"^\|\s*`?([^`|\s]+/[^`|\s]+)`?\s*\|")
+def load_tree():
+    """tree.py, next to this file: the one reader of _meta/projects.md (loaded by path; -I adds no folder to sys.path)."""
+    spec = importlib.util.spec_from_file_location("tree", Path(__file__).with_name("tree.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def linked(root):
-    """From _meta/projects.md: (the repo this one reports to, or None at the top; the linked repos below it)."""
-    p = root / "_meta" / "projects.md"
-    if not p.exists():
+    """From _meta/projects.md: (the repo this one reports to, or None at the top; the active linked repos below it)."""
+    tree = load_tree()
+    t = tree.read(root)
+    if t is None:
         return None, []
-    up, rows = None, []
-    for line in p.read_text(encoding="utf-8").splitlines():
-        if line.startswith(("Reports to:", "Main repo:")):
-            value = line.split(":", 1)[1].strip()
-            top = not value or value.lower().startswith(("none", "this repo", "[[pending"))
-            up = None if top else value
-        m = ROW.match(line)
-        if m:
-            rows.append(m.group(1))
-    return up, rows
+    up = t["reports_to"]
+    return (None if up in (None, "none", "pending") else up), tree.active(t)  # inactive repos are skipped
 
 
 REPEATED = "Which piece of work did you do the same way as before this week?"

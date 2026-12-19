@@ -143,6 +143,14 @@ with tempfile.TemporaryDirectory() as tmp:
     case("a client OS gets one projects summary to fill, not one section per project",
          code == 0 and text.count("## Projects summary") == 1 and "Covers 2 linked projects." in text
          and mods["report"].SUMMARY_PENDING in text and "acme/shop-web" not in text, text)
+    status_table = ("| Repo | What it is | Goal it serves | Responsible | Inbox reviewed here | Status |\n|---|---|---|---|---|---|\n"
+                    "| `acme/shop-web` | Store site | G1 | Ana | yes | active |\n| `acme/shop-ads` | Ads | G1 | Ana | yes | inactive |\n")
+    write(root, "_meta/projects.md", "# Linked projects\n\nReports to: `owner/personal-os`\n\n" + status_table)
+    code, text = report(root, "--today", "2026-12-18", "--print")
+    case("an inactive linked project is left out of the projects summary", code == 0 and "Covers 1 linked project." in text, text)
+    write(root, "_meta/projects.md", "# Linked projects\n\nReports to: `owner/personal-os`\n\n" + status_table.replace("| active |", "| inactive |"))
+    code, text = report(root, "--today", "2026-12-18", "--print")
+    case("a client OS whose projects are all inactive gets no projects summary", code == 0 and "## Projects summary" not in text, text)
     write(root, "_meta/projects.md", "# Linked projects\n\nMain repo: `owner/personal-os`\n\n| Repo | What it is |\n|---|---|\n")
     code, text = report(root, "--today", "2026-12-18", "--print")
     case("a project (empty table, old Main repo line) gets no projects summary", code == 0 and "## Projects summary" not in text, text)

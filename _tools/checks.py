@@ -196,6 +196,21 @@ def memory_files():
                 yield p, n, 'entry must be one line "- YYYY-MM-DD [workspace] text"'
 
 
+def tree():
+    """_meta/projects.md keeps the reporting tree whole (tree.py): one "Reports to:" line, a well-formed table,
+    no repo twice, status "active" or "inactive", Client OS rows only in the personal OS and no client's
+    project listed in the personal OS."""
+    p = ROOT / "_meta" / "projects.md"
+    if not p.exists():
+        return
+    spec = importlib.util.spec_from_file_location("tree", Path(__file__).with_name("tree.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    own = module.own_repo(ROOT)
+    for n, msg in module.problems(module.read(ROOT), own.split("/")[0] if own else None):
+        yield p, n, msg
+
+
 REPO_RULES = "_meta/checks.txt"
 
 
@@ -241,6 +256,7 @@ CHECKS = {
     "INBOX": inbox,
     "REPORT": reports,
     "MEMORY": memory_files,
+    "TREE": tree,
     "REPO-RULE": repo_rules,
 }
 
