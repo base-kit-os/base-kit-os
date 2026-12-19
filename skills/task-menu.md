@@ -27,6 +27,7 @@ Shows the owner the tasks they ask for again and again as a menu they tap, so th
 | Quality | Set up this repo | Apply `skills/project-setup.md` |
 
 ## Steps
+0. **Typed, not tapped.** When the owner typed a request instead of saying "menu", run `python -I _tools/ask.py "<their words>"`: one workflow found, do it; a tie, offer only the candidates it lists; none, go on with step 1.
 1. **Read.** Read `_meta/tasks.md` (its table only). Check: every row has a group, a label and what to do; skip and name any row that does not.
 2. **Pick a group.** Offer the groups: the project's groups first, then the kit's, in the owner's language. With a choice tool (tappable options, like `AskUserQuestion` in Claude), use it: up to 4 options per question and up to 4 questions per call, so more than 4 groups go in a second question. Without one, a numbered list the owner answers with a number. Check: every group is offered once.
 3. **Pick a task.** Offer the chosen group's labels the same way, in the owner's language. A group with more than 4 tasks is split across questions in one call, never cut. Check: no task is left out.
