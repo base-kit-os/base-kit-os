@@ -33,7 +33,7 @@ Turns a repo that just received base-kit-os into a configured project: its `AGEN
    - If the agent has a diagram skill (in Claude: **archify**), render that block as a native `workflow` (or `architecture` for a code repo), export a static SVG to `_meta/repo-map.svg`, and add an image line pointing to `repo-map.svg` under the Mermaid block. Its working folder `.archify/` stays out of git (`.gitignore`). Redraw the SVG whenever the block changes.
    - Without one, the Mermaid block is enough.
 5. **Project instructions.** Fill `_claude-project/INSTRUCTIONS.md` (project name, repo, language, the one-way doors from step 2). Then show the owner the block inside its code fence, ready to paste into the Project instructions on claude.ai, and remind them to connect the repo to the Project.
-6. **Prove.** `python -I _tools/verify.py` passes and `python -I _tools/brief.py .` no longer says `Setup pending`. After the push, the PR shows the CI mark (✓); a ✗ means not done.
+6. **Prove.** `python -I _tools/verify.py` passes (its check `TREE` validates `_meta/projects.md`; in an OS, `python -I _tools/cascade.py` also confirms each repo below names this one in "Reports to:") and `python -I _tools/brief.py .` no longer says `Setup pending`. After the push, the PR shows the CI mark (✓); a ✗ means not done.
 7. **Record.** Add `- YYYY-MM-DD [<repo tag>] Project set up with base-kit-os (version N) — serves <G>` to `memory/decisions.md`, commit on a branch and open a PR. Merging is the owner's call.
 
 ## Output

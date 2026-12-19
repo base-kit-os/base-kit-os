@@ -2,6 +2,15 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 16 — 2026-12-19
+- More of the tree is checked and walked by code, so every model gets the same answer:
+- `_tools/tree.py` (new): the one reader of `_meta/projects.md` ("Reports to:", rows, `Status`, Client OS rows). `report.py` now uses it.
+- Check `TREE` in `checks.py` (runs in `verify.py` and CI): one "Reports to:" line (an old "Main repo:" fails), a header and the same number of cells per row, no repo twice or equal to the repo above, `Status` only `active` or `inactive`, Client OS rows only in the personal OS, and no client's project in the personal OS (a row from the same GitHub account as a Client OS row, other than this repo's own account).
+- `_tools/cascade.py` (new): "update the kit in all my projects" walks the tree through GitHub, level by level, skipping inactive repos and what is below them, and prints one table. It flags a project whose "Reports to:" does not name its OS, a default branch that is not `main` while a `main` exists (scheduled workflows would run the old branch), and repos it cannot reach. `--dispatch` starts `kit-update` in each active repo behind. `skills/kit-update.md` starts the cascade with it.
+- `_tools/review_inputs.py` (new): step 1 of the weekly review as one page: per active repo below, kit version, this week's report (status, pull request, comments, a client OS's pending summary), inbox lines, inbox pull requests and `inbox-YYYY-Www` branches with no pull request; plus inactive repos and `_candidates/`. `skills/weekly-review.md` starts with it.
+- Both scripts need the GitHub CLI (`gh`) signed in; without it, the skills still work by hand.
+- Existing projects: nothing by hand. If `TREE` fails after the update, fix `_meta/projects.md` as its message says.
+
 ## Version 15 — 2026-12-19
 - Linked projects can be **active or inactive**: `_meta/projects.md` gets a `Status` column (`active` / `inactive`; a row with no status counts as active). An inactive repo stays listed but is skipped by "update the kit in all my projects" (with everything below it), by the weekly review (inbox, report, kit version, priorities) and by the projects summary in `report.py`, so a cascade only touches the projects in use. Mark it `active` again and the next update brings it current.
 - `skills/kit-update.md`: the level check adds the `Status` column to an OS's table that lacks it (every row `active`) and asks the owner which are inactive; the cascade reports skipped repos as "skipped (inactive)".
