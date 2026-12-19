@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 15 — 2026-12-19
+- Linked projects can be **active or inactive**: `_meta/projects.md` gets a `Status` column (`active` / `inactive`; a row with no status counts as active). An inactive repo stays listed but is skipped by "update the kit in all my projects" (with everything below it), by the weekly review (inbox, report, kit version, priorities) and by the projects summary in `report.py`, so a cascade only touches the projects in use. Mark it `active` again and the next update brings it current.
+- `skills/kit-update.md`: the level check adds the `Status` column to an OS's table that lacks it (every row `active`) and asks the owner which are inactive; the cascade reports skipped repos as "skipped (inactive)".
+- Existing OS repos: nothing by hand; the kit update adds the column. Mark inactive projects there.
+
 ## Version 14 — 2026-12-19
 - Setting up and updating a repo now follow the reporting tree (project → its OS → personal OS) from the start.
 - `skills/project-setup.md`: a first question places the repo in the tree (personal OS, client OS, own project or client's project, and which repo it reports to). Then, by level: a project leaves its table empty and is **registered in the repo above** with its own pull request; a client's project never points at the personal OS (if the client has no OS yet, set that up first); a client OS lists only its client's projects, gets a weekly review that runs before the personal OS's (and the offer of a scheduled task for it), and appears in the personal OS as one row "Client OS: <client>".

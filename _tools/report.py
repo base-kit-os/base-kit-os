@@ -113,19 +113,22 @@ ROW = re.compile(r"^\|\s*`?([^`|\s]+/[^`|\s]+)`?\s*\|")
 
 
 def linked(root):
-    """From _meta/projects.md: (the repo this one reports to, or None at the top; the linked repos below it)."""
+    """From _meta/projects.md: (the repo this one reports to, or None at the top; the active linked repos below it)."""
     p = root / "_meta" / "projects.md"
     if not p.exists():
         return None, []
-    up, rows = None, []
+    up, rows, status = None, [], None
     for line in p.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip().lower() for c in line.strip().strip("|").split("|")]
+        if line.startswith("|") and "repo" in cells:  # header row: find the Status column, if any
+            status = cells.index("status") if "status" in cells else None
         if line.startswith(("Reports to:", "Main repo:")):
             value = line.split(":", 1)[1].strip()
             top = not value or value.lower().startswith(("none", "this repo", "[[pending"))
             up = None if top else value
         m = ROW.match(line)
-        if m:
-            rows.append(m.group(1))
+        if m and not (status is not None and len(cells) > status and cells[status].startswith("inactive")):
+            rows.append(m.group(1))  # inactive repos are skipped
     return up, rows
 
 
