@@ -2,6 +2,13 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 14 — 2026-12-19
+- Setting up and updating a repo now follow the reporting tree (project → its OS → personal OS) from the start.
+- `skills/project-setup.md`: a first question places the repo in the tree (personal OS, client OS, own project or client's project, and which repo it reports to). Then, by level: a project leaves its table empty and is **registered in the repo above** with its own pull request; a client's project never points at the personal OS (if the client has no OS yet, set that up first); a client OS lists only its client's projects, gets a weekly review that runs before the personal OS's (and the offer of a scheduled task for it), and appears in the personal OS as one row "Client OS: <client>".
+- Installer skill (`skill/base-kit-os/SKILL.md`): asks where the repo sits before installing, and registers it the same way.
+- `skills/kit-update.md`: a **level check** in every update (an old "Main repo:" line is renamed to "Reports to:" in the same pull request; a project in the wrong place is listed as an owner's step, never moved silently). "In all my projects" goes level by level: from the personal OS it reaches each client OS and, through it, that client's projects; from a client OS, only its projects. From a project, only that project.
+- Project instructions template: rule 8 names "actualiza el kit en todos mis proyectos" for an OS. Existing projects: nothing by hand beyond updating the Project instructions on claude.ai if you keep them.
+
 ## Version 13 — 2026-12-19
 - Reporting is now a tree of three levels: **project → its OS → the owner's personal OS**. A client's projects report to that client's OS, never to the personal OS, and each client OS sends the personal OS one summary a week. So people or agents working on a client's projects only need that client's OS, and the personal OS's review reads one summary per client instead of every project.
 - `_meta/projects.md` (seed): the "Main repo:" line becomes "Reports to:" (`none` in the personal OS). Each OS lists only the repos directly below it: the personal OS lists the owner's own projects and the OS of each client; a client OS lists its projects. Scripts and skills still read an old "Main repo:" line.
