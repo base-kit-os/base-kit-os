@@ -4,6 +4,7 @@ What changed in each kit version (`version:` in `kit/manifest.txt`). Projects re
 
 ## Version 19 — 2026-12-20
 - Installer skill (`skill/base-kit-os/SKILL.md`), for a brand-new repo: the owner is asked to create it with **Add a README** ticked, so `main` exists from the start. A new step 2, before the working branch, checks that the target has commits; if it has none, with the owner's okay it creates `main` with an empty first commit (or asks the owner to add a README on GitHub when the session may push only its own branch), and checks that `main` is the default branch. Without it, the agent's own branch became the default of an empty repo and the pull request had no `main` to target. Later steps are renumbered (Branch is now 3, Register 9).
+- `_tools/ask.py`, route "install the kit": a first call checks whether the target has `main`, and creating it in an empty repo is listed as a one-way door that needs the owner's okay.
 - Existing projects: nothing by hand.
 
 ## Version 18 — 2026-12-19
