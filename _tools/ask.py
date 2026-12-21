@@ -41,7 +41,7 @@ ROUTES = [
      "keywords": ["capture", "captura*", "anota*", "apunta*", "inbox", "idea", "para despues", "later",
                   "recuerda*", "remember", "pendiente"],
      "skill": "inbox/README.md", "first": ["python -I _tools/checks.py"],
-     "doors": [], "done": "The line is in `inbox/inbox.md` as `- YYYY-MM-DD [area] (type) ...`, check `INBOX` passes, "
+     "doors": [], "done": "The line is in `inbox/inbox.md` as `- YYYY-MM-DD [area] (type) ... — source`, recorded without asking, check `INBOX` passes, "
                          "and a pull request carries it (its link is in the reply)."},
     {"id": "review-work", "label": "Review my work",
      "keywords": ["review my work", "revisa mi trabajo", "revision independiente", "independent review",

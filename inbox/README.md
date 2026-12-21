@@ -18,18 +18,21 @@ One line per item, newest at the bottom:
 
 - `area`: an id from `categories.md`, or `?` when it is not clear yet.
 - `type`: `task` (something to do), `idea` (something to think about or try), `follow-up` (waiting on someone, or checking back).
-- `source` is optional: where it came from (a thread, a meeting, a pull request).
+- `source`: who raised it. `— <owner's name>` when the owner said it, `— agent: <name>` when an agent proposed it (the model or tool, e.g. `— agent: Claude`), `— weekly review YYYY-Www` for priorities the review sends. Add where, if useful (`— Ana, call with the supplier`).
 
-Example: `- 2026-12-16 [shop] (follow-up) Ask the supplier for the new price list — call on Monday`
+Examples:
+`- 2026-12-16 [shop] (follow-up) Ask the supplier for the new price list — Ana, call on Monday`
+`- 2026-12-16 [shop] (idea) Test a gift bundle for December — agent: Claude`
 
 `python -I _tools/checks.py` (check `INBOX`) verifies the line format and that the area exists in `categories.md`.
 
 ## Capturing (any agent, any tool)
 1. **Notice.** While working or talking with the owner, watch for an idea, task, commitment or "I should…" that will not be done in the current task.
-2. **Ask first, once.** At the end of your reply, list what you noticed, already classified as `[area] (type)`, and ask "Add to the inbox?". Never add without a yes. One question per reply, not one per item.
-3. **On yes, append** the lines to `inbox.md` on the branch you are already working on; with no task branch, use a branch named `inbox-YYYY-Www` (one per week, with your tool's branch prefix if it needs one). Never commit straight to `main`.
-4. **Capturing includes the pull request.** In the same step, push and make sure a pull request carries the lines: the task's own pull request, the week's open `inbox-YYYY-Www` pull request, or a new one. Give the owner its link in the same reply. Lines on a branch with no pull request are lost: the weekly review reads `main` and open pull requests, nothing else.
-5. The owner may also add lines by hand, from any device.
+2. **Record without asking.** Do not ask "Add to the inbox?": every idea, task or follow-up that the owner or an agent mentions and that is not done in this task is recorded, classified as `[area] (type)` and with its source. The owner sorts it in the weekly review.
+3. **Recorded, not executed.** What an agent proposes goes to the inbox as a line; it is not started, built or sent. Only the owner turns a line into work.
+4. **Append** the lines to `inbox.md` on the branch you are already working on; with no task branch, use a branch named `inbox-YYYY-Www` (one per week, with your tool's branch prefix if it needs one). Never commit straight to `main`.
+5. **Capturing includes the pull request.** In the same step, push and make sure a pull request carries the lines: the task's own pull request, the week's open `inbox-YYYY-Www` pull request, or a new one. At the end of the reply, list the lines you recorded and give the owner the pull request's link. Lines on a branch with no pull request are lost: the weekly review reads `main` and open pull requests, nothing else.
+6. The owner may also add lines by hand, from any device.
 
 Not for the inbox: work that was asked, tried and got stuck (`problems/`), decisions (`memory/decisions.md`), and anything sensitive (health, minors, account numbers): keep those out of the repo, as everywhere.
 
