@@ -105,5 +105,26 @@ code, out = run(ROOT, FakeGitHub(REPOS, broken=("acme/acme-os",)))
 case("an unreachable repo is named, not hidden", "not reached: no access (HTTP 403)" in out and code == 1, out)
 case("nothing below an unreachable OS is guessed", "acme/ads" not in out, out)
 
+case("a name off the convention gets a note, not an error",
+     "`ads-` repos report to `ads-os`" in run(ROOT, FakeGitHub(REPOS))[1] and run(ROOT, FakeGitHub(REPOS))[0] == 0)
+NAMED = projects("none", ("me/me-blog", "Blog", "active"), ("acme/acme-os", "Client OS: Acme", "active"))
+NAMED_REPOS = {
+    "me/me-blog": {".kit-lock": lock(5), "_meta/projects.md": projects("me/me-os")},
+    "acme/acme-os": {".kit-lock": lock(5), "_meta/projects.md": projects("me/me-os", ("acme/acme-shop", "Shop", "active"))},
+    "acme/acme-shop": {".kit-lock": lock(5), "_meta/projects.md": projects("acme/acme-os")},
+}
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp); (root / "_meta").mkdir()
+    (root / "_meta" / "projects.md").write_text(NAMED, encoding="utf-8")
+    (root / ".kit-lock").write_text(lock(5), encoding="utf-8")
+    out = io.StringIO()
+    with contextlib.redirect_stdout(out):
+        code = cascade.main(["cascade.py", "--repo", "me/me-os", "--kit-version", "5"], gh=FakeGitHub(NAMED_REPOS), root=root)
+    out = out.getvalue()
+case("a tree that follows the naming convention gets no note", "name:" not in out and code == 0, out)
+nn = cascade.tree.naming_note
+case("an OS under another OS gets a note", nn("acme/acme-os", "me/x-os", "me/me-os") is not None)
+case("the personal OS's own name is free for its OS rows", nn("acme/acme-os", "me/base", "me/base") is None)
+
 print(f"\n{sum(results)}/{len(results)} correct")
 sys.exit(0 if all(results) else 1)

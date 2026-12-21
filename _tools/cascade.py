@@ -5,7 +5,8 @@
 From this repo's _meta/projects.md it walks the reporting tree level by level (tree.py): every active repo
 below, and through each OS below, that OS's own active repos. For each repo it reads the kit version in its
 `.kit-lock` and its "Reports to:" line on GitHub, and prints one table: repo, the OS it is under, status,
-kit version, what to do. An inactive repo is skipped with everything below it.
+kit version, what to do. An inactive repo is skipped with everything below it. A repo whose name breaks the
+naming convention (`<prefix>-*` under `<prefix>-os`, every `-os` under the personal OS) gets a note, not an error.
 With --dispatch it starts the `kit-update` workflow of every active repo behind the kit (Actions › kit-update),
 which opens that repo's own pull request; nothing is merged. Without it, it only reads.
 
@@ -68,6 +69,9 @@ def walk(gh, root_repo, root_tree, root_kit, kit, dispatch=False):
                     row.update(action=f'its "Reports to:" says {up or "nothing"}, expected {parent}: fix it in that repo', ok=False)
                     continue
                 row["action"] = action(row["kit"], kit, "dispatch kit-update")
+                note = tree.naming_note(r["repo"], parent, root_repo)
+                if note:
+                    row["action"] += f"; {note} (rename, or keep it as an exception)"
                 if dispatch and row["kit"] != kit:
                     try:
                         gh.api(f"repos/{r['repo']}/actions/workflows/kit-update.yml/dispatches",
