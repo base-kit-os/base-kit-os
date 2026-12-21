@@ -4,7 +4,7 @@
 
 `skills/project-setup.md` asks the owner its questions once and writes the answers in `_meta/setup.md`
 (one `key: value` per line). This script checks them and replaces the matching `[[PENDING` placeholders in
-`AGENTS.md`, `_claude-project/INSTRUCTIONS.md` and the "Reports to:" line of `_meta/projects.md`.
+`AGENTS.md`, `_meta/project.md`, `_claude-project/INSTRUCTIONS.md` and the "Reports to:" line of `_meta/projects.md`.
 It never changes text that is already written, so running it twice changes nothing. An empty answer
 leaves its placeholder as it is. When `AGENTS.md` has no `[[PENDING` left, its "First session" line goes.
 Placing the repo above (its row in the OS it reports to), the repo map and `inbox/categories.md` stay
@@ -22,7 +22,7 @@ from pathlib import Path
 
 ANSWERS = Path("_meta/setup.md")
 KEYS = ("level", "reports_to", "owner", "project_name", "what", "serves", "files_language", "chat_language",
-        "repo", "claude_project", "one_way_doors", "folder", "rule")
+        "repo", "claude_project", "prioritize_with", "one_way_doors", "folder", "rule")
 REPEAT = ("folder", "rule")
 LEVELS = ("personal-os", "client-os", "project", "client-project")
 REPO = re.compile(r"^[\w.-]+/[\w.-]+$")
@@ -39,9 +39,8 @@ PLACES = [
     ("AGENTS.md", "- [[PENDING: rules specific to this project]]", "rule"),
     ("_claude-project/INSTRUCTIONS.md", "[[PENDING: Claude Project name]]", "claude_project"),
     ("_claude-project/INSTRUCTIONS.md", "[[PENDING: owner/repo]]", "repo"),
-    ("_claude-project/INSTRUCTIONS.md", "[[PENDING: chat language]]", "chat_language"),
-    ("_claude-project/INSTRUCTIONS.md", "[[PENDING: English or Spanish]]", "files_language"),
-    ("_claude-project/INSTRUCTIONS.md", "[[PENDING: e.g. deploy,\n   migration, sending to a client]]", "one_way_doors"),
+    ("_meta/project.md", "[[PENDING: chat language]]", "chat_language"),
+    ("_meta/project.md", "[[PENDING: the goals file to prioritize with (e.g. a TELOS), or none]]", "prioritize_with"),
 ]
 REPORTS_TO = re.compile(r"^Reports to: \[\[PENDING[^\n]*$", re.M)
 FIRST_SESSION = re.compile(r"^> \*\*First session:\*\*[^\n]*\n", re.M)

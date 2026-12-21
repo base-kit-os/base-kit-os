@@ -2,6 +2,13 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 21 — 2026-12-21
+- **One set of chat rules for every project.** `INSTRUCTIONS.md` (new, owned: "update the kit" refreshes it) holds the rules every chat session follows, which each project used to repeat as numbered rules in its Project instructions: read `AGENTS.md`, `METHOD.md` and `_meta/project.md`; chat language; priorities from a goals file; the repo as source of truth (fresh clone, complete content with path, `memory/decisions.md`); one-way doors; red CI is not done; ideas to the inbox without asking; "actualiza el kit", "menú" and `ask.py`. A new rule is written once here and reaches every project.
+- `_meta/project.md` (new seed, the project owns it, "update the kit" never touches it): what is particular to the repo for chat sessions: chat language, the goals file to prioritize with, and its own rules, each with a name instead of a number. Files language, one-way doors and project rules stay in `AGENTS.md`, their one home.
+- The Project instructions template (`_claude-project/INSTRUCTIONS.md`) is now three lines, the same in every project except the repo name: which repo to clone and "Before answering, read and follow INSTRUCTIONS.md at the root of the repo".
+- `setup.py` writes `chat_language` and the new `prioritize_with` answer into `_meta/project.md`; files language and one-way doors only into `AGENTS.md`. `AGENTS.md` template: rows for `INSTRUCTIONS.md` and `_meta/project.md`; the chat language points to `_meta/project.md`.
+- Existing projects, once: (1) fill `_meta/project.md` from the old Project instructions: chat language, goals file, and each rule that is neither in `INSTRUCTIONS.md` nor in `AGENTS.md`, with a name; (2) replace the block in `_claude-project/INSTRUCTIONS.md` with the three-line block of the template; (3) paste that block into the Project instructions on claude.ai. The numbered rules 1–10 are now in `INSTRUCTIONS.md`.
+
 ## Version 20 — 2026-12-21
 - Inbox capture **without asking**: every idea, task or follow-up that the owner or an agent mentions and that is not done in the current task is recorded in `inbox/inbox.md` with no "Add to the inbox?" question, on a branch with its pull request, and the reply lists the lines and gives the link. What an agent proposes is recorded, not executed: only the owner turns a line into work, in the weekly review. `METHOD.md` step 7 and `inbox/README.md` ("Capturing") say so.
 - Inbox lines name their **source**: `— <owner's name>`, `— agent: <name>` or `— weekly review YYYY-Www` (`inbox/README.md`, "Format"). The `INBOX` check does not require it yet, so older lines still pass.
