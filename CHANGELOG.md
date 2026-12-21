@@ -3,7 +3,7 @@
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
 ## Version 22 — 2026-12-21
-- **Names say where a repo reports** (`reports/README.md`, "Names"): an OS ends in `-os`; a project starts with its OS's prefix (`acme-shop` → `acme-os`); the personal OS gathers every `-os` repo, and when it uses a prefix (`me-os`) the owner's own projects carry it too. `_meta/projects.md` is still the source the scripts read; a repo that cannot follow the convention stays as an exception the owner decides.
+- **Names say where a repo reports** (`reports/README.md`, "Names"): an OS ends in `-os`; a project starts with its OS's prefix (`acme-shop` → `acme-os`); the personal OS gathers every `-os` repo, and when it uses a prefix (`me-os`) the owner's own projects carry it too. The Claude Project on a repo carries the repo's name. `_meta/projects.md` is still the source the scripts read; a repo that cannot follow the convention stays as an exception the owner decides.
 - `tree.py`: `naming_note()`. `cascade.py` adds a note (not an error) to every repo whose name breaks the convention. `skills/project-setup.md` proposes the OS from the name first.
 - Existing projects: nothing by hand. Renaming a repo to follow the convention is the owner's call.
 
