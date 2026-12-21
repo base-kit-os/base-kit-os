@@ -35,7 +35,7 @@ def run(root, *args):
 
 ROOT = HERE.parent
 SRC = ROOT / "kit" / "_templates"
-FILES = ("AGENTS.md", "_claude-project/INSTRUCTIONS.md", "_meta/projects.md", "_meta/setup.md")
+FILES = ("AGENTS.md", "_claude-project/INSTRUCTIONS.md", "_meta/project.md", "_meta/projects.md", "_meta/setup.md")
 ANSWERS = """level: client-project
 reports_to: acme/acme-os
 owner: Ana Pérez, founder, Lima
@@ -46,6 +46,7 @@ files_language: English
 chat_language: Spanish
 repo: acme/acme-shop
 claude_project: Acme shop
+prioritize_with: none
 one_way_doors: publish products, send campaigns
 folder: `stages/` | Listing pipeline | New product
 folder: `input/` | Source notes | When a stage names one
@@ -87,8 +88,11 @@ with tempfile.TemporaryDirectory() as tmp:
          and "| `stages/` | Listing pipeline | New product |" in agents and "- Prices only from the store." in agents, out)
     case("AGENTS.md has nothing pending and loses the first-session line",
          "[[PENDING" not in agents and "First session" not in agents, agents[:400])
-    case("fills the Project instructions, keeps the unanswered chat language pending",
-         "acme/acme-shop" in instr and "publish products, send campaigns" in instr and "[[PENDING: chat language]]" in instr, instr[:600])
+    particulars = (root / "_meta/project.md").read_text(encoding="utf-8")
+    case("fills the Project instructions with the repo, and nothing else is in them",
+         "acme/acme-shop" in instr and "Acme shop" in instr and "[[PENDING" not in instr and "publish products" not in instr, instr[:600])
+    case("fills _meta/project.md, keeps the unanswered chat language pending",
+         "## Prioritize with\nnone" in particulars and "[[PENDING: chat language]]" in particulars, particulars)
     case("writes Reports to in _meta/projects.md", "Reports to: acme/acme-os" in projects)
     case("a second run changes nothing", run(root)[1].startswith("nothing to fill")
          and (root / "AGENTS.md").read_text(encoding="utf-8") == agents)

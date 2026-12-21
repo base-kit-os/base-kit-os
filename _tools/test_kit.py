@@ -80,7 +80,7 @@ with tempfile.TemporaryDirectory() as tmp:
     code, out = tool(project, "brief.py", ".")
     case("installed repo: brief tags it with the repo name", "acme-app" in out, out)
     case("fresh install: brief says setup pending", "Setup pending" in out and "project-setup.md" in out, out)
-    case("fresh install: Project instructions and repo map present", (project / "_claude-project" / "INSTRUCTIONS.md").exists() and "```mermaid" in (project / "_meta" / "repo-map.md").read_text(encoding="utf-8"))
+    case("fresh install: Project instructions and repo map present", (project / "_claude-project" / "INSTRUCTIONS.md").exists() and (project / "INSTRUCTIONS.md").exists() and (project / "_meta" / "project.md").exists() and "```mermaid" in (project / "_meta" / "repo-map.md").read_text(encoding="utf-8"))
 
     # Refresh: an untouched owned file that is out of date gets updated
     target = project / "skills" / "walk-test.md"

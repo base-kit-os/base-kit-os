@@ -11,6 +11,7 @@ A kit that turns any git repo into a place where AI agents work under one method
 |---|---|
 | `METHOD.md` | Principles, the work cycle, naming, hard rules, five safety rules and a table of one-way and two-way doors (what an agent may do alone, what the owner approves) |
 | `AGENTS.md` | The project's own map: who the owner is, what the project is, its folders and its one-way doors. Filled in during the first session |
+| `INSTRUCTIONS.md` | The rules every chat session follows (Claude Project or another chat tool), the same in every project: the Project instructions only name the repo and say "read and follow INSTRUCTIONS.md", so a new rule is written once here and reaches every project with the kit update |
 | `_guardrails/` | A hook for Claude Code that blocks secrets, risky deletes, force pushes and unknown network calls |
 | `_tools/` | `verify.py` (every check and test in one command), `brief.py` (where we are, in one screen), `checks.py`, `links.py`, `recall.py`, `report.py` (the weekly report) |
 | `.github/workflows/` | CI that runs `verify.py` on every pull request (merge only on ✓), a weekly kit update that opens a pull request when this repo improves, and a weekly report pull request for the OS this repo reports to |
@@ -18,7 +19,7 @@ A kit that turns any git repo into a place where AI agents work under one method
 | `reports/` | One report a week (`YYYY-Www.md`): facts from git and the repo, plus 2–4 questions the responsible person answers. Reporting is a tree: a project reports to its OS (a client's project to that client's OS), and a client OS sends the owner's personal OS one summary of its projects. Each OS reads the reports below it in its weekly review and sends priorities back (`reports/README.md`) |
 | `inbox/` | Ideas, tasks and follow-ups that come up and are not done now: agents notice them, classify them and record them without asking (with a pull request; what an agent proposes is recorded, not executed); a weekly review routes each one (`skills/weekly-review.md`) |
 | `skills/` | Method skills: setup, independent review, use it like a user, check against done criteria, walk test, extract practices (skills and methods worth keeping from a project's past work), task menu (say "menu" and tap a frequent task instead of typing it) |
-| `_claude-project/`, `_meta/` | The text for a Claude Project's instructions, the repo map, the repo's own rules, which repo this one reports to and, in an OS, the repos directly below it that its weekly review covers |
+| `_claude-project/`, `_meta/` | The three lines to paste in a Claude Project's instructions, the repo's particulars for chat sessions (`_meta/project.md`: chat language, goals file, its own named rules), the repo map, the repo's own rules, which repo this one reports to and, in an OS, the repos directly below it that its weekly review covers |
 
 The kit never touches your code and never imposes folders beyond these.
 
@@ -80,6 +81,7 @@ Un kit que convierte cualquier repositorio git en un lugar donde los agentes de 
 |---|---|
 | `METHOD.md` | Principios, el ciclo de trabajo, convenciones de nombres, reglas duras, cinco reglas de seguridad y una tabla de puertas de una y dos vías (qué puede hacer un agente solo y qué aprueba el dueño) |
 | `AGENTS.md` | El mapa propio del proyecto: quién es el dueño, qué es el proyecto, sus carpetas y sus puertas de una vía. Se llena en la primera sesión |
+| `INSTRUCTIONS.md` | Las reglas que sigue toda sesión de chat (Project de Claude u otra herramienta), iguales en todos los proyectos: las instrucciones del Project solo nombran el repo y dicen "lee y sigue INSTRUCTIONS.md", así una regla nueva se escribe una vez aquí y llega a cada proyecto con la actualización del kit |
 | `_guardrails/` | Un hook para Claude Code que bloquea secretos, borrados riesgosos, force push y llamadas de red desconocidas |
 | `_tools/` | `verify.py` (todos los checks y tests en un comando), `brief.py` (dónde estamos, en una pantalla), `checks.py`, `links.py`, `recall.py`, `report.py` (el informe semanal) |
 | `.github/workflows/` | CI que corre `verify.py` en cada pull request (se fusiona solo con ✓) , una actualización semanal del kit que abre un pull request cuando este repo mejora y un pull request semanal con el informe para el OS al que reporta este repo |
@@ -87,7 +89,7 @@ Un kit que convierte cualquier repositorio git en un lugar donde los agentes de 
 | `reports/` | Un informe por semana (`YYYY-Www.md`): hechos sacados de git y del repo, más 2–4 preguntas que responde la persona responsable. Los informes forman un árbol: un proyecto reporta a su OS (el proyecto de un cliente, al OS de ese cliente) y el OS de cada cliente envía al OS personal del dueño un solo resumen de sus proyectos. Cada OS lee los informes de abajo en su revisión semanal y devuelve las prioridades (`reports/README.md`) |
 | `inbox/` | Ideas, tareas y seguimientos que surgen y no se hacen ahora: los agentes los detectan, los clasifican y los registran sin preguntar (con un pull request; lo que propone un agente se registra, no se ejecuta); una revisión semanal da destino a cada uno (`skills/weekly-review.md`) |
 | `skills/` | Skills del método: configuración, revisión independiente, usarlo como el usuario, verificar contra los criterios de terminado, walk test, extraer prácticas (skills y metodologías que vale la pena guardar del trabajo de un proyecto), menú de tareas (di "menú" y toca una tarea frecuente en vez de escribirla) |
-| `_claude-project/`, `_meta/` | El texto para las instrucciones de un Project de Claude, el mapa del repo, las reglas propias del repo a qué repo reporta este y, en un OS, los repos directamente debajo que cubre su revisión semanal |
+| `_claude-project/`, `_meta/` | Las tres líneas para pegar en las instrucciones de un Project de Claude, lo particular del repo para las sesiones de chat (`_meta/project.md`: idioma del chat, archivo de metas, sus reglas propias con nombre), el mapa del repo, las reglas propias del repo a qué repo reporta este y, en un OS, los repos directamente debajo que cubre su revisión semanal |
 
 El kit nunca toca tu código ni impone carpetas aparte de estas.
 
