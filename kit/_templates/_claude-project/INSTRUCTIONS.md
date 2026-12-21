@@ -25,6 +25,11 @@ which every task clones from GitHub.
    repo and every active repo in _meta/projects.md, level by level.
 9. When I say "menú" (or "menu"), follow skills/task-menu.md: show my
    frequent tasks as options to tap, then do the one I pick.
+10. Ideas: every idea, task or follow-up that I or an AI agent mention and
+    that is not done in this task is recorded without asking me in
+    inbox/inbox.md (format of inbox/README.md, with the source: — my name
+    or — agent: <name>), on a branch with its pull request, and you give me
+    the link. What an agent proposes is recorded, not executed.
 ```
 
 ## Maintenance
