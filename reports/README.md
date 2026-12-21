@@ -13,6 +13,13 @@ owner's personal OS          reports to none; reads its own projects' reports an
     └── client project
 ```
 
+### Names
+Names say where a repo reports, so a person or an agent knows it without opening `_meta/projects.md`:
+- An OS ends in **`-os`**: `<prefix>-os` (for example `acme-os` for the client Acme, or `home-os` for an area of the owner's life).
+- A project starts with its OS's prefix: `acme-shop` and `acme-ads` report to `acme-os`.
+- The **personal OS** gathers every `-os` repo. Its own name is the owner's choice; when it uses a prefix (`me-os`), the owner's own projects carry it too (`me-blog` reports to `me-os`).
+- A repo that cannot follow it stays as it is, as an exception the owner decides: `_meta/projects.md` is still what the scripts read. `cascade.py` notes every repo whose name breaks the convention, and `skills/project-setup.md` proposes the OS from the prefix.
+
 A client OS's report has a `## Projects summary` section (`report.py` adds it when the repo reports up and lists projects below it). The client OS's own weekly review writes it, 3 to 5 lines for all its projects, before the personal OS's review; the report cannot be final while it still holds the placeholder (check `REPORT`).
 
 ## The weekly cycle

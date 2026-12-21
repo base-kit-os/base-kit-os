@@ -131,6 +131,24 @@ def kit_version_text(text):
     return int(m.group(1)) if m else None
 
 
+def name_of(repo):
+    return (repo or "").split("/")[-1].lower()
+
+
+def naming_note(repo, parent, root):
+    """The naming convention (reports/README.md, "Names"), or None when the repo follows it.
+    `<prefix>-os` is an OS and reports to the personal OS (the root); `<prefix>-<anything>` reports to `<prefix>-os`.
+    The personal OS's own name is free. A note, never an error: renaming a repo is the owner's call."""
+    name, up = name_of(repo), name_of(parent)
+    if name.endswith("-os"):
+        return None if parent == root else f"an OS (`-os`) reports to the personal OS, not to {up}"
+    prefix = name.split("-", 1)[0] if "-" in name else name
+    want = f"{prefix}-os"
+    if up == want or (parent == root and name_of(root) == want):
+        return None
+    return f"name: `{prefix}-` repos report to `{want}` (it reports to {up or 'this repo'})"
+
+
 class Unreachable(Exception):
     pass
 

@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 22 — 2026-12-21
+- **Names say where a repo reports** (`reports/README.md`, "Names"): an OS ends in `-os`; a project starts with its OS's prefix (`acme-shop` → `acme-os`); the personal OS gathers every `-os` repo, and when it uses a prefix (`me-os`) the owner's own projects carry it too. `_meta/projects.md` is still the source the scripts read; a repo that cannot follow the convention stays as an exception the owner decides.
+- `tree.py`: `naming_note()`. `cascade.py` adds a note (not an error) to every repo whose name breaks the convention. `skills/project-setup.md` proposes the OS from the name first.
+- Existing projects: nothing by hand. Renaming a repo to follow the convention is the owner's call.
+
 ## Version 21 — 2026-12-21
 - **One set of chat rules for every project.** `INSTRUCTIONS.md` (new, owned: "update the kit" refreshes it) holds the rules every chat session follows, which each project used to repeat as numbered rules in its Project instructions: read `AGENTS.md`, `METHOD.md` and `_meta/project.md`; chat language; priorities from a goals file; the repo as source of truth (fresh clone, complete content with path, `memory/decisions.md`); one-way doors; red CI is not done; ideas to the inbox without asking; "actualiza el kit", "menú" and `ask.py`. A new rule is written once here and reaches every project.
 - `_meta/project.md` (new seed, the project owns it, "update the kit" never touches it): what is particular to the repo for chat sessions: chat language, the goals file to prioritize with, and its own rules, each with a name instead of a number. Files language, one-way doors and project rules stay in `AGENTS.md`, their one home.
