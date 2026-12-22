@@ -155,6 +155,31 @@ def inbox():
                 yield p, n, f'area "{m.group(1)}" is not in inbox/categories.md'
 
 
+PURPOSE_FROM = re.compile(r"^Purpose required from: (\d{4}-\d{2}-\d{2})\s*$", re.M)
+PURPOSE = re.compile(r" → (\?|[A-Z]\d*)(?= — |$)")
+TELOS_ID = re.compile(r"^(?:- |\| )?`?([MV]|[GOS]\d+)\b`?(?= [|(—])", re.M)
+
+
+def purpose():
+    """Only when _meta/project.md says "Purpose required from: YYYY-MM-DD": each inbox.md line from that date on
+    has "→ <id>" (or "→ ?"), and the id exists in this repo's TELOS.md, if it has one (inbox/README.md, "Purpose")."""
+    conf, p, telos = ROOT / "_meta" / "project.md", ROOT / "inbox" / "inbox.md", ROOT / "TELOS.md"
+    if not (conf.exists() and p.exists()):
+        return
+    since = PURPOSE_FROM.search(conf.read_text(encoding="utf-8"))
+    if not since:
+        return
+    ids = set(TELOS_ID.findall(telos.read_text(encoding="utf-8"))) if telos.exists() else None
+    for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.startswith("- ") or line[2:12] < since.group(1):
+            continue
+        found = PURPOSE.findall(line)
+        if not found:
+            yield p, n, 'inbox line has no purpose: add "→ <id of the goals file>" before the source, or "→ ?"'
+        elif ids is not None and found[-1] != "?" and found[-1] not in ids:
+            yield p, n, f'purpose "{found[-1]}" is not in TELOS.md'
+
+
 REPORT_NAME = re.compile(r"^\d{4}-W\d{2}\.md$")
 
 
@@ -254,6 +279,7 @@ CHECKS = {
     "SKILL": skills_lean,
     "PROBLEM": problems,
     "INBOX": inbox,
+    "PURPOSE": purpose,
     "REPORT": reports,
     "MEMORY": memory_files,
     "TREE": tree,
