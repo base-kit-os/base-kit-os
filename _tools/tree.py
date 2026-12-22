@@ -153,11 +153,25 @@ class Unreachable(Exception):
     pass
 
 
+def public_text(repo, path, ref=None):
+    """A file of a public repo, read without signing in."""
+    from urllib.request import urlopen
+    try:
+        with urlopen(f"https://raw.githubusercontent.com/{repo}/{ref or 'main'}/{path}", timeout=30) as r:
+            return r.read().decode("utf-8")
+    except OSError as e:
+        raise Unreachable(f"{repo}: {e}")
+
+
 def current_kit(gh):
     """The kit version on base-kit-os (BASE_KIT_REPO, BASE_KIT_REF), from `version:` in kit/manifest.txt."""
     import os
     repo = os.environ.get("BASE_KIT_REPO", "base-kit-os/base-kit-os")
-    text = gh.text(repo, "kit/manifest.txt", os.environ.get("BASE_KIT_REF") or None)
+    ref = os.environ.get("BASE_KIT_REF") or None
+    try:
+        text = gh.text(repo, "kit/manifest.txt", ref)
+    except Unreachable:  # signed in, but only to the owner's own repos: the kit is public, so read it without an account
+        text = public_text(repo, "kit/manifest.txt", ref)
     m = re.search(r"^version:\s*(\d+)", text or "", re.M)
     if not m:
         raise Unreachable(f"no version in {repo} kit/manifest.txt")
