@@ -2,6 +2,13 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 23 — 2026-12-22
+- **Two kinds of OS, personal and business** (`_meta/projects.md` seed, `reports/README.md`): a personal OS follows a person's goals; a business OS (what the tree calls client OS) runs one business, with a mission kept by routines and processes and a vision reached with projects.
+- `_templates/business-telos.md` (new): the `TELOS.md` of a business OS: mission, vision, goals, balanced scorecard, SWOT, risks and projects, each with an id. `skills/project-setup.md` copies it when setting one up.
+- **Every task has a purpose** (`INSTRUCTIONS.md`, `METHOD.md`, `inbox/README.md`): whatever creates a task names the id it serves, written `→ O1` before the source in the inbox, or `→ ?` until the weekly review settles it (`skills/weekly-review.md`).
+- Check `PURPOSE` in `checks.py`: off until `_meta/project.md` says `Purpose required from: YYYY-MM-DD`, so no existing inbox breaks.
+- Existing projects, once: in a business OS, complete `TELOS.md` with the parts of the template it lacks; in any repo that wants the rule enforced, add the `Purpose required from:` line.
+
 ## Version 22 — 2026-12-21
 - **Names say where a repo reports** (`reports/README.md`, "Names"): an OS ends in `-os`; a project starts with its OS's prefix (`acme-shop` → `acme-os`); the personal OS gathers every `-os` repo, and when it uses a prefix (`me-os`) the owner's own projects carry it too. The Claude Project on a repo carries the repo's name. `_meta/projects.md` is still the source the scripts read; a repo that cannot follow the convention stays as an exception the owner decides.
 - `tree.py`: `naming_note()`. `cascade.py` adds a note (not an error) to every repo whose name breaks the convention. `skills/project-setup.md` proposes the OS from the name first.

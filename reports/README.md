@@ -13,6 +13,8 @@ owner's personal OS          reports to none; reads its own projects' reports an
     └── client project
 ```
 
+A client OS is a **business OS**: the OS of one business, with a mission, a vision and a scorecard (`_templates/business-telos.md`). A business of the owner's own can have one too. A personal OS follows a person's goals instead.
+
 ### Names
 Names say where a repo reports, so a person or an agent knows it without opening `_meta/projects.md`:
 - An OS ends in **`-os`**: `<prefix>-os` (for example `acme-os` for the client Acme, or `home-os` for an area of the owner's life).

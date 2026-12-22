@@ -14,7 +14,14 @@
 Answer in the chat language named in `_meta/project.md` (if none, in the language the owner writes in). The repo's files keep the language `AGENTS.md` names.
 
 ## Priorities
-If `_meta/project.md` names a goals file (a TELOS), use it to prioritize. If a task connects to no goal, say so. If it clashes with what the owner said they will not do, point it out before continuing.
+If `_meta/project.md` names a goals file (a TELOS), use it to prioritize. If a task connects to no goal, say so.
+
+**Every task has a purpose.** Whatever creates tasks (a chat, an agent, a plan, a list) names what each one serves, with an id of the goals file:
+- **Business OS** (the OS of one business, and the projects that report to it): the mission `M` for routines and processes, the vision `V` for change, or better the exact goal `G`, objective `O` or project `S`. A project that reports to a business OS uses the ids of that OS's `TELOS.md`.
+- **Personal OS** (and the owner's own projects): a goal `G` of the owner's TELOS.
+- **Nothing fits:** say so and ask the owner what it is for before starting. Captured lines are never lost for lack of a purpose: they carry `→ ?` until the weekly review.
+
+If a task clashes with what the owner said they will not do, point it out before continuing.
 
 ## The repo is the source of truth
 - Every task clones the up-to-date repo from GitHub. If you work on a copy that does not come from a fresh clone and a file looks outdated, say so.
