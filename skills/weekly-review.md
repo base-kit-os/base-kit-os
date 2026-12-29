@@ -25,7 +25,7 @@ On the day and time in `inbox/categories.md` (a scheduled task can start it), or
    | Destination | When |
    |---|---|
    | done / drop | takes under 2 minutes, already done, or no longer matters |
-   | task where it is handled | the "Where it is handled" column of `categories.md` (a stage, another repo, the owner's own reminders) |
+   | task where it is handled | the "Where it is handled" column of `categories.md` (a stage, another repo, the owner's own reminders); in a repo that keeps its tasks as GitHub issues, an issue made with `skills/tasks-in-github.md` |
    | `someday.md` | outside the current focus, or serves no goal: say so explicitly |
    | `problems/` | it was already tried and got stuck (format in its README) |
    | decision | propose the line for `memory/decisions.md` |

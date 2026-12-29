@@ -67,6 +67,7 @@ with tempfile.TemporaryDirectory() as tmp:
     case("kit-update skill travels, indexed, and METHOD.md names its trigger", "skills/kit-update.md" in lock and "`kit-update.md`" in (project / "skills" / "README.md").read_text(encoding="utf-8") and "update the kit" in method)
     case("extract-practices skill travels and is indexed", "skills/extract-practices.md" in lock and "`extract-practices.md`" in (project / "skills" / "README.md").read_text(encoding="utf-8"))
     case("task-menu skill travels, indexed, METHOD.md names its trigger, tasks list seeded", "skills/task-menu.md" in lock and "`task-menu.md`" in (project / "skills" / "README.md").read_text(encoding="utf-8") and "skills/task-menu.md" in method and (project / "_meta" / "tasks.md").exists() and "_meta/tasks.md" not in lock)
+    case("tasks-in-github skill travels with its script and test, and is indexed", all(f in lock for f in ("skills/tasks-in-github.md", "_tools/tasks.py", "_tools/test_tasks.py")) and "`tasks-in-github.md`" in (project / "skills" / "README.md").read_text(encoding="utf-8"))
     case("lock lists owned files, not seeds", "_tools/checks.py" in lock and "memory/decisions.md" not in lock)
 
     for script, args in (("checks.py", ()), ("links.py", ()), ("test_checks.py", ()), ("test_brief.py", ()), ("test_recall.py", ()), ("brief.py", (".",))):

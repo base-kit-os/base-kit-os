@@ -17,6 +17,7 @@ Shows the owner the tasks they ask for again and again as a menu they tap, so th
 | Day to day | Prove it | Run `python -I _tools/verify.py` and report what failed, if anything |
 | Day to day | Capture an idea | Ask what the idea is, classify it and add it as `inbox/README.md` says |
 | Day to day | Review my work | Apply `skills/independent-review.md` to the last piece of work |
+| Day to day | Open tasks | Run `python -I _tools/tasks.py list` and offer what to do next, as `skills/tasks-in-github.md` says; if the repo does not use it yet, offer to set it up |
 | Weekly | Weekly review | Apply `skills/weekly-review.md` |
 | Weekly | Answer the report | Open this week's `reports/` pull request and help answer its questions |
 | Weekly | Extract practices | Apply `skills/extract-practices.md` |

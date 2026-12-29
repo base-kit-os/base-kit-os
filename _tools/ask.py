@@ -43,6 +43,13 @@ ROUTES = [
      "skill": "inbox/README.md", "first": ["python -I _tools/checks.py"],
      "doors": [], "done": "The line is in `inbox/inbox.md` as `- YYYY-MM-DD [area] (type) ... — source`, recorded without asking, check `INBOX` passes, "
                          "and a pull request carries it (its link is in the reply)."},
+    {"id": "tasks", "label": "Open tasks",
+     "keywords": ["open tasks", "task list", "new task", "tareas abiertas", "tareas pendientes", "lista de tareas",
+                  "crea* tarea", "nueva tarea", "programa* tarea", "cierra* tarea", "tareas en github", "tasks in github"],
+     "skill": "skills/tasks-in-github.md", "first": ["python -I _tools/tasks.py list"],
+     "doors": ["Moving the inbox to issues needs the owner's yes to the list `from-inbox` shows.",
+               "Dropping a task is the owner's decision."],
+     "done": "The list was read from GitHub in this session, and each task created or changed was given with its link."},
     {"id": "review-work", "label": "Review my work",
      "keywords": ["review my work", "revisa mi trabajo", "revision independiente", "independent review",
                   "segunda opinion", "second opinion"],
