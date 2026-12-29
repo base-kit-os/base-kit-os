@@ -1,7 +1,7 @@
 # base-kit-os manifest: the files every project repo gets. Read by _tools/kit.py.
 # owned <path> [< source]  copied from this repo (from <source> if given); `update` refreshes it unless edited in the project
 # seed  <path>             copied once from kit/_templates/<path> if missing; then the project owns it
-version: 24
+version: 25
 
 owned  METHOD.md
 owned  INSTRUCTIONS.md
@@ -35,6 +35,8 @@ owned  _tools/review_inputs.py
 owned  _tools/test_review_inputs.py
 owned  _tools/ask.py
 owned  _tools/test_ask.py
+owned  _tools/tasks.py
+owned  _tools/test_tasks.py
 owned  _tools/setup.py
 owned  _tools/test_setup.py
 owned  _tools/report.py
@@ -64,6 +66,7 @@ owned  skills/weekly-review.md
 owned  skills/kit-update.md
 owned  skills/extract-practices.md
 owned  skills/task-menu.md
+owned  skills/tasks-in-github.md
 seed   _meta/repo-map.md
 seed   _meta/projects.md
 seed   _meta/tasks.md

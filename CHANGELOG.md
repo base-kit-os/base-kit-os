@@ -2,6 +2,12 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 25 — 2026-12-29
+- **Tasks as GitHub issues, optional** (`skills/tasks-in-github.md`, `_tools/tasks.py`, new): one issue per task in the repo it belongs to, with labels for area and stage and an explanation (what it is, why it matters, how it is today, done when, links) that `tasks.py add` requires. The inbox stays as the way in: a line leaves it when its issue exists.
+- `tasks.py` lists, creates, schedules, closes, asks the owner (`wait`) and reads the answer (`resume`), and moves the inbox with a plan the owner sees first (`from-inbox`). Cards in English or Spanish. `test_tasks.py` proves it with GitHub simulated.
+- `ask.py` and the task menu get "Open tasks"; `skills/weekly-review.md` names the issue as a destination.
+- Existing projects: nothing changes until the owner asks to keep tasks this way; then follow "Set up a repo" in the skill. Only in private repos. A repo that already had its own copy of these files sees them as a conflict: compare them and keep the kit's.
+
 ## Version 24 — 2026-12-29
 - Fix: `kit-update.yml` failed with `stale info` whenever its pull request for the same kit version was still open from an earlier run (for example, one by hand in the morning and the scheduled one in the afternoon). It now refreshes that branch, pushes nothing if the update is already there, and leaves the branch alone if its last commit is not the workflow's own. `test_kit.py` runs that step against a local remote.
 - `kit-update.yml` says what to do when a kit version changes files in `.github/workflows/`, which GitHub does not let the workflow push.
