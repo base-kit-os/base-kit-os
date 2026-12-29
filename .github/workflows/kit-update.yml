@@ -57,12 +57,27 @@ jobs:
           fi
           version=$(grep -m1 '^version:' "$RUNNER_TEMP/kit/kit/manifest.txt" | cut -d: -f2 | tr -d ' ')
           branch="kit-update/v$version"
+          bot="41898282+github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.email "$bot"
+          # An earlier run may have pushed this branch already. If somebody else committed on it since, leave it alone.
+          remote=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+          if [ -n "$remote" ]; then
+            git fetch -q --depth 1 origin "$remote"
+            if [ "$(git log -1 --format=%ae "$remote")" != "$bot" ]; then
+              echo "::notice::Branch $branch has commits that are not from this workflow: left as it is."; exit 0
+            fi
+          fi
+          workflows=$(git status --porcelain .github/workflows/)
           git checkout -B "$branch"
           git add -A
           git commit -q -m "Update base-kit-os to kit version $version"
-          git push --force-with-lease origin "$branch"
+          if [ -n "$remote" ] && git diff --quiet "$remote" HEAD; then
+            echo "Branch $branch already has this update."
+          elif ! git push --force-with-lease="refs/heads/$branch:$remote" origin "$branch"; then
+            [ -z "$workflows" ] || echo "::error::This kit version changes files in .github/workflows/, which GitHub does not let this workflow push. Tell your agent 'update the kit' to get the pull request."
+            exit 1
+          fi
           verdict="✓ verify.py passed"; [ "$VERIFY_CODE" = "0" ] || verdict="✗ verify.py FAILED — not done, see below"
           conflicts="none"; [ "$KIT_CODE" = "0" ] || conflicts="yes — see CONFLICT lines; merge them by hand"
           {

@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 24 — 2026-12-29
+- Fix: `kit-update.yml` failed with `stale info` whenever its pull request for the same kit version was still open from an earlier run (for example, one by hand in the morning and the scheduled one in the afternoon). It now refreshes that branch, pushes nothing if the update is already there, and leaves the branch alone if its last commit is not the workflow's own. `test_kit.py` runs that step against a local remote.
+- `kit-update.yml` says what to do when a kit version changes files in `.github/workflows/`, which GitHub does not let the workflow push.
+- Existing projects, once: this version changes a workflow file, so the Monday run cannot deliver it. Tell your agent "update the kit" (in an OS, "update the kit in all my projects").
+
 ## Version 23 — 2026-12-22
 - **Two kinds of OS, personal and business** (`_meta/projects.md` seed, `reports/README.md`): a personal OS follows a person's goals; a business OS (what the tree calls client OS) runs one business, with a mission kept by routines and processes and a vision reached with projects.
 - `_templates/business-telos.md` (new): the `TELOS.md` of a business OS: mission, vision, goals, balanced scorecard, SWOT, risks and projects, each with an id. `skills/project-setup.md` copies it when setting one up.
