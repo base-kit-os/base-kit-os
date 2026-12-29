@@ -7,9 +7,12 @@ Works in throwaway project folders in a temp directory; this repo is not touched
 """
 import hashlib
 import importlib.util
+import os
+import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location("kit", Path(__file__).with_name("kit.py"))
@@ -137,6 +140,51 @@ with tempfile.TemporaryDirectory() as tmp:
     case("second update leaves nothing to commit", git("status", "--porcelain").stdout.strip() == "", git("status", "--porcelain").stdout)
     wf = (repo / ".github" / "workflows" / "kit-update.yml").read_text(encoding="utf-8")
     case("kit-update workflow travels and skips base-kit-os itself", "github.repository != 'base-kit-os/base-kit-os'" in wf and "kit.py\" update ." in wf)
+
+    # The workflow's last step, run for real against a local remote with a stand-in `gh`: a second run
+    # must refresh the branch the first one pushed (checkout fetches only main), and never overwrite others' commits.
+    step = textwrap.dedent(wf.split("- name: Open or refresh a pull request\n        run: |\n")[1])
+    run_dir, remote = Path(tmp, "runner"), Path(tmp, "remote.git")
+    (run_dir / "kit" / "kit").mkdir(parents=True)
+    (run_dir / "kit" / "kit" / "manifest.txt").write_text("version: 99\n", encoding="utf-8")
+    for name in ("report.txt", "verify.txt"):
+        (run_dir / name).write_text("ok\n", encoding="utf-8")
+    (run_dir / "bin").mkdir()
+    (run_dir / "bin" / "gh").write_text('#!/bin/sh\necho "$2" >> "$RUNNER_TEMP/gh.log"\n', encoding="utf-8")
+    (run_dir / "bin" / "gh").chmod(0o755)
+    env = {**os.environ, "RUNNER_TEMP": str(run_dir), "PATH": f"{run_dir / 'bin'}{os.pathsep}{os.environ['PATH']}",
+           "KIT_REPO": "acme/kit", "KIT_REF": "main", "KIT_CODE": "0", "VERIFY_CODE": "0"}
+    git("branch", "-M", "main")
+    git("init", "-q", "--bare", "-b", "main", str(remote))
+    git("remote", "add", "origin", str(remote))
+    git("push", "-q", "origin", "main")
+    tip = lambda: git("ls-remote", "origin", "refs/heads/kit-update/v99").stdout[:40]
+
+    def kit_update(n, text):
+        """One workflow run in a fresh one-branch checkout, with `text` as the kit change."""
+        work = Path(tmp, f"checkout{n}")
+        subprocess.run(["git", "clone", "-q", "--depth", "1", "--branch", "main", remote.as_uri(), str(work)], capture_output=True)
+        (work / "METHOD.md").write_text(text, encoding="utf-8")
+        r = subprocess.run(["bash", "-e", "-c", step], cwd=work, env={**env, "GIT_COMMITTER_DATE": f"2026-01-0{n}T00:00:00Z"}, capture_output=True, text=True)
+        return r.returncode, r.stdout + r.stderr
+
+    if shutil.which("bash") and os.name != "nt":
+        code, out = kit_update(1, "one\n")
+        first = tip()
+        case("kit-update: first run pushes the branch", code == 0 and bool(first), out)
+        code, out = kit_update(2, "one\n")
+        case("kit-update: same update again passes and pushes nothing", code == 0 and tip() == first, out)
+        code, out = kit_update(3, "two\n")
+        second = tip()
+        case("kit-update: newer update refreshes the branch", code == 0 and second != first, out)
+        case("kit-update: every run opens or refreshes the pull request", (run_dir / "gh.log").read_text().split() == ["create"] * 3)
+        git("fetch", "-q", "origin", "kit-update/v99")
+        git("checkout", "-q", "FETCH_HEAD")
+        git("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "by hand")
+        git("push", "-q", "origin", "HEAD:refs/heads/kit-update/v99")
+        theirs = tip()
+        code, out = kit_update(4, "three\n")
+        case("kit-update: commits by others on the branch are kept", code == 0 and theirs != second and tip() == theirs, out)
 
     code, report = kit.run(kit.BASE)
     case("refuses to install into base-kit-os itself", code == 2)
