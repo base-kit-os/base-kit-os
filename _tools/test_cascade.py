@@ -126,5 +126,12 @@ nn = cascade.tree.naming_note
 case("an OS under another OS gets a note", nn("acme/acme-os", "me/x-os", "me/me-os") is not None)
 case("the personal OS's own name is free for its OS rows", nn("acme/acme-os", "me/base", "me/base") is None)
 
+tree, read_public = cascade.tree, cascade.tree.public_text
+tree.public_text = lambda repo, path, ref=None: "version: 7\n"
+case("the kit version comes from gh when gh reaches the kit", tree.current_kit(FakeGitHub({})) == 5)
+no_access = FakeGitHub({}, broken=("base-kit-os/base-kit-os",))
+case("without access to the kit repo, its version is read as a public file", tree.current_kit(no_access) == 7)
+tree.public_text = read_public
+
 print(f"\n{sum(results)}/{len(results)} correct")
 sys.exit(0 if all(results) else 1)
