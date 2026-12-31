@@ -1,6 +1,6 @@
 # Tasks in GitHub issues
 
-Keep the owner's task list as issues of the repo each task belongs to: one issue per task, that a person marks from the phone and any agent reads and changes with one command. Optional: a repo uses it from the day it is set up ("Set up a repo", below); until then its tasks stay where `inbox/categories.md` says.
+Keep the owner's task list as issues of the repo each task belongs to: one issue per task, that a person marks from the phone and any agent reads and changes with one command. Optional: a repo uses it from the day it is set up ("Set up a repo", below); until then its tasks stay where `inbox/categories.md` says. An OS that is the one entry for its projects keeps their requests too (`skills/one-entry.md`).
 
 ## When to use it
 - The owner asks to save, see, schedule, close or comment a task, or a line of `inbox/inbox.md` becomes work.

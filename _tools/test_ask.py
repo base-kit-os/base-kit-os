@@ -47,6 +47,8 @@ EXPECTED = {
     "verifica que todo pase": "verify",
     "configura este repo": "setup",
     "instala el kit en un repo": "install",
+    "¿A cuál proyecto mando esto?": "one-entry",
+    "quiero una entrada única para todo": "one-entry",
     "hazme un café": "none",
 }
 for request, want in EXPECTED.items():
