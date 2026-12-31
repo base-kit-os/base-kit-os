@@ -18,6 +18,7 @@ A stage calls it in its `CONTEXT.md` ("Also read: `skills/X.md`"), or you ask fo
 | `extract-practices.md` | Find in a project's past work what was repeated or worked once with a real result, and propose it as a skill or a method in the `_candidates/` of the OS it reports to |
 | `task-menu.md` | When the owner says "menu" (or "menú"): show the kit's tasks and this repo's (`_meta/tasks.md`) as options to tap, then run the one picked |
 | `tasks-in-github.md` | Keep the owner's tasks as GitHub issues, one per task, with an explanation anybody understands: set a repo up, create, schedule, close, ask the owner (optional, private repos) |
+| `one-entry.md` | In an OS with several projects: the owner asks in one place, the area of the task decides which project does it, and the OS follows it (optional) |
 
 ## Keeping skills lean
 At most 80 lines each, born from real use, listed above (`python -I _tools/checks.py`, check `SKILL`). A procedure done the same way twice becomes a script in `_tools/` with a test.

@@ -2,6 +2,11 @@
 
 What changed in each kit version (`version:` in `kit/manifest.txt`). Projects receive these through `kit-update.yml` or `kit.py update`.
 
+## Version 26 — 2026-12-31
+- **One entry for several projects, optional** (`skills/one-entry.md`, new): the owner asks for everything in the OS; the area of the task decides which project does it (`_meta/routing.md`, which each OS writes), every request is a task of the OS, and the project closes it or asks from its own repo. A yes does not travel between projects, and the rules live in each repo because a message between projects can be blocked.
+- `ask.py` gets the route "One entry for my projects"; `skills/tasks-in-github.md` points to it.
+- Existing projects: nothing changes until the owner of an OS asks for it; then follow "Set it up" in the skill. It needs tasks as GitHub issues (version 25).
+
 ## Version 25 — 2026-12-29
 - **Tasks as GitHub issues, optional** (`skills/tasks-in-github.md`, `_tools/tasks.py`, new): one issue per task in the repo it belongs to, with labels for area and stage and an explanation (what it is, why it matters, how it is today, done when, links) that `tasks.py add` requires. The inbox stays as the way in: a line leaves it when its issue exists.
 - `tasks.py` lists, creates, schedules, closes, asks the owner (`wait`) and reads the answer (`resume`), and moves the inbox with a plan the owner sees first (`from-inbox`). Cards in English or Spanish. `test_tasks.py` proves it with GitHub simulated.
